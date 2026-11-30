@@ -27,7 +27,7 @@
         /* NAVIGASI */
         nav { display: flex; justify-content: center; flex-wrap: wrap; background: white; padding: 0.25rem 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
         nav button { background: none; border: none; padding: 12px 16px; font-size: 0.95rem; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; transition: all 0.2s; }
-        nav button:hover { color: var(--primary); }
+        nav button:hover { color: var(--primary); background-color: #f8fafc; }
         nav button.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
 
         .container { max-width: 1050px; margin: 1.5rem auto; background: white; padding: 1.75rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
@@ -115,7 +115,7 @@
         }
     </style>
 </head>
-<body onload="fetchMasterData()">
+<body>
 
 <header>
     <img src="logo.png" alt="Logo SMART SI-APIK" class="logo" onerror="this.style.display='none'">
@@ -123,13 +123,44 @@
     <p>Sistem Supervisi Akademik Berbasis Data • UPTD SDN 21 SANGGALEA</p>
 </header>
 
-<nav>
-    <button class="tab-link active" id="nav-Dashboard" onclick="openTab('Dashboard')">📊 Dashboard</button>
-    <button class="tab-link" id="nav-Jadwal" onclick="openTab('Jadwal')">1. Jadwal</button>
-    <button class="tab-link" id="nav-PraSupervisi" onclick="openTab('PraSupervisi')">2. Pra-Supervisi</button>
-    <button class="tab-link" id="nav-Pelaksanaan" onclick="openTab('Pelaksanaan')">3. Pelaksanaan</button>
-    <button class="tab-link" id="nav-PascaSupervisi" onclick="openTab('PascaSupervisi')">4. Pasca-Supervisi</button>
+<nav id="mainNav">
+    <button type="button" class="tab-link active" id="nav-Dashboard" data-tab="Dashboard">📊 Dashboard</button>
+    <button type="button" class="tab-link" id="nav-Jadwal" data-tab="Jadwal">1. Jadwal</button>
+    <button type="button" class="tab-link" id="nav-PraSupervisi" data-tab="PraSupervisi">2. Pra-Supervisi</button>
+    <button type="button" class="tab-link" id="nav-Pelaksanaan" data-tab="Pelaksanaan">3. Pelaksanaan</button>
+    <button type="button" class="tab-link" id="nav-PascaSupervisi" data-tab="PascaSupervisi">4. Pasca-Supervisi</button>
 </nav>
+
+<!-- SKRIP NAVIGASI LANGSUNG AKTIF -->
+<script>
+    function openTab(arg1, arg2) {
+        const tabName = (typeof arg1 === 'string') ? arg1 : arg2;
+        if (!tabName) return;
+
+        document.querySelectorAll(".tab-content").forEach(function(el) {
+            el.classList.remove("active");
+        });
+        document.querySelectorAll(".tab-link").forEach(function(el) {
+            el.classList.remove("active");
+        });
+
+        const targetTab = document.getElementById(tabName);
+        if (targetTab) {
+            targetTab.classList.add("active");
+        }
+
+        const navBtn = document.getElementById("nav-" + tabName) || document.querySelector('.tab-link[data-tab="' + tabName + '"]');
+        if (navBtn) {
+            navBtn.classList.add("active");
+        }
+    }
+
+    document.querySelectorAll("#mainNav .tab-link").forEach(function(btn) {
+        btn.addEventListener("click", function() {
+            openTab(this.getAttribute("data-tab"));
+        });
+    });
+</script>
 
 <div class="container">
     <div id="globalLoader" class="loader">Mensinkronkan data dengan server...</div>
@@ -139,10 +170,10 @@
         <div class="section-title">
             <span>Monitoring Progres Supervisi Akademik</span>
             <div class="btn-group" style="margin-bottom:0;">
-                <button class="btn-submit" style="background:#10b981;" onclick="fetchMasterData()">🔄 Refresh</button>
-                <button class="btn-submit" style="background:#4b5563;" onclick="window.print()">🖨️ Cetak PDF</button>
-                <button class="btn-submit" style="background:#8b5cf6;" onclick="backupData()">💾 Backup</button>
-                <button class="btn-submit" style="background:#f59e0b;" onclick="document.getElementById('fileRestore').click()">📂 Restore</button>
+                <button type="button" class="btn-submit" style="background:#10b981;" onclick="fetchMasterData()">🔄 Refresh</button>
+                <button type="button" class="btn-submit" style="background:#4b5563;" onclick="window.print()">🖨️ Cetak PDF</button>
+                <button type="button" class="btn-submit" style="background:#8b5cf6;" onclick="backupData()">💾 Backup</button>
+                <button type="button" class="btn-submit" style="background:#f59e0b;" onclick="document.getElementById('fileRestore').click()">📂 Restore</button>
                 <input type="file" id="fileRestore" style="display:none" accept=".json" onchange="restoreData(event)">
             </div>
         </div>
@@ -184,8 +215,8 @@
                 </select>
             </div>
             <div class="view-toggle">
-                <button class="view-btn active" id="btnViewGrouped" onclick="switchDashboardView('grouped')">📋 Rekap Per Guru</button>
-                <button class="view-btn" id="btnViewRaw" onclick="switchDashboardView('raw')">🗂️ Log Riwayat (Edit/Hapus)</button>
+                <button type="button" class="view-btn active" id="btnViewGrouped" onclick="switchDashboardView('grouped')">📋 Rekap Per Guru</button>
+                <button type="button" class="view-btn" id="btnViewRaw" onclick="switchDashboardView('raw')">🗂️ Log Riwayat (Edit/Hapus)</button>
             </div>
         </div>
 
@@ -303,11 +334,11 @@
     <div class="modal-content">
         <div class="section-title" style="margin-bottom:15px;">
             <span id="detailTitle">Detail Supervisi Guru</span>
-            <button onclick="tutupDetail()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--muted);">×</button>
+            <button type="button" onclick="tutupDetail()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--muted);">×</button>
         </div>
         <div id="detailBody"></div>
         <div style="text-align:right; margin-top:15px;">
-            <button onclick="tutupDetail()" class="btn-submit" style="background:#4b5563;">Tutup</button>
+            <button type="button" onclick="tutupDetail()" class="btn-submit" style="background:#4b5563;">Tutup</button>
         </div>
     </div>
 </div>
@@ -326,8 +357,8 @@
         <div class="form-group"><label>Catatan Lengkap</label><textarea id="edit_catatan" rows="4"></textarea></div>
         
         <div style="display:flex; gap:10px;">
-            <button onclick="simpanEdit()" class="btn-submit">Simpan Perubahan</button>
-            <button onclick="tutupEdit()" class="btn-submit" style="background:#6b7280;">Batal</button>
+            <button type="button" onclick="simpanEdit()" class="btn-submit">Simpan Perubahan</button>
+            <button type="button" onclick="tutupEdit()" class="btn-submit" style="background:#6b7280;">Batal</button>
         </div>
     </div>
 </div>
@@ -353,14 +384,6 @@
         return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
     }
 
-    function openTab(tabName) {
-        document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
-        document.querySelectorAll(".tab-link").forEach(el => el.classList.remove("active"));
-        document.getElementById(tabName).classList.add("active");
-        const navBtn = document.getElementById("nav-" + tabName);
-        if (navBtn) navBtn.classList.add("active");
-    }
-
     function switchDashboardView(view) {
         currentDashboardView = view;
         document.getElementById('btnViewGrouped').classList.toggle('active', view === 'grouped');
@@ -369,15 +392,12 @@
         document.getElementById('rawTableWrapper').style.display = view === 'raw' ? 'block' : 'none';
     }
 
-    // Mengelompokkan baris data mentah menjadi siklus supervisi per Guru + Mapel
     function buildCycles(data) {
         const cycles = [];
         data.forEach(row => {
             const key = `${(row.nama || '').trim().toLowerCase()}|${(row.mapel || '').trim().toLowerCase()}`;
-            // Cari siklus aktif untuk guru & mapel yang sama
             let target = cycles.slice().reverse().find(c => c.key === key && !c.isComplete);
             
-            // Jika input baru adalah 'Jadwal' dan siklus sebelumnya sudah punya 'Jadwal', buat siklus baru
             if (!target || (row.tipe === 'Jadwal' && target.stages['Jadwal'])) {
                 target = {
                     cycleId: 'cyc_' + cycles.length,
@@ -395,7 +415,6 @@
             target.stages[row.tipe] = row;
             target.lastDate = row.tanggal;
 
-            // Tentukan tahap tertinggi yang sudah dicapai
             const order = ['Jadwal', 'Pra-Supervisi', 'Pelaksanaan', 'Pasca-Supervisi'];
             let highest = 'Jadwal';
             order.forEach(st => { if (target.stages[st]) highest = st; });
@@ -414,8 +433,9 @@
         fetch(SCRIPT_URL + "?action=read")
         .then(res => res.json())
         .then(data => {
-            globalData = data;
-            groupedCycles = buildCycles(data);
+            const rows = Array.isArray(data) ? data : (Array.isArray(data.data) ? data.data : []);
+            globalData = rows;
+            groupedCycles = buildCycles(rows);
             loader.style.display = "none";
             updateStats();
             renderDashboard();
@@ -439,7 +459,6 @@
         const keyword = document.getElementById('searchInput').value.toLowerCase();
         const stageFilter = document.getElementById('filterStage').value;
 
-        // 1. RENDER TABEL TERPADU (PER GURU)
         const gBody = document.querySelector("#groupedTable tbody");
         gBody.innerHTML = "";
 
@@ -463,16 +482,16 @@
 
                 if (c.lastStage === 'Jadwal') {
                     statusBadge = `<span class="badge badge-jadwal">Menunggu Pra-Supervisi</span>`;
-                    nextButton = `<button class="btn-next" onclick="lanjutTahap('PraSupervisi', '${c.cycleId}')">Lanjut Pra ➔</button>`;
+                    nextButton = `<button type="button" class="btn-next" onclick="lanjutTahap('PraSupervisi', '${c.cycleId}')">Lanjut Pra ➔</button>`;
                 } else if (c.lastStage === 'Pra-Supervisi') {
-                    const area = c.stages['Pra-Supervisi'].tindakLanjut.replace('Area: ', '');
+                    const area = (c.stages['Pra-Supervisi'].tindakLanjut || '').replace('Area: ', '');
                     statusBadge = `<span class="badge badge-pra">Siap Observasi</span><div style="font-size:0.78rem; color:#4b5563; margin-top:4px;">Fokus: ${escapeHtml(area)}</div>`;
-                    nextButton = `<button class="btn-next" onclick="lanjutTahap('Pelaksanaan', '${c.cycleId}')">Observasi ➔</button>`;
+                    nextButton = `<button type="button" class="btn-next" onclick="lanjutTahap('Pelaksanaan', '${c.cycleId}')">Observasi ➔</button>`;
                 } else if (c.lastStage === 'Pelaksanaan') {
                     statusBadge = `<span class="badge badge-pel">Menunggu Pasca-Supervisi</span>`;
-                    nextButton = `<button class="btn-next" onclick="lanjutTahap('PascaSupervisi', '${c.cycleId}')">Pasca ➔</button>`;
+                    nextButton = `<button type="button" class="btn-next" onclick="lanjutTahap('PascaSupervisi', '${c.cycleId}')">Pasca ➔</button>`;
                 } else {
-                    const rtl = c.stages['Pasca-Supervisi'].tindakLanjut;
+                    const rtl = c.stages['Pasca-Supervisi'].tindakLanjut || '';
                     statusBadge = `<span class="badge badge-done">✅ Selesai Supervisi</span><div style="font-size:0.78rem; color:#4b5563; margin-top:4px;">RTL: ${escapeHtml(rtl)}</div>`;
                 }
 
@@ -494,7 +513,7 @@
                     <td>${statusBadge}</td>
                     <td>
                         <div class="action-btns">
-                            <button class="btn-detail" onclick="bukaDetail('${c.cycleId}')">Detail</button>
+                            <button type="button" class="btn-detail" onclick="bukaDetail('${c.cycleId}')">Detail</button>
                             ${nextButton}
                         </div>
                     </td>
@@ -503,7 +522,6 @@
             });
         }
 
-        // 2. RENDER TABEL LOG MENTAH (UNTUK EDIT / HAPUS)
         const rBody = document.querySelector("#dataTable tbody");
         rBody.innerHTML = "";
         const filteredRaw = globalData.filter(r => (r.nama + " " + r.mapel + " " + r.tipe).toLowerCase().includes(keyword));
@@ -521,8 +539,8 @@
                     <td>${escapeHtml(row.mapel)}</td>
                     <td>${escapeHtml(row.tindakLanjut)}</td>
                     <td class="action-btns">
-                        <button class="btn-edit" onclick="bukaEdit('${rawData}')">Edit</button>
-                        <button class="btn-delete" onclick="hapusData('${row.id}')">Hapus</button>
+                        <button type="button" class="btn-edit" onclick="bukaEdit('${rawData}')">Edit</button>
+                        <button type="button" class="btn-delete" onclick="hapusData('${row.id}')">Hapus</button>
                     </td>
                 `;
                 rBody.appendChild(tr);
@@ -530,7 +548,6 @@
         }
     }
 
-    // Mengisi dropdown hanya dengan guru yang berada pada tahap yang sesuai
     function updateSmartDropdowns() {
         const fillSelect = (selectId, targetLastStage) => {
             const sel = document.getElementById(selectId);
@@ -557,7 +574,7 @@
         const c = groupedCycles.find(x => x.cycleId === document.getElementById('pel_nama').value);
         if (c && c.stages['Pra-Supervisi']) {
             document.getElementById('pel_mapel').value = c.mapel;
-            document.getElementById('pel_fokus').value = c.stages['Pra-Supervisi'].tindakLanjut.replace('Area: ', '');
+            document.getElementById('pel_fokus').value = (c.stages['Pra-Supervisi'].tindakLanjut || '').replace('Area: ', '');
         }
     }
 
@@ -570,7 +587,6 @@
         }
     }
 
-    // Navigasi cepat dari tombol "Lanjut" di Dashboard ke Form berikutnya
     function lanjutTahap(tabName, cycleId) {
         openTab(tabName);
         if (tabName === 'PraSupervisi') {
@@ -585,7 +601,6 @@
         }
     }
 
-    // Menampilkan detail seluruh tahapan dalam 1 modal terstruktur
     function bukaDetail(cycleId) {
         const c = groupedCycles.find(x => x.cycleId === cycleId);
         if (!c) return;
@@ -607,7 +622,7 @@
             const parts = (s.catatan || '').split(' | ');
             html += `<div class="detail-box">
                 <h4>2. Dialog Pra-Supervisi (${formatDateID(s.tanggal)})</h4>
-                <div class="detail-item"><strong>Area Pengembangan:</strong> ${escapeHtml(s.tindakLanjut.replace('Area: ', ''))}</div>
+                <div class="detail-item"><strong>Area Pengembangan:</strong> ${escapeHtml((s.tindakLanjut || '').replace('Area: ', ''))}</div>
                 <div class="detail-item">${escapeHtml(parts[0] || '')}</div>
                 <div class="detail-item">${escapeHtml(parts[1] || '')}</div>
             </div>`;
@@ -757,6 +772,8 @@
             loader.style.display = "none";
         });
     }
+
+    window.addEventListener('DOMContentLoaded', fetchMasterData);
 </script>
 </body>
 </html>
