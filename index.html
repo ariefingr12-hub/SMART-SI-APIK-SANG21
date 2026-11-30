@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -6,55 +5,112 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SMART SI-APIK SANG21</title>
     <style>
-        :root { --primary: #2563eb; --secondary: #1e40af; --bg: #f3f4f6; --text: #1f2937; }
+        :root {
+            --primary: #2563eb;
+            --secondary: #1e40af;
+            --bg: #f3f4f6;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+            --success: #10b981;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+        }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; margin: 0; padding: 0; background-color: var(--bg); color: var(--text); }
         
-        /* PENGATURAN HEADER & LOGO */
-        header { background-color: var(--primary); color: white; padding: 1.5rem 2rem; text-align: center; box-shadow: 0 2px 4px rgba(0,0,0,0.1); }
-        .logo { width: 90px; height: auto; margin-bottom: 10px; border-radius: 8px; /* Opsional jika ingin sudut logo agak membulat */ }
-        header h1 { margin: 0 0 5px 0; font-size: 1.8rem; }
-        header p { margin: 0; font-size: 1rem; opacity: 0.9; }
+        /* HEADER & LOGO */
+        header { background: linear-gradient(135deg, var(--primary), var(--secondary)); color: white; padding: 1.5rem 2rem; text-align: center; box-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+        .logo { width: 85px; height: auto; margin-bottom: 8px; border-radius: 8px; background: white; padding: 4px; }
+        header h1 { margin: 0 0 4px 0; font-size: 1.75rem; letter-spacing: 0.5px; }
+        header p { margin: 0; font-size: 0.95rem; opacity: 0.92; }
 
-        nav { display: flex; justify-content: center; flex-wrap: wrap; background: white; padding: 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.1); }
-        nav button { background: none; border: none; padding: 10px 15px; font-size: 1rem; cursor: pointer; font-weight: bold; color: var(--text); border-bottom: 3px solid transparent; }
+        /* NAVIGASI */
+        nav { display: flex; justify-content: center; flex-wrap: wrap; background: white; padding: 0.25rem 0.5rem; box-shadow: 0 1px 3px rgba(0,0,0,0.08); position: sticky; top: 0; z-index: 100; }
+        nav button { background: none; border: none; padding: 12px 16px; font-size: 0.95rem; cursor: pointer; font-weight: 600; color: var(--muted); border-bottom: 3px solid transparent; transition: all 0.2s; }
+        nav button:hover { color: var(--primary); }
         nav button.active { color: var(--primary); border-bottom: 3px solid var(--primary); }
-        .container { max-width: 900px; margin: 2rem auto; background: white; padding: 2rem; border-radius: 8px; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+
+        .container { max-width: 1050px; margin: 1.5rem auto; background: white; padding: 1.75rem; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.05); }
         .tab-content { display: none; }
         .tab-content.active { display: block; }
-        .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-end; }
-        .form-row .form-group { flex: 1; margin-bottom: 0; }
+
+        /* FORM STYLES */
+        .form-row { display: flex; gap: 1rem; margin-bottom: 1rem; align-items: flex-end; flex-wrap: wrap; }
+        .form-row .form-group { flex: 1; min-width: 220px; margin-bottom: 0; }
         .form-group { margin-bottom: 1rem; }
-        label { display: block; margin-bottom: 0.5rem; font-weight: bold; font-size: 0.9rem; }
-        .note { font-size: 0.8rem; color: #6b7280; margin-top: -0.25rem; margin-bottom: 0.5rem; display: block; }
-        input, select, textarea { width: 100%; padding: 0.75rem; border: 1px solid #d1d5db; border-radius: 4px; box-sizing: border-box; font-family: inherit; }
+        label { display: block; margin-bottom: 0.4rem; font-weight: 600; font-size: 0.9rem; }
+        input, select, textarea { width: 100%; padding: 0.7rem; border: 1px solid #d1d5db; border-radius: 6px; box-sizing: border-box; font-family: inherit; font-size: 0.95rem; }
+        input:focus, select:focus, textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12); }
         input[readonly], textarea[readonly] { background-color: #f9fafb; color: #4b5563; }
-        
-        button.btn-submit { background-color: var(--primary); color: white; padding: 10px 20px; border: none; border-radius: 4px; cursor: pointer; font-size: 0.9rem; margin-top: 10px; }
-        button.btn-submit:hover { background-color: var(--secondary); }
-        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; }
-        
-        table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
-        th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; font-size: 0.9rem; }
-        th { background-color: var(--primary); color: white; }
-        .action-btns button { padding: 4px 8px; margin: 2px; font-size: 0.8rem; border: none; border-radius: 4px; cursor: pointer; color: white; }
+
+        /* BUTTONS */
+        button.btn-submit { background-color: var(--primary); color: white; padding: 9px 16px; border: none; border-radius: 6px; cursor: pointer; font-size: 0.9rem; font-weight: 600; transition: opacity 0.2s; }
+        button.btn-submit:hover { opacity: 0.9; }
+        .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 15px; align-items: center; }
+
+        /* DASHBOARD STATS CARDS */
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-bottom: 1.5rem; }
+        .stat-card { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--primary); border-radius: 8px; padding: 12px 15px; }
+        .stat-card.jadwal { border-left-color: #6366f1; }
+        .stat-card.pra { border-left-color: #f59e0b; }
+        .stat-card.pelaksanaan { border-left-color: #0ea5e9; }
+        .stat-card.selesai { border-left-color: #10b981; }
+        .stat-title { font-size: 0.8rem; color: var(--muted); font-weight: 600; text-transform: uppercase; }
+        .stat-value { font-size: 1.6rem; font-weight: 700; color: var(--text); margin-top: 4px; }
+
+        /* FILTER & VIEW SWITCHER */
+        .toolbar { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 15px; background: #f9fafb; padding: 12px; border-radius: 8px; border: 1px solid var(--border); }
+        .search-box { display: flex; gap: 8px; flex: 1; min-width: 260px; }
+        .view-toggle { display: flex; gap: 6px; }
+        .view-btn { padding: 8px 12px; border: 1px solid #d1d5db; background: white; border-radius: 6px; cursor: pointer; font-size: 0.85rem; font-weight: 600; color: var(--text); }
+        .view-btn.active { background: var(--primary); color: white; border-color: var(--primary); }
+
+        /* STEPPER & BADGES */
+        .stepper { display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+        .step-pill { font-size: 0.72rem; padding: 3px 7px; border-radius: 12px; font-weight: 600; background: #e5e7eb; color: #6b7280; }
+        .step-pill.done { background: #d1fae5; color: #065f46; }
+        .step-pill.current { background: #dbeafe; color: #1e40af; border: 1px solid #93c5fd; }
+        .step-arrow { color: #9ca3af; font-size: 0.75rem; }
+
+        .badge { display: inline-block; padding: 4px 10px; border-radius: 999px; font-size: 0.78rem; font-weight: 600; }
+        .badge-jadwal { background: #e0e7ff; color: #3730a3; }
+        .badge-pra { background: #fef3c7; color: #92400e; }
+        .badge-pel { background: #e0f2fe; color: #075985; }
+        .badge-done { background: #d1fae5; color: #065f46; }
+
+        /* TABLE */
+        table { width: 100%; border-collapse: collapse; margin-top: 0.5rem; }
+        th, td { border-bottom: 1px solid var(--border); padding: 11px 10px; text-align: left; font-size: 0.9rem; vertical-align: middle; }
+        th { background-color: #f8fafc; color: var(--text); font-weight: 700; border-top: 1px solid var(--border); border-bottom: 2px solid #cbd5e1; }
+        tr:hover { background-color: #f9fafb; }
+
+        .action-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+        .action-btns button { padding: 5px 9px; font-size: 0.8rem; border: none; border-radius: 5px; cursor: pointer; color: white; font-weight: 600; }
+        .btn-detail { background-color: #3b82f6; }
+        .btn-next { background-color: #10b981; }
         .btn-edit { background-color: #f59e0b; }
         .btn-delete { background-color: #ef4444; }
-        .loader { display: none; text-align: center; margin-top: 10px; font-weight: bold; color: var(--primary); }
-        .section-title { border-bottom: 2px solid var(--bg); padding-bottom: 0.5rem; margin-bottom: 1.5rem; color: var(--primary); }
-        
-        /* Modal Styles */
+
+        .loader { display: none; text-align: center; padding: 10px; background: #eff6ff; border-radius: 6px; margin-bottom: 15px; font-weight: 600; color: var(--primary); }
+        .section-title { border-bottom: 2px solid var(--bg); padding-bottom: 0.5rem; margin-top: 0; margin-bottom: 1.25rem; color: var(--primary); display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+
+        /* MODAL */
         .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); overflow-y: auto; }
-        .modal-content { background-color: white; margin: 5% auto; padding: 20px; width: 90%; max-width: 600px; border-radius: 8px; }
-        
-        /* PENGATURAN CETAK (PRINT) PDF */
+        .modal-content { background-color: white; margin: 4% auto; padding: 24px; width: 92%; max-width: 680px; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.2); }
+        .detail-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 8px; padding: 12px 15px; margin-bottom: 12px; }
+        .detail-box h4 { margin: 0 0 8px 0; color: var(--primary); font-size: 0.95rem; border-bottom: 1px solid var(--border); padding-bottom: 5px; }
+        .detail-item { margin-bottom: 6px; font-size: 0.88rem; line-height: 1.45; }
+        .detail-item strong { color: #374151; }
+
+        /* PRINT PDF */
         @media print {
             body { background: white; }
-            nav, .btn-group, .action-btns, form, .modal, .loader, th:last-child, td:last-child { display: none !important; }
+            nav, .btn-group, .toolbar, .action-btns, form, .modal, .loader { display: none !important; }
             .container { box-shadow: none; margin: 0; padding: 0; max-width: 100%; }
             .tab-content { display: none !important; }
             #Dashboard { display: block !important; }
-            header { background: white; color: black; box-shadow: none; border-bottom: 2px solid black; margin-bottom: 20px; padding: 1rem 0; }
-            .logo { width: 80px; } /* Ukuran logo disesuaikan saat print */
+            header { background: white !important; color: black !important; box-shadow: none; border-bottom: 2px solid black; margin-bottom: 15px; padding: 0.5rem 0; }
+            th:last-child, td:last-child { display: none !important; }
             th { background-color: #f3f4f6 !important; color: black !important; }
         }
     </style>
@@ -62,127 +118,204 @@
 <body onload="fetchMasterData()">
 
 <header>
-    <!-- PENAMBAHAN KODE LOGO DI SINI -->
-    <img src="logo.png" alt="Logo SMART SI-APIK" class="logo">
+    <img src="logo.png" alt="Logo SMART SI-APIK" class="logo" onerror="this.style.display='none'">
     <h1>SMART SI-APIK SANG21</h1>
-    <p>Sistem Supervisi Akademik Berbasis Data
-    © UPTD SDN 21 SANGGALEA</p>
+    <p>Sistem Supervisi Akademik Berbasis Data • UPTD SDN 21 SANGGALEA</p>
 </header>
 
 <nav>
-    <button class="tab-link active" onclick="openTab(event, 'Dashboard')">Dashboard</button>
-    <button class="tab-link" onclick="openTab(event, 'Jadwal')">Jadwal</button>
-    <button class="tab-link" onclick="openTab(event, 'PraSupervisi')">Pra-Supervisi</button>
-    <button class="tab-link" onclick="openTab(event, 'Pelaksanaan')">Pelaksanaan</button>
-    <button class="tab-link" onclick="openTab(event, 'PascaSupervisi')">Pasca-Supervisi</button>
+    <button class="tab-link active" id="nav-Dashboard" onclick="openTab('Dashboard')">📊 Dashboard</button>
+    <button class="tab-link" id="nav-Jadwal" onclick="openTab('Jadwal')">1. Jadwal</button>
+    <button class="tab-link" id="nav-PraSupervisi" onclick="openTab('PraSupervisi')">2. Pra-Supervisi</button>
+    <button class="tab-link" id="nav-Pelaksanaan" onclick="openTab('Pelaksanaan')">3. Pelaksanaan</button>
+    <button class="tab-link" id="nav-PascaSupervisi" onclick="openTab('PascaSupervisi')">4. Pasca-Supervisi</button>
 </nav>
 
 <div class="container">
-    <div id="globalLoader" class="loader" style="margin-bottom:15px;">Mensinkronkan data dengan server...</div>
+    <div id="globalLoader" class="loader">Mensinkronkan data dengan server...</div>
 
     <!-- TAB DASHBOARD -->
     <div id="Dashboard" class="tab-content active">
-        <h2 class="section-title">Rekap Data & Monitoring</h2>
-        <div class="btn-group">
-            <button class="btn-submit" style="background:#10b981;" onclick="fetchMasterData()">🔄 Muat Ulang Data</button>
-            <button class="btn-submit" style="background:#4b5563;" onclick="window.print()">🖨️ Cetak PDF</button>
-            <button class="btn-submit" style="background:#8b5cf6;" onclick="backupData()">💾 Backup JSON</button>
-            <button class="btn-submit" style="background:#f59e0b;" onclick="document.getElementById('fileRestore').click()">📂 Restore Data</button>
-            <input type="file" id="fileRestore" style="display:none" accept=".json" onchange="restoreData(event)">
+        <div class="section-title">
+            <span>Monitoring Progres Supervisi Akademik</span>
+            <div class="btn-group" style="margin-bottom:0;">
+                <button class="btn-submit" style="background:#10b981;" onclick="fetchMasterData()">🔄 Refresh</button>
+                <button class="btn-submit" style="background:#4b5563;" onclick="window.print()">🖨️ Cetak PDF</button>
+                <button class="btn-submit" style="background:#8b5cf6;" onclick="backupData()">💾 Backup</button>
+                <button class="btn-submit" style="background:#f59e0b;" onclick="document.getElementById('fileRestore').click()">📂 Restore</button>
+                <input type="file" id="fileRestore" style="display:none" accept=".json" onchange="restoreData(event)">
+            </div>
         </div>
-        <div style="overflow-x:auto;">
+
+        <!-- KARTU STATISTIK -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-title">Total Supervisi</div>
+                <div class="stat-value" id="stat-total">0</div>
+            </div>
+            <div class="stat-card jadwal">
+                <div class="stat-title">Tahap Jadwal</div>
+                <div class="stat-value" id="stat-jadwal">0</div>
+            </div>
+            <div class="stat-card pra">
+                <div class="stat-title">Tahap Pra-Supervisi</div>
+                <div class="stat-value" id="stat-pra">0</div>
+            </div>
+            <div class="stat-card pelaksanaan">
+                <div class="stat-title">Tahap Pelaksanaan</div>
+                <div class="stat-value" id="stat-pel">0</div>
+            </div>
+            <div class="stat-card selesai">
+                <div class="stat-title">Selesai (Pasca)</div>
+                <div class="stat-value" id="stat-done">0</div>
+            </div>
+        </div>
+
+        <!-- FILTER & MODE TAMPILAN -->
+        <div class="toolbar">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="🔍 Cari nama guru atau mata pelajaran..." onkeyup="renderDashboard()">
+                <select id="filterStage" onchange="renderDashboard()" style="max-width: 210px;">
+                    <option value="ALL">Semua Status</option>
+                    <option value="Jadwal">Menunggu Pra-Supervisi</option>
+                    <option value="Pra-Supervisi">Menunggu Pelaksanaan</option>
+                    <option value="Pelaksanaan">Menunggu Pasca-Supervisi</option>
+                    <option value="Pasca-Supervisi">Selesai Supervisi</option>
+                </select>
+            </div>
+            <div class="view-toggle">
+                <button class="view-btn active" id="btnViewGrouped" onclick="switchDashboardView('grouped')">📋 Rekap Per Guru</button>
+                <button class="view-btn" id="btnViewRaw" onclick="switchDashboardView('raw')">🗂️ Log Riwayat (Edit/Hapus)</button>
+            </div>
+        </div>
+
+        <!-- TABEL 1: REKAP PROGRES PER GURU (DEFAULT) -->
+        <div id="groupedTableWrapper" style="overflow-x:auto;">
+            <table id="groupedTable">
+                <thead>
+                    <tr>
+                        <th>Guru & Mapel</th>
+                        <th>Update Terakhir</th>
+                        <th>Alur Progres Supervisi</th>
+                        <th>Status Terkini</th>
+                        <th style="width: 175px;">Aksi</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td colspan="5" style="text-align:center;">Memuat data...</td></tr>
+                </tbody>
+            </table>
+        </div>
+
+        <!-- TABEL 2: LOG MENTAH SEMUA INPUTAN (UNTUK EDIT / HAPUS) -->
+        <div id="rawTableWrapper" style="overflow-x:auto; display:none;">
+            <p style="font-size:0.85rem; color:var(--muted); margin-top:0;">Mode ini menampilkan setiap baris rekaman dari database untuk keperluan koreksi (Edit) atau penghapusan data.</p>
             <table id="dataTable">
                 <thead>
                     <tr>
                         <th>Tanggal</th>
-                        <th>Tipe Form</th>
+                        <th>Tahap Form</th>
                         <th>Nama Guru</th>
                         <th>Mapel - Kelas</th>
-                        <th>Status / Tindak Lanjut</th>
+                        <th>Status / Catatan Singkat</th>
                         <th style="width: 120px;">Aksi</th>
                     </tr>
                 </thead>
-                <tbody>
-                    <tr><td colspan="6" style="text-align:center;">Memuat data...</td></tr>
-                </tbody>
+                <tbody></tbody>
             </table>
         </div>
     </div>
 
     <!-- TAB JADWAL -->
     <div id="Jadwal" class="tab-content">
-        <h2 class="section-title">Form Perencanaan Jadwal</h2>
+        <h2 class="section-title">1. Form Perencanaan Jadwal Supervisi</h2>
         <form id="formJadwal" onsubmit="submitForm(event, 'Jadwal')">
-            <div class="form-group"><label>Nama Guru</label><input type="text" id="j_nama" required placeholder="Masukkan nama guru"></div>
+            <div class="form-group"><label>Nama Guru</label><input type="text" id="j_nama" required placeholder="Masukkan nama lengkap guru"></div>
             <div class="form-row">
                 <div class="form-group"><label>Rencana Tanggal</label><input type="date" id="j_tanggal" required></div>
-                <div class="form-group"><label>Mata Pelajaran / Kelas</label><input type="text" id="j_mapel" required></div>
+                <div class="form-group"><label>Mata Pelajaran / Kelas</label><input type="text" id="j_mapel" required placeholder="Contoh: PJOK - Kelas 4"></div>
             </div>
-            <button type="submit" class="btn-submit">Simpan Jadwal</button>
-            <div id="loadingJadwal" class="loader">Menyimpan data...</div>
+            <button type="submit" class="btn-submit">💾 Simpan Jadwal</button>
         </form>
     </div>
 
     <!-- TAB PRA-SUPERVISI -->
     <div id="PraSupervisi" class="tab-content">
-        <h2 class="section-title">Lakukan Dialog Pra-Supervisi Akademik</h2>
-        <button type="button" class="btn-submit" style="background:#10b981; width:auto; margin-bottom:10px;" onclick="fetchMasterData()">🔄 Tarik Nama Guru dari Jadwal</button>
+        <h2 class="section-title">2. Dialog Pra-Supervisi Akademik</h2>
         <form id="formPra" onsubmit="submitForm(event, 'Pra-Supervisi')">
             <div class="form-row">
-                <div class="form-group"><label>Nama Guru (Terjadwal)</label><select id="pra_nama" required onchange="autoFillPra()"><option value="">-- Pilih Guru --</option></select></div>
-                <div class="form-group"><label>Hari / Tanggal</label><input type="date" id="pra_tanggal" required></div>
+                <div class="form-group">
+                    <label>Pilih Guru (Menunggu Pra-Supervisi)</label>
+                    <select id="pra_nama" required onchange="autoFillPra()"><option value="">-- Pilih Guru --</option></select>
+                </div>
+                <div class="form-group"><label>Tanggal Pra-Supervisi</label><input type="date" id="pra_tanggal" required></div>
             </div>
             <div class="form-group"><label>Mata Pelajaran - Kelas</label><input type="text" id="pra_mapel" required></div>
-            <div class="form-group"><label>Tujuan Pembelajaran</label><textarea id="pra_tujuan" rows="2" required></textarea></div>
-            <div class="form-group"><label>Area Pengembangan yang Hendak Dicapai</label><textarea id="pra_area" rows="2" required></textarea></div>
-            <div class="form-group"><label>Strategi yang Dipersiapkan</label><textarea id="pra_strategi" rows="2" required></textarea></div>
-            <button type="submit" class="btn-submit">Simpan Pra-Supervisi</button>
-            <div id="loadingPra" class="loader">Menyimpan data...</div>
+            <div class="form-group"><label>Tujuan Pembelajaran</label><textarea id="pra_tujuan" rows="2" required placeholder="Tuliskan tujuan pembelajaran yang ingin dicapai..."></textarea></div>
+            <div class="form-group"><label>Area Pengembangan yang Hendak Dicapai</label><textarea id="pra_area" rows="2" required placeholder="Contoh: Penggunaan metode TGFU, diferensiasi konten..."></textarea></div>
+            <div class="form-group"><label>Strategi yang Dipersiapkan</label><textarea id="pra_strategi" rows="2" required placeholder="Strategi/metode yang disiapkan guru..."></textarea></div>
+            <button type="submit" class="btn-submit">💾 Simpan Pra-Supervisi</button>
         </form>
     </div>
 
     <!-- TAB PELAKSANAAN -->
     <div id="Pelaksanaan" class="tab-content">
-        <h2 class="section-title">Pelaksanaan Supervisi (Observasi Kualitatif)</h2>
-        <button type="button" class="btn-submit" style="background:#10b981; width:auto; margin-bottom:10px;" onclick="fetchMasterData()">🔄 Sinkronkan Data Pra-Supervisi</button>
+        <h2 class="section-title">3. Pelaksanaan Supervisi (Observasi Kelas)</h2>
         <form id="formPelaksanaan" onsubmit="submitForm(event, 'Pelaksanaan')">
             <div class="form-row">
-                <div class="form-group"><label>Nama Guru (Sudah Pra-Supervisi)</label><select id="pel_nama" required onchange="autoFillPelaksanaan()"><option value="">-- Pilih Guru --</option></select></div>
+                <div class="form-group">
+                    <label>Pilih Guru (Menunggu Observasi)</label>
+                    <select id="pel_nama" required onchange="autoFillPelaksanaan()"><option value="">-- Pilih Guru --</option></select>
+                </div>
                 <div class="form-group"><label>Tanggal Observasi</label><input type="date" id="pel_tanggal" required></div>
             </div>
             <div class="form-group"><label>Mata Pelajaran - Kelas</label><input type="text" id="pel_mapel" readonly></div>
-            <div class="form-group"><label>Fokus Area Pengembangan</label><textarea id="pel_fokus" rows="2" readonly></textarea></div>
-            <div class="form-group"><label>Catatan Observasi Deskriptif</label><textarea id="pel_observasi" rows="4" required></textarea></div>
-            <div class="form-group"><label>Kekuatan Pembelajaran</label><textarea id="pel_kekuatan" rows="2" required></textarea></div>
-            <div class="form-group"><label>Hal yang Perlu Ditingkatkan</label><textarea id="pel_perbaikan" rows="2" required></textarea></div>
-            <button type="submit" class="btn-submit">Simpan Pelaksanaan Supervisi</button>
-            <div id="loadingPelaksanaan" class="loader">Menyimpan data...</div>
+            <div class="form-group"><label>Fokus Area Pengembangan (Dari Pra-Supervisi)</label><textarea id="pel_fokus" rows="2" readonly></textarea></div>
+            <div class="form-group"><label>Catatan Observasi Deskriptif</label><textarea id="pel_observasi" rows="4" required placeholder="Catat aktivitas guru dan siswa selama pembelajaran berlangsung..."></textarea></div>
+            <div class="form-group"><label>Kekuatan Pembelajaran</label><textarea id="pel_kekuatan" rows="2" required placeholder="Hal-hal positif yang sudah berjalan baik..."></textarea></div>
+            <div class="form-group"><label>Hal yang Perlu Ditingkatkan</label><textarea id="pel_perbaikan" rows="2" required placeholder="Aspek yang masih perlu perbaikan..."></textarea></div>
+            <button type="submit" class="btn-submit">💾 Simpan Pelaksanaan Supervisi</button>
         </form>
     </div>
 
     <!-- TAB PASCA-SUPERVISI -->
     <div id="PascaSupervisi" class="tab-content">
-        <h2 class="section-title">Lakukan Dialod/Diskusi Pasca-Supervisi</h2>
-        <button type="button" class="btn-submit" style="background:#10b981; width:auto; margin-bottom:10px;" onclick="fetchMasterData()">🔄 Sinkronkan Hasil Observasi</button>
+        <h2 class="section-title">4. Dialog / Diskusi Pasca-Supervisi</h2>
         <form id="formPasca" onsubmit="submitForm(event, 'Pasca-Supervisi')">
             <div class="form-row">
-                <div class="form-group"><label>Nama Guru (Sudah Diobservasi)</label><select id="pasca_nama" required onchange="autoFillPasca()"><option value="">-- Pilih Guru --</option></select></div>
-                <div class="form-group"><label>Tanggal Pasca</label><input type="date" id="pasca_tanggal" required></div>
+                <div class="form-group">
+                    <label>Pilih Guru (Menunggu Pasca-Supervisi)</label>
+                    <select id="pasca_nama" required onchange="autoFillPasca()"><option value="">-- Pilih Guru --</option></select>
+                </div>
+                <div class="form-group"><label>Tanggal Pasca-Supervisi</label><input type="date" id="pasca_tanggal" required></div>
             </div>
             <div class="form-group"><label>Mata Pelajaran - Kelas</label><input type="text" id="pasca_mapel" readonly></div>
-            <div class="form-group"><label>Topik Percakapan</label><textarea id="pasca_topik" rows="2" readonly></textarea></div>
-            <div class="form-group"><label>Catatan Refleksi Guru</label><textarea id="pasca_refleksi" rows="3" required></textarea></div>
-            <div class="form-group"><label>Rencana Tindak Lanjut</label><textarea id="pasca_tindaklanjut" rows="3" required></textarea></div>
-            <button type="submit" class="btn-submit">Simpan Pasca-Supervisi</button>
-            <div id="loadingPasca" class="loader">Menyimpan data...</div>
+            <div class="form-group"><label>Topik Percakapan (Dari Hasil Observasi)</label><textarea id="pasca_topik" rows="2" readonly></textarea></div>
+            <div class="form-group"><label>Catatan Refleksi Guru</label><textarea id="pasca_refleksi" rows="3" required placeholder="Hasil refleksi diri guru setelah pembelajaran..."></textarea></div>
+            <div class="form-group"><label>Rencana Tindak Lanjut</label><textarea id="pasca_tindaklanjut" rows="3" required placeholder="Komitmen pengembangan atau tindak lanjut berikutnya..."></textarea></div>
+            <button type="submit" class="btn-submit">💾 Simpan Pasca-Supervisi</button>
         </form>
     </div>
 </div>
 
-<!-- MODAL EDIT DATA -->
+<!-- MODAL DETAIL LENGKAP PER GURU -->
+<div id="detailModal" class="modal">
+    <div class="modal-content">
+        <div class="section-title" style="margin-bottom:15px;">
+            <span id="detailTitle">Detail Supervisi Guru</span>
+            <button onclick="tutupDetail()" style="background:none; border:none; font-size:1.3rem; cursor:pointer; color:var(--muted);">×</button>
+        </div>
+        <div id="detailBody"></div>
+        <div style="text-align:right; margin-top:15px;">
+            <button onclick="tutupDetail()" class="btn-submit" style="background:#4b5563;">Tutup</button>
+        </div>
+    </div>
+</div>
+
+<!-- MODAL EDIT DATA MENTAH -->
 <div id="editModal" class="modal">
     <div class="modal-content">
-        <h2 class="section-title" style="margin-top:0;">Edit Data Terpilih</h2>
+        <h2 class="section-title" style="margin-top:0;">Edit Rekaman Data</h2>
         <input type="hidden" id="edit_id">
         <div class="form-group"><label>Nama Guru</label><input type="text" id="edit_nama" required></div>
         <div class="form-row">
@@ -200,103 +333,361 @@
 </div>
 
 <script>
-    // MASUKKAN URL WEB APP GOOGLE APPS SCRIPT DI SINI
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfASIweSHlY4r0xx7Sxg9-X6OiFOfd6wcwNCFmGxc4yIgGDMhlI6wLlrY-BCKc4XGCoQ/exec"; 
-    let globalData = []; 
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfASIweSHlY4r0xx7Sxg9-X6OiFOfd6wcwNCFmGxc4yIgGDMhlI6wLlrY-BCKc4XGCoQ/exec";
+    let globalData = [];
+    let groupedCycles = [];
+    let currentDashboardView = 'grouped';
 
-    function openTab(evt, tabName) {
-        let tabcontent = document.getElementsByClassName("tab-content");
-        for (let i = 0; i < tabcontent.length; i++) { tabcontent[i].classList.remove("active"); }
-        let tablinks = document.getElementsByClassName("tab-link");
-        for (let i = 0; i < tablinks.length; i++) { tablinks[i].classList.remove("active"); }
+    function escapeHtml(text) {
+        if (!text) return "-";
+        return String(text)
+            .replace(/&/g, "&")
+            .replace(/</g, "<")
+            .replace(/>/g, ">")
+            .replace(/"/g, """);
+    }
+
+    function formatDateID(dateStr) {
+        if (!dateStr) return "-";
+        const d = new Date(dateStr);
+        return isNaN(d.getTime()) ? dateStr : d.toLocaleDateString('id-ID', { day: '2-digit', month: '2-digit', year: 'numeric' });
+    }
+
+    function openTab(tabName) {
+        document.querySelectorAll(".tab-content").forEach(el => el.classList.remove("active"));
+        document.querySelectorAll(".tab-link").forEach(el => el.classList.remove("active"));
         document.getElementById(tabName).classList.add("active");
-        evt.currentTarget.classList.add("active");
+        const navBtn = document.getElementById("nav-" + tabName);
+        if (navBtn) navBtn.classList.add("active");
+    }
+
+    function switchDashboardView(view) {
+        currentDashboardView = view;
+        document.getElementById('btnViewGrouped').classList.toggle('active', view === 'grouped');
+        document.getElementById('btnViewRaw').classList.toggle('active', view === 'raw');
+        document.getElementById('groupedTableWrapper').style.display = view === 'grouped' ? 'block' : 'none';
+        document.getElementById('rawTableWrapper').style.display = view === 'raw' ? 'block' : 'none';
+    }
+
+    // Mengelompokkan baris data mentah menjadi siklus supervisi per Guru + Mapel
+    function buildCycles(data) {
+        const cycles = [];
+        data.forEach(row => {
+            const key = `${(row.nama || '').trim().toLowerCase()}|${(row.mapel || '').trim().toLowerCase()}`;
+            // Cari siklus aktif untuk guru & mapel yang sama
+            let target = cycles.slice().reverse().find(c => c.key === key && !c.isComplete);
+            
+            // Jika input baru adalah 'Jadwal' dan siklus sebelumnya sudah punya 'Jadwal', buat siklus baru
+            if (!target || (row.tipe === 'Jadwal' && target.stages['Jadwal'])) {
+                target = {
+                    cycleId: 'cyc_' + cycles.length,
+                    key: key,
+                    nama: row.nama,
+                    mapel: row.mapel,
+                    stages: {},
+                    lastDate: row.tanggal,
+                    lastStage: row.tipe,
+                    isComplete: false
+                };
+                cycles.push(target);
+            }
+
+            target.stages[row.tipe] = row;
+            target.lastDate = row.tanggal;
+
+            // Tentukan tahap tertinggi yang sudah dicapai
+            const order = ['Jadwal', 'Pra-Supervisi', 'Pelaksanaan', 'Pasca-Supervisi'];
+            let highest = 'Jadwal';
+            order.forEach(st => { if (target.stages[st]) highest = st; });
+            target.lastStage = highest;
+            target.isComplete = Boolean(target.stages['Pasca-Supervisi']);
+        });
+        return cycles;
     }
 
     function fetchMasterData() {
-        if(SCRIPT_URL === "URL_GAS_ANDA_DISINI") return;
-        document.getElementById('globalLoader').style.display = "block";
-        
+        if (SCRIPT_URL === "URL_GAS_ANDA_DISINI") return;
+        const loader = document.getElementById('globalLoader');
+        loader.innerText = "Mensinkronkan data dengan server...";
+        loader.style.display = "block";
+
         fetch(SCRIPT_URL + "?action=read")
         .then(res => res.json())
         .then(data => {
-            globalData = data; 
-            document.getElementById('globalLoader').style.display = "none";
-            
-            let tbody = document.querySelector("#dataTable tbody");
-            tbody.innerHTML = ""; 
-            if(data.length === 0) {
-                tbody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Belum ada data terekam.</td></tr>";
-            } else {
-                data.forEach(row => {
-                    let tr = document.createElement("tr");
-                    let rawData = encodeURIComponent(JSON.stringify(row));
-                    tr.innerHTML = `
-                        <td>${new Date(row.tanggal).toLocaleDateString('id-ID')}</td>
-                        <td>${row.tipe}</td>
-                        <td>${row.nama}</td>
-                        <td>${row.mapel}</td>
-                        <td>${row.tindakLanjut}</td>
-                        <td class="action-btns">
-                            <button class="btn-edit" onclick="bukaEdit('${rawData}')">Edit</button>
-                            <button class="btn-delete" onclick="hapusData('${row.id}')">Hapus</button>
-                        </td>
-                    `;
-                    tbody.appendChild(tr);
-                });
-            }
-
-            const updateDropdown = (id, tipe) => {
-                let sel = document.getElementById(id);
-                sel.innerHTML = '<option value="">-- Pilih Guru --</option>';
-                data.filter(d => d.tipe === tipe).forEach(g => {
-                    sel.innerHTML += `<option value="${g.nama}">${g.nama}</option>`;
-                });
-            };
-            updateDropdown('pra_nama', 'Jadwal');
-            updateDropdown('pel_nama', 'Pra-Supervisi');
-            updateDropdown('pasca_nama', 'Pelaksanaan');
-
-        }).catch(err => {
-            document.getElementById('globalLoader').style.display = "none";
+            globalData = data;
+            groupedCycles = buildCycles(data);
+            loader.style.display = "none";
+            updateStats();
+            renderDashboard();
+            updateSmartDropdowns();
+        })
+        .catch(err => {
+            loader.style.display = "none";
             console.error('Gagal menarik data:', err);
         });
     }
 
+    function updateStats() {
+        document.getElementById('stat-total').innerText = groupedCycles.length;
+        document.getElementById('stat-jadwal').innerText = groupedCycles.filter(c => c.lastStage === 'Jadwal').length;
+        document.getElementById('stat-pra').innerText = groupedCycles.filter(c => c.lastStage === 'Pra-Supervisi').length;
+        document.getElementById('stat-pel').innerText = groupedCycles.filter(c => c.lastStage === 'Pelaksanaan').length;
+        document.getElementById('stat-done').innerText = groupedCycles.filter(c => c.lastStage === 'Pasca-Supervisi').length;
+    }
+
+    function renderDashboard() {
+        const keyword = document.getElementById('searchInput').value.toLowerCase();
+        const stageFilter = document.getElementById('filterStage').value;
+
+        // 1. RENDER TABEL TERPADU (PER GURU)
+        const gBody = document.querySelector("#groupedTable tbody");
+        gBody.innerHTML = "";
+
+        const filteredCycles = groupedCycles.filter(c => {
+            const matchText = (c.nama + " " + c.mapel).toLowerCase().includes(keyword);
+            const matchStage = stageFilter === "ALL" || c.lastStage === stageFilter;
+            return matchText && matchStage;
+        });
+
+        if (filteredCycles.length === 0) {
+            gBody.innerHTML = "<tr><td colspan='5' style='text-align:center; color:#6b7280; padding:20px;'>Tidak ada data supervisi yang sesuai.</td></tr>";
+        } else {
+            filteredCycles.forEach(c => {
+                const s1 = c.stages['Jadwal'] ? 'done' : '';
+                const s2 = c.stages['Pra-Supervisi'] ? 'done' : (c.lastStage === 'Jadwal' ? 'current' : '');
+                const s3 = c.stages['Pelaksanaan'] ? 'done' : (c.lastStage === 'Pra-Supervisi' ? 'current' : '');
+                const s4 = c.stages['Pasca-Supervisi'] ? 'done' : (c.lastStage === 'Pelaksanaan' ? 'current' : '');
+
+                let statusBadge = '';
+                let nextButton = '';
+
+                if (c.lastStage === 'Jadwal') {
+                    statusBadge = `<span class="badge badge-jadwal">Menunggu Pra-Supervisi</span>`;
+                    nextButton = `<button class="btn-next" onclick="lanjutTahap('PraSupervisi', '${c.cycleId}')">Lanjut Pra ➔</button>`;
+                } else if (c.lastStage === 'Pra-Supervisi') {
+                    const area = c.stages['Pra-Supervisi'].tindakLanjut.replace('Area: ', '');
+                    statusBadge = `<span class="badge badge-pra">Siap Observasi</span><div style="font-size:0.78rem; color:#4b5563; margin-top:4px;">Fokus: ${escapeHtml(area)}</div>`;
+                    nextButton = `<button class="btn-next" onclick="lanjutTahap('Pelaksanaan', '${c.cycleId}')">Observasi ➔</button>`;
+                } else if (c.lastStage === 'Pelaksanaan') {
+                    statusBadge = `<span class="badge badge-pel">Menunggu Pasca-Supervisi</span>`;
+                    nextButton = `<button class="btn-next" onclick="lanjutTahap('PascaSupervisi', '${c.cycleId}')">Pasca ➔</button>`;
+                } else {
+                    const rtl = c.stages['Pasca-Supervisi'].tindakLanjut;
+                    statusBadge = `<span class="badge badge-done">✅ Selesai Supervisi</span><div style="font-size:0.78rem; color:#4b5563; margin-top:4px;">RTL: ${escapeHtml(rtl)}</div>`;
+                }
+
+                const tr = document.createElement("tr");
+                tr.innerHTML = `
+                    <td>
+                        <div style="font-weight:700; color:#111827;">${escapeHtml(c.nama)}</div>
+                        <div style="font-size:0.82rem; color:#6b7280;">${escapeHtml(c.mapel)}</div>
+                    </td>
+                    <td>${formatDateID(c.lastDate)}</td>
+                    <td>
+                        <div class="stepper">
+                            <span class="step-pill ${s1}">1. Jadwal</span><span class="step-arrow">➔</span>
+                            <span class="step-pill ${s2}">2. Pra</span><span class="step-arrow">➔</span>
+                            <span class="step-pill ${s3}">3. Observasi</span><span class="step-arrow">➔</span>
+                            <span class="step-pill ${s4}">4. Pasca</span>
+                        </div>
+                    </td>
+                    <td>${statusBadge}</td>
+                    <td>
+                        <div class="action-btns">
+                            <button class="btn-detail" onclick="bukaDetail('${c.cycleId}')">Detail</button>
+                            ${nextButton}
+                        </div>
+                    </td>
+                `;
+                gBody.appendChild(tr);
+            });
+        }
+
+        // 2. RENDER TABEL LOG MENTAH (UNTUK EDIT / HAPUS)
+        const rBody = document.querySelector("#dataTable tbody");
+        rBody.innerHTML = "";
+        const filteredRaw = globalData.filter(r => (r.nama + " " + r.mapel + " " + r.tipe).toLowerCase().includes(keyword));
+
+        if (filteredRaw.length === 0) {
+            rBody.innerHTML = "<tr><td colspan='6' style='text-align:center;'>Belum ada data terekam.</td></tr>";
+        } else {
+            filteredRaw.forEach(row => {
+                const tr = document.createElement("tr");
+                const rawData = encodeURIComponent(JSON.stringify(row));
+                tr.innerHTML = `
+                    <td>${formatDateID(row.tanggal)}</td>
+                    <td><strong>${escapeHtml(row.tipe)}</strong></td>
+                    <td>${escapeHtml(row.nama)}</td>
+                    <td>${escapeHtml(row.mapel)}</td>
+                    <td>${escapeHtml(row.tindakLanjut)}</td>
+                    <td class="action-btns">
+                        <button class="btn-edit" onclick="bukaEdit('${rawData}')">Edit</button>
+                        <button class="btn-delete" onclick="hapusData('${row.id}')">Hapus</button>
+                    </td>
+                `;
+                rBody.appendChild(tr);
+            });
+        }
+    }
+
+    // Mengisi dropdown hanya dengan guru yang berada pada tahap yang sesuai
+    function updateSmartDropdowns() {
+        const fillSelect = (selectId, targetLastStage) => {
+            const sel = document.getElementById(selectId);
+            sel.innerHTML = '<option value="">-- Pilih Guru --</option>';
+            groupedCycles.filter(c => c.lastStage === targetLastStage).forEach(c => {
+                const opt = document.createElement('option');
+                opt.value = c.cycleId;
+                opt.textContent = `${c.nama} (${c.mapel})`;
+                sel.appendChild(opt);
+            });
+        };
+
+        fillSelect('pra_nama', 'Jadwal');
+        fillSelect('pel_nama', 'Pra-Supervisi');
+        fillSelect('pasca_nama', 'Pelaksanaan');
+    }
+
+    function autoFillPra() {
+        const c = groupedCycles.find(x => x.cycleId === document.getElementById('pra_nama').value);
+        if (c) document.getElementById('pra_mapel').value = c.mapel;
+    }
+
+    function autoFillPelaksanaan() {
+        const c = groupedCycles.find(x => x.cycleId === document.getElementById('pel_nama').value);
+        if (c && c.stages['Pra-Supervisi']) {
+            document.getElementById('pel_mapel').value = c.mapel;
+            document.getElementById('pel_fokus').value = c.stages['Pra-Supervisi'].tindakLanjut.replace('Area: ', '');
+        }
+    }
+
+    function autoFillPasca() {
+        const c = groupedCycles.find(x => x.cycleId === document.getElementById('pasca_nama').value);
+        if (c && c.stages['Pelaksanaan']) {
+            document.getElementById('pasca_mapel').value = c.mapel;
+            const perbaikan = (c.stages['Pelaksanaan'].catatan || '').split('| Perbaikan: ')[1];
+            document.getElementById('pasca_topik').value = perbaikan ? "Observasi: " + perbaikan : c.stages['Pelaksanaan'].catatan;
+        }
+    }
+
+    // Navigasi cepat dari tombol "Lanjut" di Dashboard ke Form berikutnya
+    function lanjutTahap(tabName, cycleId) {
+        openTab(tabName);
+        if (tabName === 'PraSupervisi') {
+            document.getElementById('pra_nama').value = cycleId;
+            autoFillPra();
+        } else if (tabName === 'Pelaksanaan') {
+            document.getElementById('pel_nama').value = cycleId;
+            autoFillPelaksanaan();
+        } else if (tabName === 'PascaSupervisi') {
+            document.getElementById('pasca_nama').value = cycleId;
+            autoFillPasca();
+        }
+    }
+
+    // Menampilkan detail seluruh tahapan dalam 1 modal terstruktur
+    function bukaDetail(cycleId) {
+        const c = groupedCycles.find(x => x.cycleId === cycleId);
+        if (!c) return;
+
+        document.getElementById('detailTitle').innerText = `Rekam Supervisi: ${c.nama} (${c.mapel})`;
+        let html = '';
+
+        if (c.stages['Jadwal']) {
+            const s = c.stages['Jadwal'];
+            html += `<div class="detail-box">
+                <h4>1. Perencanaan Jadwal</h4>
+                <div class="detail-item"><strong>Tanggal Rencana:</strong> ${formatDateID(s.tanggal)}</div>
+                <div class="detail-item"><strong>Mata Pelajaran / Kelas:</strong> ${escapeHtml(s.mapel)}</div>
+            </div>`;
+        }
+
+        if (c.stages['Pra-Supervisi']) {
+            const s = c.stages['Pra-Supervisi'];
+            const parts = (s.catatan || '').split(' | ');
+            html += `<div class="detail-box">
+                <h4>2. Dialog Pra-Supervisi (${formatDateID(s.tanggal)})</h4>
+                <div class="detail-item"><strong>Area Pengembangan:</strong> ${escapeHtml(s.tindakLanjut.replace('Area: ', ''))}</div>
+                <div class="detail-item">${escapeHtml(parts[0] || '')}</div>
+                <div class="detail-item">${escapeHtml(parts[1] || '')}</div>
+            </div>`;
+        }
+
+        if (c.stages['Pelaksanaan']) {
+            const s = c.stages['Pelaksanaan'];
+            const parts = (s.catatan || '').split(' | ');
+            html += `<div class="detail-box">
+                <h4>3. Pelaksanaan & Observasi (${formatDateID(s.tanggal)})</h4>
+                ${parts.map(p => `<div class="detail-item">${escapeHtml(p)}</div>`).join('')}
+            </div>`;
+        }
+
+        if (c.stages['Pasca-Supervisi']) {
+            const s = c.stages['Pasca-Supervisi'];
+            const parts = (s.catatan || '').split(' | ');
+            html += `<div class="detail-box" style="border-left: 4px solid #10b981;">
+                <h4>4. Dialog Pasca-Supervisi (${formatDateID(s.tanggal)})</h4>
+                ${parts.map(p => `<div class="detail-item">${escapeHtml(p)}</div>`).join('')}
+                <div class="detail-item"><strong>Rencana Tindak Lanjut:</strong> ${escapeHtml(s.tindakLanjut)}</div>
+            </div>`;
+        }
+
+        document.getElementById('detailBody').innerHTML = html;
+        document.getElementById('detailModal').style.display = 'block';
+    }
+
+    function tutupDetail() {
+        document.getElementById('detailModal').style.display = 'none';
+    }
+
     function submitForm(e, tipeForm) {
         e.preventDefault();
-        if(SCRIPT_URL === "URL_GAS_ANDA_DISINI") { alert("URL GAS belum diatur!"); return; }
+        if (SCRIPT_URL === "URL_GAS_ANDA_DISINI") { alert("URL GAS belum diatur!"); return; }
 
         let payload = { action: "insert", tipe: tipeForm };
+
         if (tipeForm === 'Jadwal') {
-            payload.nama = document.getElementById('j_nama').value; payload.tanggal = document.getElementById('j_tanggal').value; payload.mapel = document.getElementById('j_mapel').value; payload.tindakLanjut = "Menunggu Pra-Supervisi"; payload.catatan = "-";
+            payload.nama = document.getElementById('j_nama').value;
+            payload.tanggal = document.getElementById('j_tanggal').value;
+            payload.mapel = document.getElementById('j_mapel').value;
+            payload.tindakLanjut = "Menunggu Pra-Supervisi";
+            payload.catatan = "-";
         } else if (tipeForm === 'Pra-Supervisi') {
-            payload.nama = document.getElementById('pra_nama').value; payload.tanggal = document.getElementById('pra_tanggal').value; payload.mapel = document.getElementById('pra_mapel').value; payload.tindakLanjut = "Area: " + document.getElementById('pra_area').value; 
+            const c = groupedCycles.find(x => x.cycleId === document.getElementById('pra_nama').value);
+            payload.nama = c ? c.nama : document.getElementById('pra_nama').value;
+            payload.tanggal = document.getElementById('pra_tanggal').value;
+            payload.mapel = document.getElementById('pra_mapel').value;
+            payload.tindakLanjut = "Area: " + document.getElementById('pra_area').value;
             payload.catatan = "Tujuan: " + document.getElementById('pra_tujuan').value + " | Strategi: " + document.getElementById('pra_strategi').value;
         } else if (tipeForm === 'Pelaksanaan') {
-            payload.nama = document.getElementById('pel_nama').value; payload.tanggal = document.getElementById('pel_tanggal').value; payload.mapel = document.getElementById('pel_mapel').value; payload.tindakLanjut = "Menunggu Pasca-Supervisi";
+            const c = groupedCycles.find(x => x.cycleId === document.getElementById('pel_nama').value);
+            payload.nama = c ? c.nama : document.getElementById('pel_nama').value;
+            payload.tanggal = document.getElementById('pel_tanggal').value;
+            payload.mapel = document.getElementById('pel_mapel').value;
+            payload.tindakLanjut = "Menunggu Pasca-Supervisi";
             payload.catatan = "Fokus: " + document.getElementById('pel_fokus').value + " | Observasi: " + document.getElementById('pel_observasi').value + " | Kekuatan: " + document.getElementById('pel_kekuatan').value + " | Perbaikan: " + document.getElementById('pel_perbaikan').value;
         } else if (tipeForm === 'Pasca-Supervisi') {
-            payload.nama = document.getElementById('pasca_nama').value; payload.tanggal = document.getElementById('pasca_tanggal').value; payload.mapel = document.getElementById('pasca_mapel').value; payload.tindakLanjut = document.getElementById('pasca_tindaklanjut').value;
+            const c = groupedCycles.find(x => x.cycleId === document.getElementById('pasca_nama').value);
+            payload.nama = c ? c.nama : document.getElementById('pasca_nama').value;
+            payload.tanggal = document.getElementById('pasca_tanggal').value;
+            payload.mapel = document.getElementById('pasca_mapel').value;
+            payload.tindakLanjut = document.getElementById('pasca_tindaklanjut').value;
             payload.catatan = "Topik: " + document.getElementById('pasca_topik').value + " | Refleksi: " + document.getElementById('pasca_refleksi').value;
         }
 
-        executeGAS(payload, "Menyimpan...");
+        executeGAS(payload, "Menyimpan data " + tipeForm + "...");
         e.target.reset();
+        openTab('Dashboard');
     }
 
-    function autoFillPra() { let r=globalData.slice().reverse().find(d=>d.nama===document.getElementById('pra_nama').value && d.tipe==='Jadwal'); if(r) document.getElementById('pra_mapel').value=r.mapel; }
-    function autoFillPelaksanaan() { let r=globalData.slice().reverse().find(d=>d.nama===document.getElementById('pel_nama').value && d.tipe==='Pra-Supervisi'); if(r){ document.getElementById('pel_mapel').value=r.mapel; document.getElementById('pel_fokus').value=r.tindakLanjut.replace('Area: ',''); } }
-    function autoFillPasca() { let r=globalData.slice().reverse().find(d=>d.nama===document.getElementById('pasca_nama').value && d.tipe==='Pelaksanaan'); if(r){ document.getElementById('pasca_mapel').value=r.mapel; let perbaikan=r.catatan.split('| Perbaikan: ')[1]; if(perbaikan) document.getElementById('pasca_topik').value="Observasi: "+perbaikan; } }
-
     function hapusData(id) {
-        if(confirm("Apakah Anda yakin ingin menghapus rekaman ini?")) {
-            executeGAS({action: 'delete', id: id}, "Menghapus...");
+        if (confirm("Apakah Anda yakin ingin menghapus rekaman baris ini?")) {
+            executeGAS({ action: 'delete', id: id }, "Menghapus data...");
         }
     }
 
     function bukaEdit(rawJson) {
-        let data = JSON.parse(decodeURIComponent(rawJson));
+        const data = JSON.parse(decodeURIComponent(rawJson));
         document.getElementById('edit_id').value = data.id;
         document.getElementById('edit_nama').value = data.nama;
         document.getElementById('edit_tanggal').value = new Date(data.tanggal).toISOString().split('T')[0];
@@ -309,47 +700,62 @@
     function tutupEdit() { document.getElementById('editModal').style.display = 'none'; }
 
     function simpanEdit() {
-        let payload = {
-            action: 'edit', id: document.getElementById('edit_id').value, nama: document.getElementById('edit_nama').value,
-            tanggal: document.getElementById('edit_tanggal').value, mapel: document.getElementById('edit_mapel').value,
-            tindakLanjut: document.getElementById('edit_tindaklanjut').value, catatan: document.getElementById('edit_catatan').value
+        const payload = {
+            action: 'edit',
+            id: document.getElementById('edit_id').value,
+            nama: document.getElementById('edit_nama').value,
+            tanggal: document.getElementById('edit_tanggal').value,
+            mapel: document.getElementById('edit_mapel').value,
+            tindakLanjut: document.getElementById('edit_tindaklanjut').value,
+            catatan: document.getElementById('edit_catatan').value
         };
-        executeGAS(payload, "Mengupdate...");
+        executeGAS(payload, "Memperbarui data...");
         tutupEdit();
     }
 
     function backupData() {
-        if(globalData.length === 0) { alert("Data masih kosong!"); return; }
+        if (globalData.length === 0) { alert("Data masih kosong!"); return; }
         const blob = new Blob([JSON.stringify(globalData, null, 2)], { type: 'application/json' });
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Backup_SI-APIK_' + new Date().toLocaleDateString('id-ID').replace(/\//g,'-') + '.json';
+        a.download = 'Backup_SI-APIK_' + new Date().toLocaleDateString('id-ID').replace(/\//g, '-') + '.json';
         a.click();
     }
 
     function restoreData(event) {
-        let file = event.target.files[0];
-        if(!file) return;
-        let reader = new FileReader();
+        const file = event.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
         reader.onload = function(e) {
             try {
-                let json = JSON.parse(e.target.result);
-                if(confirm(`Yakin me-restore ${json.length} baris data ke server? Data baru akan ditambahkan (tidak menimpa data lama).`)) {
-                    executeGAS({action: 'bulk_restore', rows: json}, "Merestore...");
+                const json = JSON.parse(e.target.result);
+                if (confirm(`Yakin me-restore ${json.length} baris data ke server?`)) {
+                    executeGAS({ action: 'bulk_restore', rows: json }, "Merestore data...");
                 }
-            } catch(err) { alert("File JSON tidak valid!"); }
+            } catch (err) { alert("File JSON tidak valid!"); }
         };
         reader.readAsText(file);
-        event.target.value = ""; 
+        event.target.value = "";
     }
 
     function executeGAS(payload, loadingMsg) {
-        document.getElementById('globalLoader').innerText = loadingMsg;
-        document.getElementById('globalLoader').style.display = "block";
-        fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
-        .then(() => { setTimeout(() => { fetchMasterData(); alert("Perintah berhasil dieksekusi!"); }, 2000); })
-        .catch(e => { alert("Error jaringan."); document.getElementById('globalLoader').style.display = "none"; });
+        const loader = document.getElementById('globalLoader');
+        loader.innerText = loadingMsg;
+        loader.style.display = "block";
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            mode: 'no-cors',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            setTimeout(() => { fetchMasterData(); }, 1800);
+        })
+        .catch(() => {
+            alert("Terjadi gangguan jaringan.");
+            loader.style.display = "none";
+        });
     }
 </script>
 </body>
