@@ -608,6 +608,201 @@
             font-size: 0.87rem;
         }
 
+        
+        /* =========================================================
+           5. RUBRIK PENILAIAN OTOMATIS, RATING & CATATAN PER RUBRIK
+        ========================================================= */
+        .rubrik-auto-panel {
+            display: none;
+            background: #f8fafc;
+            border: 1px solid #bfdbfe;
+            border-radius: 10px;
+            padding: 1.25rem;
+            margin-bottom: 1.25rem;
+            animation: fadeInSlide 0.25s ease;
+        }
+
+        @keyframes fadeInSlide {
+            from { opacity: 0; transform: translateY(-6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .rubrik-panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1rem;
+            border-bottom: 1px solid #dbeafe;
+        }
+
+        .rubrik-panel-header h3 {
+            margin: 0;
+            font-size: 1rem;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .rubrik-badge-auto {
+            font-size: 0.72rem;
+            font-weight: 700;
+            background: #dbeafe;
+            color: #1e40af;
+            padding: 3px 10px;
+            border-radius: 999px;
+        }
+
+        .rubrik-suggest-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-bottom: 1rem;
+        }
+
+        .rubrik-chip {
+            background: #ffffff;
+            border: 1px solid #93c5fd;
+            color: #1d4ed8;
+            font-size: 0.76rem;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 999px;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .rubrik-chip:hover {
+            background: #eff6ff;
+            border-color: #2563eb;
+        }
+
+        .rubrik-item-row {
+            background: #ffffff;
+            border: 1px solid var(--border-strong);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 0.85rem;
+            display: grid;
+            grid-template-columns: 1.15fr 1.15fr 1.1fr;
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 820px) {
+            .rubrik-item-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .rubrik-col-label {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            margin-bottom: 6px;
+        }
+
+        .rubrik-kriteria-text {
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-main);
+            line-height: 1.45;
+        }
+
+        .rating-options-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .rating-opt-card {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 7px 10px;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            font-size: 0.81rem;
+            font-weight: 600;
+            color: var(--text-body);
+            background: #ffffff;
+            cursor: pointer;
+            transition: all 0.15s;
+            margin: 0;
+        }
+
+        .rating-opt-card input[type="radio"] {
+            width: 15px;
+            height: 15px;
+            margin: 0;
+            accent-color: var(--primary-mid);
+            flex-shrink: 0;
+        }
+
+        .rating-opt-card:hover {
+            background: #f9fafb;
+            border-color: #9ca3af;
+        }
+
+        .rating-opt-card.sel-belum {
+            background: #fef2f2;
+            border-color: #f87171;
+            color: #991b1b;
+        }
+
+        .rating-opt-card.sel-kurang {
+            background: #fffbeb;
+            border-color: #fbbf24;
+            color: #92400e;
+        }
+
+        .rating-opt-card.sel-efektif {
+            background: #f0fdf4;
+            border-color: #4ade80;
+            color: #166534;
+        }
+
+        .rubrik-note-box {
+            width: 100%;
+            min-height: 92px;
+            padding: 8px 10px;
+            border: 1px solid var(--border-strong);
+            border-radius: 6px;
+            font-family: inherit;
+            font-size: 0.84rem;
+            resize: vertical;
+            background: #ffffff;
+        }
+
+        .modal-dialog.wide {
+            max-width: 920px;
+        }
+
+        .rubrik-summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 8px;
+            font-size: 0.84rem;
+        }
+
+        .rubrik-summary-table th, .rubrik-summary-table td {
+            border: 1px solid var(--border-strong);
+            padding: 8px 10px;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        .rubrik-summary-table th {
+            background: #f3f4f6;
+            font-weight: 700;
+            color: var(--text-main);
+        }
+
         @media print {
             .sidebar, .mobile-header, .no-print, button { display: none !important; }
             .main-area { margin-left: 0 !important; }
@@ -907,7 +1102,18 @@
 
                         <div class="form-group">
                             <label>Indikator / Area Pengembangan yang Ingin Dikembangkan</label>
-                            <input type="text" id="in_area" required placeholder="Tuliskan fokus area pengembangan yang hendak dicapai (Contoh: Keteraturan Suasana Kelas)...">
+                            <input type="text" id="in_area" required oninput="handleGuruAreaInput(this.value)" placeholder="Ketik indikator/area pengembangan (Contoh: Keteraturan Suasana Kelas)...">
+                            <div style="font-size:0.78rem; color:var(--text-muted); margin-top:4px;">Ketikkan fokus area pengembangan di atas, maka <b>Rubrik Penilaian, 3 Opsi Rating, dan Kotak Catatan</b> akan muncul otomatis di bawah ini.</div>
+                        </div>
+
+                        <!-- PANEL OTOMATIS: RUBRIK PENILAIAN, OPSI RATING & KOTAK CATATAN -->
+                        <div id="guruRubrikAutoPanel" class="rubrik-auto-panel">
+                            <div class="rubrik-panel-header">
+                                <h3>📋 Rubrik Penilaian & Rating Mandiri <span class="rubrik-badge-auto" id="guruRubrikMatchedTitle">Otomatis</span></h3>
+                                <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="addCustomGuruRubrik()">+ Tambah Butir Rubrik</button>
+                            </div>
+                            <div id="guruRubrikSuggestBar" class="rubrik-suggest-bar"></div>
+                            <div id="guruRubrikItemsContainer"></div>
                         </div>
 
                         <div class="form-group">
@@ -1003,7 +1209,7 @@
 
 <!-- MODAL UNIVERSAL -->
 <div id="universalModal" class="modal-backdrop">
-    <div class="modal-dialog">
+    <div class="modal-dialog" id="uModalDialog">
         <div class="modal-header">
             <h3 id="uModalTitle">Judul</h3>
             <button type="button" class="btn-outline" style="padding:4px 10px;" onclick="closeUModal()">✕</button>
@@ -1022,15 +1228,295 @@
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfASIweSHlY4r0xx7Sxg9-X6OiFOfd6wcwNCFmGxc4yIgGDMhlI6wLlrY-BCKc4XGCoQ/exec";
 
     const RUBRIK_INDIKATOR = {
-        "Keteraturan Suasana Kelas": "Praktik pedagogis berupa pembuatan kesepakatan kelas yang direfleksikan agar lingkungan pembelajaran menjadi teratur dan minimal gangguan sehingga murid dapat melakukan pembelajaran mendalam.",
-        "Penerapan Disiplin Positif": "Praktik pedagogis dalam membangun kesadaran dan tanggung jawab murid melalui konsekuensi logis serta penguatan perilaku positif tanpa hukuman.",
-        "Ekspektasi pada Peserta Didik": "Praktik mengomunikasikan harapan tinggi yang realistis terhadap seluruh murid dan memberikan dukungan setara agar setiap murid mencapai potensi terbaiknya.",
-        "Perhatian dan Kepedulian": "Praktik mendengarkan aktif, berempati, dan merespons kebutuhan belajar maupun emosional murid secara personal di dalam kelas.",
-        "Umpan Balik Konstruktif": "Praktik memberikan umpan balik yang spesifik, berorientasi proses, dan memandu murid memperbaiki hasil belajarnya secara mandiri.",
-        "Instruksi yang Adaptif": "Praktik menyesuaikan strategi, kecepatan, dan materi pembelajaran berdasarkan asesmen awal serta respons murid selama proses belajar.",
-        "Instruksi Pembelajaran": "Praktik menyajikan penjelasan terstruktur, contoh kontekstual, dan pertanyaan pemantik yang membantu murid memahami konsep secara mendalam.",
-        "Aktivitas Interaktif": "Praktik memfasilitasi diskusi kolaboratif dan interaksi aktif antar-murid maupun antara guru dengan murid dalam memecahkan masalah."
+        "Keteraturan Suasana Kelas": {
+            deskripsi: "Praktik pedagogis berupa pembuatan kesepakatan kelas yang direfleksikan agar lingkungan pembelajaran menjadi teratur dan minimal gangguan sehingga murid dapat melakukan pembelajaran mendalam.",
+            butir: [
+                "Guru melakukan komunikasi positif untuk membangun suasana kelas yang kondusif.",
+                "Guru melakukan strategi pengelompokan untuk mengaktifkan keterlibatan peserta didik.",
+                "Guru membuat dan mengingatkan aturan/kesepakatan kelas."
+            ]
+        },
+        "Penerapan Disiplin Positif": {
+            deskripsi: "Praktik pedagogis dalam membangun kesadaran dan tanggung jawab murid melalui konsekuensi logis serta penguatan perilaku positif tanpa hukuman.",
+            butir: [
+                "Guru melakukan refleksi dinamika kelas untuk menerapkan kesepakatan kelas.",
+                "Guru melakukan penguatan positif terhadap perilaku yang sesuai atau mendukung kesepakatan kelas.",
+                "Guru memfasilitasi peserta didik menyadari konsekuensi dan memperbaiki perilaku melanggarnya (restitusi)."
+            ]
+        },
+        "Ekspektasi pada Peserta Didik": {
+            deskripsi: "Praktik mengomunikasikan harapan tinggi yang realistis terhadap seluruh murid dan memberikan dukungan setara agar setiap murid mencapai potensi terbaiknya.",
+            butir: [
+                "Guru mengomunikasikan harapannya yang tinggi terhadap masa depan seluruh peserta didiknya.",
+                "Guru mengomunikasikan harapan positif terhadap semua peserta didik secara setara dan tanpa diskriminasi.",
+                "Guru memberikan tantangan yang bermakna disertai motivasi untuk mencapainya."
+            ]
+        },
+        "Perhatian dan Kepedulian": {
+            deskripsi: "Praktik mendengarkan aktif, berempati, dan merespons kebutuhan belajar maupun emosional murid secara personal di dalam kelas.",
+            butir: [
+                "Guru menunjukkan empati untuk mendapatkan pemahaman utuh tentang peserta didik.",
+                "Guru menunjukkan pemahaman terhadap kebutuhan, kondisi dan karakteristik peserta didik.",
+                "Guru mengakui dan menghargai usaha yang ditunjukkan peserta didik."
+            ]
+        },
+        "Umpan Balik Konstruktif": {
+            deskripsi: "Praktik memberikan umpan balik yang spesifik, berorientasi proses, dan memandu murid memperbaiki hasil belajarnya secara mandiri.",
+            butir: [
+                "Guru memberikan umpan balik spesifik dan berorientasi tujuan.",
+                "Guru memberikan umpan balik yang fokus pada proses atau usaha peserta didik.",
+                "Guru menunjukkan kesediaan mendiskusikan umpan balik dengan peserta didik."
+            ]
+        },
+        "Instruksi yang Adaptif": {
+            deskripsi: "Praktik menyesuaikan strategi, kecepatan, dan materi pembelajaran berdasarkan asesmen awal serta respons murid selama proses belajar.",
+            butir: [
+                "Guru melakukan strategi pembelajaran yang responsif terhadap peserta didik.",
+                "Guru melakukan penyesuaian pembelajaran mengacu kondisi, kebutuhan dan karakteristik peserta didik.",
+                "Guru merefleksikan praktik pembelajaran yang melibatkan peserta didik."
+            ]
+        },
+        "Instruksi Pembelajaran": {
+            deskripsi: "Praktik menyajikan penjelasan terstruktur, contoh kontekstual, dan pertanyaan pemantik yang membantu murid memahami konsep secara mendalam.",
+            butir: [
+                "Guru memberikan penjelasan yang mudah sesuai pemahaman awal peserta didik.",
+                "Guru memberikan contoh yang kontekstual dan relevan dengan keseharian peserta didik.",
+                "Guru menyampaikan penjelasan secara terstruktur dan logis."
+            ]
+        },
+        "Aktivitas Interaktif": {
+            deskripsi: "Praktik memfasilitasi diskusi kolaboratif dan interaksi aktif antar-murid maupun antara guru dengan murid dalam memecahkan masalah.",
+            butir: [
+                "Guru memfasilitasi kegiatan pembelajaran yang memberi peran pada semua peserta didik.",
+                "Guru mengajukan pertanyaan yang menstimulasi proses diskusi dan berpikir kritis.",
+                "Guru memfasilitasi terjadinya diskusi kelompok yang interaktif, kritis dan inklusif."
+            ]
+        }
     };
+
+    const RATING_OPTIONS = [
+        "Belum Dilakukan",
+        "Sudah Dilakukan namun Belum Efektif",
+        "Sudah Dilakukan dan Efektif"
+    ];
+
+    let guruRubrikState = [];
+    let obsRubrikState = [];
+
+    function resolveRubrikForArea(areaText) {
+        const clean = str(areaText);
+        if (!clean) return { matchedKey: "", deskripsi: "", butir: [] };
+        const low = clean.toLowerCase();
+
+        // Cari kecocokan langsung atau sebagian pada indikator standar
+        let foundKey = Object.keys(RUBRIK_INDIKATOR).find(k => k.toLowerCase() === low);
+        if (!foundKey && low.length >= 3) {
+            foundKey = Object.keys(RUBRIK_INDIKATOR).find(k => k.toLowerCase().includes(low) || low.includes(k.toLowerCase()));
+        }
+
+        if (foundKey) {
+            return {
+                matchedKey: foundKey,
+                deskripsi: RUBRIK_INDIKATOR[foundKey].deskripsi,
+                butir: RUBRIK_INDIKATOR[foundKey].butir.slice()
+            };
+        }
+
+        // Jika guru mengetikkan area pengembangan kustom, otomatis susun 3 rubrik penilaian untuk area tersebut
+        return {
+            matchedKey: clean,
+            deskripsi: `Fokus penilaian pelaksanaan dan efektivitas strategi "${clean}" dalam proses pembelajaran di kelas.`,
+            butir: [
+                `Perencanaan dan kesiapan guru dalam menerapkan "${clean}" pada kegiatan pembelajaran.`,
+                `Pelaksanaan praktik "${clean}" secara aktif dan melibatkan seluruh peserta didik di kelas.`,
+                `Refleksi dan evaluasi dampak penerapan "${clean}" terhadap ketercapaian tujuan belajar peserta didik.`
+            ]
+        };
+    }
+
+    function getRatingClass(ratingVal) {
+        if (ratingVal === "Belum Dilakukan") return "sel-belum";
+        if (ratingVal === "Sudah Dilakukan namun Belum Efektif") return "sel-kurang";
+        if (ratingVal === "Sudah Dilakukan dan Efektif") return "sel-efektif";
+        return "";
+    }
+
+    function renderRubrikCards(containerId, stateArr, prefix) {
+        const container = document.getElementById(containerId);
+        if (!container) return;
+        container.innerHTML = "";
+
+        stateArr.forEach((item, idx) => {
+            const row = document.createElement("div");
+            row.className = "rubrik-item-row";
+
+            const optionsHtml = RATING_OPTIONS.map((opt, oIdx) => {
+                const isChecked = item.rating === opt;
+                const selCls = isChecked ? getRatingClass(opt) : "";
+                return `
+                    <label class="rating-opt-card ${selCls}" id="${prefix}_lbl_${idx}_${oIdx}">
+                        <input type="radio" name="${prefix}_rate_${idx}" value="${esc(opt)}" ${isChecked ? "checked" : ""}
+                            onchange="onRubrikRatingChange('${prefix}', ${idx}, '${opt.replace(/'/g, "\'")}')">
+                        <span>${esc(opt)}</span>
+                    </label>
+                `;
+            }).join("");
+
+            const kriteriaHtml = item.isCustom
+                ? `<input type="text" value="${esc(item.kriteria)}" placeholder="Tuliskan kriteria rubrik..." oninput="onRubrikKriteriaChange('${prefix}', ${idx}, this.value)">`
+                : `<div class="rubrik-kriteria-text">${idx + 1}. ${esc(item.kriteria)}</div>`;
+
+            row.innerHTML = `
+                <div>
+                    <div class="rubrik-col-label">Rubrik Penilaian #${idx + 1}</div>
+                    ${kriteriaHtml}
+                </div>
+                <div>
+                    <div class="rubrik-col-label">Pilih Rating</div>
+                    <div class="rating-options-stack">
+                        ${optionsHtml}
+                    </div>
+                </div>
+                <div>
+                    <div class="rubrik-col-label">Catatan Rubrik #${idx + 1}</div>
+                    <textarea class="rubrik-note-box" placeholder="Tulis catatan atau bukti perilaku untuk rubrik #${idx + 1}..."
+                        oninput="onRubrikNoteChange('${prefix}', ${idx}, this.value)">${str(item.catatan)}</textarea>
+                </div>
+            `;
+            container.appendChild(row);
+        });
+    }
+
+    function onRubrikRatingChange(prefix, idx, val) {
+        const arr = (prefix === "guru") ? guruRubrikState : obsRubrikState;
+        if (!arr[idx]) return;
+        arr[idx].rating = val;
+        RATING_OPTIONS.forEach((opt, oIdx) => {
+            const lbl = document.getElementById(`${prefix}_lbl_${idx}_${oIdx}`);
+            if (lbl) {
+                lbl.classList.remove("sel-belum", "sel-kurang", "sel-efektif");
+                if (opt === val) lbl.classList.add(getRatingClass(opt));
+            }
+        });
+    }
+
+    function onRubrikNoteChange(prefix, idx, val) {
+        const arr = (prefix === "guru") ? guruRubrikState : obsRubrikState;
+        if (arr[idx]) arr[idx].catatan = val;
+    }
+
+    function onRubrikKriteriaChange(prefix, idx, val) {
+        const arr = (prefix === "guru") ? guruRubrikState : obsRubrikState;
+        if (arr[idx]) arr[idx].kriteria = val;
+    }
+
+    function handleGuruAreaInput(val) {
+        const panel = document.getElementById("guruRubrikAutoPanel");
+        const clean = str(val);
+        if (!clean) {
+            panel.style.display = "none";
+            guruRubrikState = [];
+            return;
+        }
+
+        panel.style.display = "block";
+        const resolved = resolveRubrikForArea(clean);
+        document.getElementById("guruRubrikMatchedTitle").innerText = resolved.matchedKey;
+
+        // Tampilkan chip saran cepat jika ketikan guru cocok sebagian dengan indikator standar
+        const suggestBar = document.getElementById("guruRubrikSuggestBar");
+        const low = clean.toLowerCase();
+        const matches = Object.keys(RUBRIK_INDIKATOR).filter(k => k.toLowerCase().includes(low) && k.toLowerCase() !== low);
+        if (matches.length > 0) {
+            suggestBar.style.display = "flex";
+            suggestBar.innerHTML = `<span style="font-size:0.75rem; color:var(--text-muted); align-self:center;">Saran Indikator:</span>` +
+                matches.map(m => `<button type="button" class="rubrik-chip" onclick="applySuggestedArea('${m.replace(/'/g, "\'")}')">${esc(m)}</button>`).join("");
+        } else {
+            suggestBar.style.display = "none";
+            suggestBar.innerHTML = "";
+        }
+
+        // Pertahankan pilihan rating & catatan yang sudah diisi guru saat mengetik
+        const prevState = guruRubrikState.slice();
+        const nextState = resolved.butir.map((bText, i) => ({
+            kriteria: bText,
+            rating: (prevState[i] && prevState[i].rating) ? prevState[i].rating : "",
+            catatan: (prevState[i] && prevState[i].catatan) ? prevState[i].catatan : "",
+            isCustom: false
+        }));
+
+        // Pertahankan butir tambahan kustom jika guru menambahkannya
+        prevState.filter(x => x.isCustom).forEach(cItem => nextState.push(cItem));
+
+        guruRubrikState = nextState;
+        renderRubrikCards("guruRubrikItemsContainer", guruRubrikState, "guru");
+    }
+
+    function applySuggestedArea(fullTitle) {
+        const inp = document.getElementById("in_area");
+        inp.value = fullTitle;
+        handleGuruAreaInput(fullTitle);
+    }
+
+    function addCustomGuruRubrik() {
+        guruRubrikState.push({
+            kriteria: "",
+            rating: "",
+            catatan: "",
+            isCustom: true
+        });
+        renderRubrikCards("guruRubrikItemsContainer", guruRubrikState, "guru");
+    }
+
+    function parseRubrikFromCatatan(catatanStr) {
+        const parts = str(catatanStr).split(" | ");
+        const items = [];
+        parts.forEach(p => {
+            const m = p.match(/^Rubrik\s*(\d+):\s*(.+?)\s*\[Rating:\s*(.*?)\]\s*\[Catatan:\s*(.*?)\]$/);
+            if (m) {
+                items.push({
+                    kriteria: m[2].trim(),
+                    rating: m[3].trim(),
+                    catatan: m[4].trim()
+                });
+            }
+        });
+        return items;
+    }
+
+    function renderRubrikSummaryHTML(items) {
+        if (!items || !items.length) return "";
+        const rows = items.map((it, idx) => {
+            let badgeStyle = "background:#f3f4f6; color:#374151;";
+            if (it.rating === "Belum Dilakukan") badgeStyle = "background:#fee2e2; color:#b91c1c;";
+            else if (it.rating === "Sudah Dilakukan namun Belum Efektif") badgeStyle = "background:#fef3c7; color:#92400e;";
+            else if (it.rating === "Sudah Dilakukan dan Efektif") badgeStyle = "background:#dcfce7; color:#15803d;";
+
+            return `
+                <tr>
+                    <td><b>${idx + 1}.</b> ${esc(it.kriteria)}</td>
+                    <td><span style="display:inline-block; padding:3px 9px; border-radius:6px; font-weight:600; font-size:0.78rem; ${badgeStyle}">${esc(it.rating || "-")}</span></td>
+                    <td>${esc(it.catatan || "-")}</td>
+                </tr>
+            `;
+        }).join("");
+
+        return `
+            <div style="margin-top:10px;">
+                <b style="font-size:0.86rem; color:var(--text-main);">Rincian Penilaian Rubrik & Catatan:</b>
+                <table class="rubrik-summary-table">
+                    <thead>
+                        <tr>
+                            <th style="width:42%;">Rubrik Penilaian</th>
+                            <th style="width:28%;">Rating</th>
+                            <th style="width:30%;">Catatan</th>
+                        </tr>
+                    </thead>
+                    <tbody>${rows}</tbody>
+                </table>
+            </div>
+        `;
+    }
 
     let rawRows = [];
     let cycles = [];
@@ -1283,7 +1769,7 @@
         const pra = c.stages["Pra-Supervisi"];
         if (pra) {
             const area = str(pra.tindakLanjut).replace("Area: ", "");
-            const parts = str(pra.catatan).split(" | ").filter(p => !p.startsWith("StatusPegawai:"));
+            const parts = str(pra.catatan).split(" | ").filter(p => !p.startsWith("StatusPegawai:") && !p.startsWith("Rubrik "));
             document.getElementById("wsAreaName").innerText = area || "-";
             document.getElementById("wsPraktikDesc").innerHTML = parts.map(p => `<div style="margin-bottom:3px;">${esc(p)}</div>`).join("");
         } else {
@@ -1333,9 +1819,11 @@
     /* =========================================================
        MODAL INTERAKTIF (RUBRIK, DETAIL, & 4 FORM KEPALA SEKOLAH)
     ========================================================= */
-    function openUModal(title, htmlContent) {
+    function openUModal(title, htmlContent, isWide = false) {
         document.getElementById("uModalTitle").innerText = title;
         document.getElementById("uModalBody").innerHTML = htmlContent;
+        const dlg = document.getElementById("uModalDialog");
+        if (dlg) dlg.classList.toggle("wide", Boolean(isWide));
         document.getElementById("universalModal").style.display = "block";
     }
     function closeUModal() {
@@ -1347,29 +1835,33 @@
         if (!c || !c.stages["Pra-Supervisi"]) return alert("Perencanaan guru belum tersedia.");
         const pra = c.stages["Pra-Supervisi"];
         const area = str(pra.tindakLanjut).replace("Area: ", "");
-        const rubrikText = RUBRIK_INDIKATOR[area] || "Fokus peningkatan praktik pembelajaran sesuai kesepakatan perencanaan guru dan kepala sekolah.";
-        const details = str(pra.catatan).split(" | ").filter(p => !p.startsWith("StatusPegawai:"));
+        const resolved = resolveRubrikForArea(area);
+        const parsedRubrik = parseRubrikFromCatatan(pra.catatan);
+        const details = str(pra.catatan).split(" | ").filter(p => !p.startsWith("StatusPegawai:") && !p.startsWith("Rubrik "));
 
         openUModal("Rubrik & Rincian Perencanaan Guru", `
             <div class="detail-row"><b>Indikator / Area Pilihan:</b> ${esc(area)}</div>
-            <div class="detail-row"><b>Fokus Rubrik Observasi:</b><br>${esc(rubrikText)}</div>
+            <div class="detail-row"><b>Deskripsi Fokus Rubrik:</b><br>${esc(resolved.deskripsi)}</div>
             ${details.map(d => `<div class="detail-row">${esc(d)}</div>`).join("")}
+            ${renderRubrikSummaryHTML(parsedRubrik)}
             <div style="text-align:right; margin-top:12px;"><button type="button" class="btn-dark sm" onclick="closeUModal()">Tutup</button></div>
-        `);
+        `, parsedRubrik.length > 0);
     }
 
     function modalDetailStage(stageKey, modalTitle) {
         const c = cycles.find(x => x.cycleId === selectedCycleId);
         if (!c || !c.stages[stageKey]) return;
         const s = c.stages[stageKey];
-        const parts = str(s.catatan).split(" | ");
+        const parsedRubrik = parseRubrikFromCatatan(s.catatan);
+        const parts = str(s.catatan).split(" | ").filter(p => !p.startsWith("Rubrik "));
         openUModal(modalTitle, `
             <div class="detail-row"><b>Nama Guru:</b> ${esc(c.nama)} (${esc(c.mapel)})</div>
             <div class="detail-row"><b>Tanggal Pelaksanaan:</b> ${formatIndoFull(s.tanggal)}</div>
             <div class="detail-row"><b>Ringkasan / Status:</b> ${esc(s.tindakLanjut)}</div>
             ${parts.map(p => `<div class="detail-row">${esc(p)}</div>`).join("")}
+            ${renderRubrikSummaryHTML(parsedRubrik)}
             <div style="text-align:right; margin-top:12px;"><button type="button" class="btn-dark sm" onclick="closeUModal()">Tutup</button></div>
-        `);
+        `, parsedRubrik.length > 0);
     }
 
     // Form Tambah Pra-Supervisi jika guru baru input jadwal saja
@@ -1390,32 +1882,48 @@
         `);
     }
 
-    // Kartu 1: Observasi Praktik Kinerja
+    // Kartu 1: Observasi Praktik Kinerja (dengan Rubrik Otomatis, 3 Opsi Rating & Catatan per Rubrik)
     function modalStep1Observasi(cycleId) {
         const c = cycles.find(x => x.cycleId === cycleId);
         const today = new Date().toISOString().split("T")[0];
-        const area = c.stages["Pra-Supervisi"] ? str(c.stages["Pra-Supervisi"].tindakLanjut).replace("Area: ", "") : "Umum";
+        const pra = c.stages["Pra-Supervisi"];
+        const area = pra ? str(pra.tindakLanjut).replace("Area: ", "") : "Umum";
+        const resolved = resolveRubrikForArea(area);
+        const guruSavedRubrik = pra ? parseRubrikFromCatatan(pra.catatan) : [];
+
+        obsRubrikState = (guruSavedRubrik.length > 0 ? guruSavedRubrik : resolved.butir.map(b => ({
+            kriteria: b,
+            rating: "",
+            catatan: ""
+        }))).map(x => ({
+            kriteria: x.kriteria,
+            rating: x.rating || "",
+            catatan: x.catatan || "",
+            isCustom: false
+        }));
+
         openUModal(`Isi Hasil Observasi Praktik Kinerja - ${c.nama}`, `
             <form onsubmit="saveStepForm(event, '${cycleId}', 'Pelaksanaan')">
                 <div class="form-grid">
                     <div class="form-group" style="margin:0;"><label>Tanggal Observasi</label><input type="date" id="f_tgl" value="${today}" required></div>
                     <div class="form-group" style="margin:0;"><label>Fokus Area Pengembangan</label><input type="text" id="f_fokus" value="${esc(area)}" readonly></div>
                 </div>
-                <div class="form-group"><label>Penilaian Keterlaksanaan Fokus Perilaku</label>
-                    <select id="f_rating" required>
-                        <option value="Dilakukan dan Efektif">Dilakukan dan Efektif</option>
-                        <option value="Dilakukan tapi Belum Efektif">Dilakukan tapi Belum Efektif</option>
-                        <option value="Belum Dilakukan">Belum Dilakukan</option>
-                    </select>
+
+                <div class="form-group">
+                    <label>Penilaian Per Butir Rubrik (Pilih Rating & Isi Catatan Setiap Rubrik)</label>
+                    <div id="obsRubrikItemsContainer"></div>
                 </div>
-                <div class="form-group"><label>Catatan Observasi Deskriptif</label><textarea id="f_obs" rows="3" required placeholder="Catat bukti perilaku guru dan respon murid..."></textarea></div>
+
+                <div class="form-group"><label>Catatan Observasi Umum / Ringkasan</label><textarea id="f_obs" rows="2" required placeholder="Catat bukti perilaku guru dan respon murid secara keseluruhan..."></textarea></div>
                 <div class="form-group"><label>Rekomendasi Perbaikan / Pengembangan</label><textarea id="f_rek" rows="2" required placeholder="Saran peningkatan untuk diskusi tindak lanjut..."></textarea></div>
                 <div style="display:flex; gap:8px; justify-content:flex-end;">
                     <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
                     <button type="submit" class="btn-dark sm">Simpan Hasil Observasi</button>
                 </div>
             </form>
-        `);
+        `, true);
+
+        renderRubrikCards("obsRubrikItemsContainer", obsRubrikState, "obs");
     }
 
     // Kartu 2: Penilaian Rencana Tindak Lanjut
@@ -1501,8 +2009,24 @@
             payload.tindakLanjut = "Area: " + document.getElementById("f_area").value;
             payload.catatan = "Tujuan: " + document.getElementById("f_tujuan").value + " | Strategi: " + document.getElementById("f_strategi").value;
         } else if (tipeStage === "Pelaksanaan") {
-            payload.tindakLanjut = document.getElementById("f_rating").value;
-            payload.catatan = "Fokus: " + document.getElementById("f_fokus").value + " | Observasi: " + document.getElementById("f_obs").value + " | Rekomendasi: " + document.getElementById("f_rek").value;
+            const unrated = obsRubrikState.find(r => !r.rating);
+            if (unrated) {
+                alert("Silakan pilih rating untuk seluruh butir rubrik penilaian terlebih dahulu.");
+                return;
+            }
+            const counts = {};
+            obsRubrikState.forEach(r => { counts[r.rating] = (counts[r.rating] || 0) + 1; });
+            const dominantRating = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "Sudah Dilakukan dan Efektif";
+
+            const rubrikSerialized = obsRubrikState.map((r, idx) =>
+                `Rubrik ${idx + 1}: ${str(r.kriteria).replace(/\|/g, "/")} [Rating: ${r.rating}] [Catatan: ${str(r.catatan || "-").replace(/\|/g, "/")}]`
+            ).join(" | ");
+
+            payload.tindakLanjut = dominantRating;
+            payload.catatan = "Fokus: " + document.getElementById("f_fokus").value +
+                " | Observasi: " + document.getElementById("f_obs").value +
+                " | Rekomendasi: " + document.getElementById("f_rek").value +
+                (rubrikSerialized ? " | " + rubrikSerialized : "");
         } else if (tipeStage === "Tindak-Lanjut") {
             payload.tindakLanjut = document.getElementById("f_rtl").value;
             payload.catatan = "Refleksi: " + document.getElementById("f_refleksi").value + " | Dukungan KS: " + document.getElementById("f_dukungan").value;
@@ -1533,6 +2057,17 @@
         const tujuan = str(document.getElementById("in_tujuan").value);
         const strategi = str(document.getElementById("in_strategi").value);
 
+        const activeRubriks = guruRubrikState.filter(r => str(r.kriteria) !== "");
+        const unrated = activeRubriks.find(r => !r.rating);
+        if (activeRubriks.length > 0 && unrated) {
+            alert("Silakan pilih opsi rating untuk setiap rubrik penilaian sebelum menyimpan.");
+            return;
+        }
+
+        const rubrikSerialized = activeRubriks.map((r, idx) =>
+            `Rubrik ${idx + 1}: ${str(r.kriteria).replace(/\|/g, "/")} [Rating: ${r.rating}] [Catatan: ${str(r.catatan || "-").replace(/\|/g, "/")}]`
+        ).join(" | ");
+
         const payload = {
             action: "insert",
             tipe: "Pra-Supervisi",
@@ -1540,13 +2075,16 @@
             tanggal: tanggal,
             mapel: `${mapel} | ${statusPeg}`,
             tindakLanjut: "Area: " + area,
-            catatan: `Tujuan: ${tujuan} | Strategi: ${strategi} | StatusPegawai: ${statusPeg}`
+            catatan: `Tujuan: ${tujuan} | Strategi: ${strategi} | StatusPegawai: ${statusPeg}` +
+                (rubrikSerialized ? ` | ${rubrikSerialized}` : "")
         };
 
-        sendToGAS(payload, "Mengirim Jadwal & Area Pengembangan Guru...", () => {
+        sendToGAS(payload, "Mengirim Jadwal, Area Pengembangan & Rubrik Guru...", () => {
             e.target.reset();
+            guruRubrikState = [];
+            document.getElementById("guruRubrikAutoPanel").style.display = "none";
             navigate("daftar");
-            alert("Perencanaan jadwal & area pengembangan berhasil dikirim ke Kepala Sekolah!");
+            alert("Perencanaan jadwal, area pengembangan, dan penilaian rubrik berhasil dikirim!");
         });
     }
 
@@ -1695,3 +2233,4 @@
 </script>
 </body>
 </html>
+Menyinkronkan data rating rubrik dan catatan observasi pada penyimpanan backend
