@@ -3,1320 +3,1238 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SMART SI-APIK SANG21 | Sistem Supervisi Akademik</title>
+    <title>SMART SI-APIK SANG21 — Executive Bento Edition</title>
     <style>
         /* =========================================================
-           1. VARIABEL & RESET DASAR
+           1. DESIGN SYSTEM — MODERN EMERALD & SLATE BENTO UI
         ========================================================= */
         :root {
-            --primary: #0b5394;
-            --primary-mid: #1d63b8;
-            --primary-soft: #eff6ff;
-            --dark-btn: #242424;
-            --dark-btn-hover: #3f3f46;
-            --bg-app: #f3f4f6;
+            --bg-canvas: #f1f5f9;
             --surface: #ffffff;
-            --text-main: #111827;
-            --text-body: #374151;
-            --text-muted: #6b7280;
-            --border: #e5e7eb;
-            --border-strong: #d1d5db;
-            --success-bg: #dcfce7;
-            --success-text: #15803d;
-            --danger-bg: #fee2e2;
-            --danger-text: #b91c1c;
-            --sidebar-w: 260px;
+            --surface-alt: #f8fafc;
+            --ink-900: #0f172a;
+            --ink-700: #334155;
+            --ink-500: #64748b;
+            --ink-400: #94a3b8;
+            --line: #e2e8f0;
+            --line-strong: #cbd5e1;
+
+            --emerald-900: #064e3b;
+            --emerald-700: #047857;
+            --emerald-600: #059669;
+            --emerald-100: #d1fae5;
+            --emerald-50: #ecfdf5;
+
+            --amber-700: #b45309;
+            --amber-100: #fef3c7;
+            --amber-50: #fffbeb;
+
+            --sky-700: #0369a1;
+            --sky-100: #e0f2fe;
+            --sky-50: #f0f9ff;
+
+            --rose-700: #be123c;
+            --rose-100: #ffe4e6;
+            --rose-50: #fff1f2;
+
+            --radius-xl: 18px;
+            --radius-lg: 14px;
+            --radius-md: 10px;
+            --radius-sm: 8px;
+            --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.05);
+            --shadow-lg: 0 20px 40px rgba(15, 23, 42, 0.14);
         }
 
         * { box-sizing: border-box; }
         body {
             margin: 0;
-            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-            background: var(--bg-app);
-            color: var(--text-body);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--bg-canvas);
+            color: var(--ink-700);
             line-height: 1.5;
+            -webkit-font-smoothing: antialiased;
         }
 
         /* =========================================================
-           2. STRUKTUR LAYOUT UTAMA (SIDEBAR + KONTEN)
+           2. TOP COMMAND HEADER & ROLE SWITCHER
         ========================================================= */
-        .app-shell {
-            display: flex;
-            min-height: 100vh;
-        }
-
-        .sidebar {
-            width: var(--sidebar-w);
-            background: var(--surface);
-            border-right: 1px solid var(--border);
-            display: flex;
-            flex-direction: column;
-            position: fixed;
-            top: 0;
-            bottom: 0;
-            left: 0;
-            z-index: 200;
-            transition: transform 0.25s ease;
-        }
-
-        .sidebar-brand {
-            padding: 1.15rem 1.25rem;
-            border-bottom: 1px solid var(--border);
-            display: flex;
-            align-items: center;
-            gap: 10px;
-        }
-
-        .sidebar-brand img {
-            width: 38px;
-            height: 38px;
-            border-radius: 8px;
-            object-fit: contain;
-        }
-
-        .sidebar-brand h1 {
-            margin: 0;
-            font-size: 1rem;
-            font-weight: 800;
-            color: var(--primary);
-            letter-spacing: 0.2px;
-        }
-
-        .sidebar-brand span {
-            display: block;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-weight: 500;
-        }
-
-        .sidebar-menu {
-            padding: 1rem 0.75rem;
-            flex: 1;
-            overflow-y: auto;
-        }
-
-        .menu-group-label {
-            font-size: 0.7rem;
-            font-weight: 700;
-            color: var(--text-muted);
-            text-transform: uppercase;
-            letter-spacing: 0.6px;
-            padding: 0.75rem 0.75rem 0.35rem;
-        }
-
-        .menu-item {
-            width: 100%;
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            padding: 0.68rem 0.85rem;
-            margin-bottom: 4px;
-            border: none;
-            border-radius: 8px;
-            background: transparent;
-            color: var(--text-body);
-            font-size: 0.88rem;
-            font-weight: 600;
-            text-align: left;
-            cursor: pointer;
-            transition: all 0.15s;
-        }
-
-        .menu-item:hover {
-            background: #f3f4f6;
-            color: var(--text-main);
-        }
-
-        .menu-item.active {
-            background: var(--primary-soft);
-            color: var(--primary-mid);
-        }
-
-        .sidebar-footer {
-            padding: 0.9rem 1.1rem;
-            border-top: 1px solid var(--border);
-            font-size: 0.76rem;
-            color: var(--text-muted);
-            background: #f9fafb;
-        }
-
-        .main-area {
-            flex: 1;
-            margin-left: var(--sidebar-w);
-            display: flex;
-            flex-direction: column;
-            min-width: 0;
-        }
-
-        .mobile-header {
-            display: none;
-            background: var(--surface);
-            border-bottom: 1px solid var(--border);
-            padding: 0.75rem 1rem;
-            align-items: center;
-            justify-content: space-between;
+        .topbar {
             position: sticky;
             top: 0;
-            z-index: 150;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--line);
         }
 
-        .content-wrap {
-            max-width: 1040px;
-            width: 100%;
-            margin: 1.5rem auto;
-            padding: 0 1.25rem;
-        }
-
-        .page-view { display: none; }
-        .page-view.active { display: block; }
-
-        @media (max-width: 860px) {
-            .sidebar { transform: translateX(-100%); }
-            .sidebar.open { transform: translateX(0); box-shadow: 4px 0 20px rgba(0,0,0,0.15); }
-            .main-area { margin-left: 0; }
-            .mobile-header { display: flex; }
-        }
-
-        /* =========================================================
-           3. KOMPONEN UI (ALA RUANG GTK / PMM)
-        ========================================================= */
-        .card {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-radius: 10px;
-            padding: 1.5rem;
-            margin-bottom: 1.25rem;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
-        }
-
-        .btn-dark {
-            background: var(--dark-btn);
-            color: #ffffff;
-            border: none;
-            padding: 9px 20px;
-            border-radius: 6px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.15s;
-            white-space: nowrap;
-        }
-
-        .btn-dark:hover { background: var(--dark-btn-hover); }
-        .btn-dark.sm { padding: 7px 15px; font-size: 0.82rem; }
-        .btn-dark:disabled { background: #9ca3af; cursor: not-allowed; }
-
-        .btn-outline {
-            background: #ffffff;
-            color: var(--text-main);
-            border: 1px solid var(--border-strong);
-            padding: 8px 14px;
-            border-radius: 6px;
-            font-size: 0.84rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background 0.15s;
-        }
-
-        .btn-outline:hover { background: #f3f4f6; }
-
-        .btn-link {
-            background: none;
-            border: none;
-            color: var(--primary-mid);
-            font-size: 0.85rem;
-            font-weight: 600;
-            cursor: pointer;
-            padding: 4px 6px;
-        }
-
-        .btn-link:hover { text-decoration: underline; }
-
-        /* Beranda Kepala Sekolah */
-        .ks-top-head {
+        .topbar-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0.75rem 1.25rem;
             display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            margin-bottom: 1.25rem;
+            align-items: center;
+            justify-content: space-between;
+            gap: 14px;
+            flex-wrap: wrap;
         }
 
-        .ks-emblem {
-            width: 56px;
-            height: 56px;
+        .brand-cluster {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .brand-logo {
+            width: 42px;
+            height: 42px;
             border-radius: 12px;
-            background: #ffffff;
-            border: 1px solid var(--border);
+            background: linear-gradient(135deg, var(--emerald-900), var(--emerald-600));
+            color: #ffffff;
             display: flex;
             align-items: center;
             justify-content: center;
-            padding: 6px;
+            font-weight: 800;
+            font-size: 1.05rem;
+            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.25);
+            overflow: hidden;
             flex-shrink: 0;
         }
 
-        .ks-emblem img {
+        .brand-logo img {
             width: 100%;
             height: 100%;
             object-fit: contain;
-        }
-
-        .ks-role-pill {
-            display: inline-block;
-            font-size: 0.7rem;
-            font-weight: 700;
-            padding: 3px 10px;
-            border: 1px solid var(--border-strong);
-            border-radius: 999px;
-            color: var(--text-body);
-            background: #f9fafb;
-            vertical-align: middle;
-        }
-
-        .school-card {
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            padding: 1.2rem 1.4rem;
-            max-width: 430px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 14px;
-            margin-bottom: 1rem;
-        }
-
-        .info-strip {
-            background: #eff6ff;
-            border-radius: 6px;
-            padding: 10px 14px;
-            font-size: 0.84rem;
-            color: #1e40af;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-
-        .blue-banner {
-            background: linear-gradient(90deg, #0b5394 0%, #2b78c5 55%, #6fa8dc 100%);
-            color: #ffffff;
-            padding: 1.35rem 1.65rem;
-            border-radius: 10px 10px 0 0;
-        }
-
-        .blue-banner h2 { margin: 0 0 4px; font-size: 1.3rem; }
-        .blue-banner p { margin: 0; font-size: 0.88rem; opacity: 0.95; }
-
-        .banner-body {
-            background: var(--surface);
-            border: 1px solid var(--border);
-            border-top: none;
-            border-radius: 0 0 10px 10px;
-            padding: 1.4rem 1.65rem;
-        }
-
-        .progress-panel {
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            padding: 1.2rem 1.4rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 16px;
-        }
-
-        .ring-box {
-            position: relative;
-            width: 66px;
-            height: 66px;
-            flex-shrink: 0;
-        }
-
-        .ring-label {
-            position: absolute;
-            inset: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: 700;
-            font-size: 0.92rem;
-            color: var(--primary-mid);
-        }
-
-        /* Filter & Tabel Daftar Guru */
-        .filter-pills {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-bottom: 1rem;
-        }
-
-        .f-pill {
-            padding: 6px 14px;
-            border-radius: 999px;
-            border: 1px solid var(--border-strong);
             background: #ffffff;
+            padding: 3px;
+        }
+
+        .brand-title {
+            font-size: 1rem;
+            font-weight: 800;
+            color: var(--ink-900);
+            letter-spacing: -0.2px;
+            margin: 0;
+        }
+
+        .brand-sub {
+            font-size: 0.75rem;
+            color: var(--ink-500);
+            display: block;
+        }
+
+        .role-switcher {
+            display: inline-flex;
+            background: var(--bg-canvas);
+            padding: 4px;
+            border-radius: 999px;
+            border: 1px solid var(--line);
+        }
+
+        .role-btn {
+            border: none;
+            background: transparent;
+            padding: 7px 16px;
+            border-radius: 999px;
             font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-body);
+            font-weight: 700;
+            color: var(--ink-500);
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .role-btn.active {
+            background: var(--ink-900);
+            color: #ffffff;
+            box-shadow: 0 2px 6px rgba(15, 23, 42, 0.18);
+        }
+
+        .sync-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            border: 1px solid var(--line);
+            background: var(--surface);
+            color: var(--ink-700);
             cursor: pointer;
         }
 
-        .f-pill.active {
-            background: var(--primary-soft);
-            border-color: var(--primary-mid);
-            color: var(--primary-mid);
+        .sync-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--emerald-600);
+        }
+        .sync-dot.offline { background: var(--amber-700); }
+        .sync-dot.syncing { background: var(--sky-700); animation: pulse 1s infinite; }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.4; transform: scale(1.25); }
         }
 
-        .pmm-table {
+        /* Sub-nav bar untuk Kepala Sekolah */
+        .subnav-bar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--line);
+        }
+
+        .subnav-inner {
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1.25rem;
+            display: flex;
+            gap: 6px;
+            overflow-x: auto;
+        }
+
+        .subnav-tab {
+            border: none;
+            background: none;
+            padding: 12px 16px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--ink-500);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+            transition: all 0.15s;
+        }
+
+        .subnav-tab:hover { color: var(--ink-900); }
+        .subnav-tab.active {
+            color: var(--emerald-700);
+            border-bottom-color: var(--emerald-600);
+        }
+
+        /* =========================================================
+           3. LAYOUT CONTAINER & BENTO GRID
+        ========================================================= */
+        .container {
+            max-width: 1240px;
+            margin: 1.5rem auto 3rem;
+            padding: 0 1.25rem;
+        }
+
+        .view-pane { display: none; }
+        .view-pane.active { display: block; animation: fadeIn 0.2s ease; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Hero Banner Executive */
+        .hero-bento {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 16px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 880px) {
+            .hero-bento { grid-template-columns: 1fr; }
+        }
+
+        .hero-card {
+            background: linear-gradient(135deg, #064e3b 0%, #047857 55%, #0d9488 100%);
+            color: #ffffff;
+            border-radius: var(--radius-xl);
+            padding: 1.65rem 1.85rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            box-shadow: var(--shadow-sm);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-card::after {
+            content: "";
+            position: absolute;
+            right: -40px;
+            bottom: -50px;
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            pointer-events: none;
+        }
+
+        .hero-pill {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.16);
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .hero-card h2 {
+            margin: 0 0 6px;
+            font-size: 1.45rem;
+            font-weight: 800;
+            letter-spacing: -0.3px;
+        }
+
+        .hero-card p {
+            margin: 0 0 1.25rem;
+            font-size: 0.88rem;
+            opacity: 0.92;
+            max-width: 540px;
+        }
+
+        .hero-meta-strip {
+            display: flex;
+            gap: 16px;
+            flex-wrap: wrap;
+            font-size: 0.8rem;
+            background: rgba(0, 0, 0, 0.18);
+            padding: 10px 14px;
+            border-radius: var(--radius-md);
+            width: fit-content;
+        }
+
+        .gauge-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            box-shadow: var(--shadow-xs);
+        }
+
+        .gauge-wrap {
+            position: relative;
+            width: 96px;
+            height: 96px;
+            flex-shrink: 0;
+        }
+
+        .gauge-text {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        .gauge-pct {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--emerald-700);
+            line-height: 1.1;
+        }
+
+        .gauge-sub {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: var(--ink-500);
+        }
+
+        /* KPI Bento Strip */
+        .kpi-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (max-width: 880px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 480px) { .kpi-grid { grid-template-columns: 1fr; } }
+
+        .kpi-box {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem 1.25rem;
+            box-shadow: var(--shadow-xs);
+            cursor: pointer;
+            transition: transform 0.15s, border-color 0.15s;
+        }
+
+        .kpi-box:hover {
+            transform: translateY(-2px);
+            border-color: var(--emerald-600);
+        }
+
+        .kpi-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 8px;
+        }
+
+        .kpi-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--ink-500);
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .kpi-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1rem;
+        }
+
+        .kpi-val {
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: var(--ink-900);
+            line-height: 1.15;
+        }
+
+        .kpi-foot {
+            font-size: 0.76rem;
+            color: var(--ink-500);
+            margin-top: 4px;
+        }
+
+        /* =========================================================
+           4. TOOLBAR & KANBAN / TABLE SWITCHER
+        ========================================================= */
+        .panel-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-xl);
+            padding: 1.4rem;
+            box-shadow: var(--shadow-xs);
+            margin-bottom: 1.5rem;
+        }
+
+        .toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 1.25rem;
+        }
+
+        .search-box {
+            position: relative;
+            width: 280px;
+            max-width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 9px 14px 9px 36px;
+            border: 1px solid var(--line-strong);
+            border-radius: 999px;
+            font-size: 0.85rem;
+            background: var(--surface-alt);
+        }
+
+        .search-box span {
+            position: absolute;
+            left: 13px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 0.85rem;
+            color: var(--ink-400);
+        }
+
+        .view-toggle {
+            display: inline-flex;
+            background: var(--bg-canvas);
+            padding: 3px;
+            border-radius: 10px;
+            border: 1px solid var(--line);
+        }
+
+        .vt-btn {
+            border: none;
+            background: transparent;
+            padding: 6px 12px;
+            border-radius: 7px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--ink-500);
+            cursor: pointer;
+        }
+
+        .vt-btn.active {
+            background: var(--surface);
+            color: var(--ink-900);
+            box-shadow: var(--shadow-xs);
+        }
+
+        /* Kanban 4 Kolom */
+        .kanban-board {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 14px;
+            align-items: start;
+        }
+
+        @media (max-width: 1024px) { .kanban-board { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 600px) { .kanban-board { grid-template-columns: 1fr; } }
+
+        .kanban-col {
+            background: var(--surface-alt);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-lg);
+            padding: 12px;
+            min-height: 260px;
+        }
+
+        .kanban-col-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 10px;
+            margin-bottom: 10px;
+            border-bottom: 2px solid var(--line);
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--ink-900);
+        }
+
+        .col-count {
+            background: var(--surface);
+            border: 1px solid var(--line-strong);
+            padding: 2px 8px;
+            border-radius: 999px;
+            font-size: 0.74rem;
+        }
+
+        .teacher-card {
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            margin-bottom: 10px;
+            box-shadow: var(--shadow-xs);
+            transition: all 0.15s;
+            cursor: pointer;
+        }
+
+        .teacher-card:hover {
+            border-color: var(--emerald-600);
+            box-shadow: var(--shadow-sm);
+            transform: translateY(-2px);
+        }
+
+        .tc-name {
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: var(--ink-900);
+            margin-bottom: 2px;
+        }
+
+        .tc-meta {
+            font-size: 0.76rem;
+            color: var(--ink-500);
+            margin-bottom: 8px;
+        }
+
+        .tc-area {
+            font-size: 0.78rem;
+            background: var(--emerald-50);
+            color: var(--emerald-900);
+            padding: 5px 8px;
+            border-radius: 6px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            border: 1px solid var(--emerald-100);
+        }
+
+        .tc-foot {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.74rem;
+            color: var(--ink-500);
+        }
+
+        /* Tabel Modern */
+        .modern-table {
             width: 100%;
             border-collapse: collapse;
         }
 
-        .pmm-table th {
+        .modern-table th {
             text-align: left;
-            font-size: 0.82rem;
-            font-weight: 600;
-            color: var(--text-muted);
+            font-size: 0.76rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--ink-500);
             padding: 12px 10px;
-            border-bottom: 1px solid var(--border);
+            border-bottom: 2px solid var(--line);
+            background: var(--surface-alt);
         }
 
-        .pmm-table td {
-            padding: 15px 10px;
-            border-bottom: 1px solid var(--border);
-            font-size: 0.88rem;
+        .modern-table td {
+            padding: 14px 10px;
+            border-bottom: 1px solid var(--line);
+            font-size: 0.86rem;
             vertical-align: middle;
         }
 
-        .pmm-table tr:hover { background: #f9fafb; }
+        .modern-table tr:hover { background: var(--surface-alt); }
 
-        .stage-capsule {
-            display: inline-block;
-            padding: 4px 13px;
-            border: 1px solid #9ca3af;
+        /* Badges & Buttons */
+        .pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 10px;
             border-radius: 999px;
-            font-size: 0.79rem;
-            color: var(--text-body);
-            background: #ffffff;
-        }
-
-        .badge-done {
-            display: inline-block;
-            padding: 4px 11px;
-            border-radius: 6px;
-            font-size: 0.79rem;
-            font-weight: 600;
-            background: var(--success-bg);
-            color: var(--success-text);
-        }
-
-        .badge-pending {
-            display: inline-block;
-            padding: 4px 11px;
-            border-radius: 6px;
-            font-size: 0.79rem;
-            font-weight: 600;
-            background: var(--danger-bg);
-            color: var(--danger-text);
-        }
-
-        /* Lembar Kerja Supervisi Per Guru (4 Kartu Alur PMM) */
-        .indikator-card {
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            padding: 1.2rem 1.4rem;
-            display: grid;
-            grid-template-columns: 1fr 1.35fr;
-            gap: 20px;
-            margin-bottom: 1.5rem;
-        }
-
-        @media (max-width: 720px) {
-            .indikator-card { grid-template-columns: 1fr; }
-        }
-
-        .section-heading {
-            font-size: 0.98rem;
+            font-size: 0.75rem;
             font-weight: 700;
-            color: var(--text-main);
-            margin: 1.4rem 0 0.85rem;
+        }
+        .pill-green { background: var(--emerald-100); color: var(--emerald-900); }
+        .pill-amber { background: var(--amber-100); color: var(--amber-700); }
+        .pill-sky { background: var(--sky-100); color: var(--sky-700); }
+        .pill-rose { background: var(--rose-100); color: var(--rose-700); }
+
+        .btn {
+            border: none;
+            border-radius: var(--radius-sm);
+            padding: 9px 16px;
+            font-size: 0.84rem;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            transition: all 0.15s;
+            font-family: inherit;
         }
 
-        .flow-row {
-            display: flex;
-            align-items: stretch;
-            gap: 14px;
-            flex-wrap: wrap;
+        .btn-primary {
+            background: var(--emerald-700);
+            color: #ffffff;
+        }
+        .btn-primary:hover { background: var(--emerald-900); }
+        .btn-primary:disabled { background: var(--ink-400); cursor: not-allowed; }
+
+        .btn-dark {
+            background: var(--ink-900);
+            color: #ffffff;
+        }
+        .btn-dark:hover { background: var(--ink-700); }
+        .btn-dark:disabled { background: var(--ink-400); cursor: not-allowed; }
+
+        .btn-ghost {
+            background: var(--surface);
+            color: var(--ink-700);
+            border: 1px solid var(--line-strong);
+        }
+        .btn-ghost:hover { background: var(--surface-alt); }
+
+        .btn-sm { padding: 6px 12px; font-size: 0.78rem; }
+
+        /* =========================================================
+           5. WORKSPACE SUPERVISI 4-STEP STEPPER
+        ========================================================= */
+        .stepper-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin: 1.25rem 0;
         }
 
-        .flow-card {
-            flex: 1;
-            min-width: 275px;
-            max-width: 390px;
-            border: 1px solid var(--border-strong);
-            border-radius: 8px;
-            padding: 1.2rem;
-            background: #ffffff;
+        @media (max-width: 900px) { .stepper-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (max-width: 540px) { .stepper-grid { grid-template-columns: 1fr; } }
+
+        .step-box {
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-lg);
+            padding: 1.15rem;
+            background: var(--surface);
             display: flex;
             flex-direction: column;
             justify-content: space-between;
+            position: relative;
         }
 
-        .flow-card.locked {
-            background: #f9fafb;
-            opacity: 0.82;
+        .step-box.done {
+            border-color: var(--emerald-600);
+            background: linear-gradient(to bottom, var(--emerald-50), #ffffff 45%);
         }
 
-        .flow-card-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 12px;
+        .step-box.locked {
+            opacity: 0.65;
+            background: var(--surface-alt);
         }
 
-        .flow-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 8px;
-            background: #eff6ff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.4rem;
-        }
-
-        .status-check {
-            width: 26px;
-            height: 26px;
-            border-radius: 50%;
-            border: 2px solid #cbd5e1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 0.82rem;
-            font-weight: 700;
-            color: transparent;
-        }
-
-        .status-check.checked {
-            border-color: #16a34a;
-            background: #f0fdf4;
-            color: #16a34a;
-        }
-
-        .flow-arrow {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.3rem;
-            color: #9ca3af;
-        }
-
-        @media (max-width: 720px) { .flow-arrow { display: none; } }
-
-        /* Formulir */
-        .form-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
-            gap: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .form-group { margin-bottom: 1rem; }
-        label {
-            display: block;
-            font-size: 0.86rem;
-            font-weight: 600;
-            color: var(--text-main);
-            margin-bottom: 5px;
-        }
-
-        input, select, textarea {
-            width: 100%;
-            padding: 9px 12px;
-            border: 1px solid var(--border-strong);
-            border-radius: 6px;
-            font-family: inherit;
-            font-size: 0.9rem;
-            background: #ffffff;
-        }
-
-        input:focus, select:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary-mid);
-            box-shadow: 0 0 0 3px rgba(29, 99, 184, 0.12);
-        }
-
-        input[readonly], textarea[readonly] {
-            background: #f3f4f6;
-            color: var(--text-muted);
-        }
-
-        /* =========================================================
-           4. MODAL & LOADER
-        ========================================================= */
-        .sync-toast {
-            display: none;
-            position: fixed;
-            bottom: 20px;
-            right: 20px;
-            z-index: 999;
-            background: #1e3a8a;
-            color: #ffffff;
-            padding: 10px 18px;
-            border-radius: 8px;
-            font-size: 0.86rem;
-            font-weight: 600;
-            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
-        }
-
-        .modal-backdrop {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 1000;
-            background: rgba(17, 24, 39, 0.55);
-            overflow-y: auto;
-            padding: 20px;
-        }
-
-        .modal-dialog {
-            background: #ffffff;
-            max-width: 620px;
-            margin: 3% auto;
-            border-radius: 10px;
-            padding: 1.5rem;
-            box-shadow: 0 20px 35px rgba(0,0,0,0.2);
-        }
-
-        .modal-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            padding-bottom: 10px;
-            margin-bottom: 14px;
-        }
-
-        .modal-header h3 { margin: 0; font-size: 1.08rem; color: var(--text-main); }
-
-        .detail-row {
-            background: #f9fafb;
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            padding: 10px 12px;
-            margin-bottom: 8px;
-            font-size: 0.87rem;
-        }
-
-        /* =========================================================
-           5. ADAPTASI TAMPILAN PMM (ISIAN RUBRIK & RATING OBSERVASI)
-        ========================================================= */
-        .target-input-panel {
-            background: #f8fafc;
-            border: 1px solid #cbd5e1;
-            border-radius: 10px;
-            padding: 1.25rem;
-            margin-bottom: 1.25rem;
-        }
-
-        .target-panel-head {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-bottom: 0.85rem;
-            padding-bottom: 0.65rem;
-            border-bottom: 1px solid #e2e8f0;
-        }
-
-        .target-panel-head h3 {
-            margin: 0;
-            font-size: 0.98rem;
-            color: var(--primary);
-        }
-
-        .target-input-row {
-            display: flex;
-            align-items: center;
-            gap: 10px;
-            margin-bottom: 10px;
-        }
-
-        .target-num-badge {
+        .step-num {
             width: 28px;
             height: 28px;
             border-radius: 50%;
-            background: var(--primary-soft);
-            color: var(--primary);
-            font-weight: 700;
-            font-size: 0.82rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-            border: 1px solid #bfdbfe;
-        }
-
-        .btn-icon-del {
-            background: #ffffff;
-            border: 1px solid #fecaca;
-            color: var(--danger-text);
-            border-radius: 6px;
-            width: 34px;
-            height: 36px;
-            cursor: pointer;
-            font-weight: 700;
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .btn-icon-del:hover {
-            background: #fef2f2;
-        }
-
-        /* Tampilan Hasil Observasi Praktik Kinerja */
-        .pmm-obs-sheet {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .pmm-obs-top-banner {
-            background: #e8f1fa;
-            padding: 1.15rem 1.4rem;
-            border-bottom: 1px solid #d5e5f5;
-        }
-
-        .pmm-obs-top-banner h3 {
-            margin: 0 0 3px;
-            font-size: 1.18rem;
-            font-weight: 700;
-            color: #111827;
-        }
-
-        .pmm-obs-top-banner p {
-            margin: 0;
-            font-size: 0.84rem;
-            color: #4b5563;
-        }
-
-        .pmm-obs-body {
-            padding: 1.35rem 1.4rem;
-        }
-
-        .pmm-praktik-box {
-            border: 1px solid #d1d5db;
-            border-radius: 8px;
-            padding: 1.1rem 1.25rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 16px;
-            background: #ffffff;
-            margin-bottom: 1.25rem;
-        }
-
-        .pmm-praktik-illus {
-            width: 58px;
-            height: 46px;
-            border-radius: 8px;
-            background: #0f4c5c;
-            border: 3px solid #cbd5e1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.35rem;
-            flex-shrink: 0;
-            color: #fde047;
-        }
-
-        .pmm-two-col-meta {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 20px;
-            margin-bottom: 1.25rem;
-        }
-
-        @media (max-width: 720px) {
-            .pmm-two-col-meta {
-                grid-template-columns: 1fr;
-            }
-        }
-
-        .pmm-meta-title {
-            font-size: 0.76rem;
-            font-weight: 800;
-            letter-spacing: 0.4px;
-            text-transform: uppercase;
-            color: #1f2937;
-            margin-bottom: 6px;
-        }
-
-        .pmm-target-ul {
-            margin: 8px 0 0;
-            padding-left: 18px;
-            font-size: 0.85rem;
-            color: #374151;
-        }
-
-        .pmm-target-ul li {
-            margin-bottom: 5px;
-            line-height: 1.45;
-        }
-
-        .pmm-info-notice {
-            background: #f3f4f6;
-            border: 1px solid #9ca3af;
-            border-radius: 8px;
-            padding: 0.95rem 1.15rem;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-            margin-bottom: 1.5rem;
-        }
-
-        .pmm-info-icon {
-            width: 22px;
-            height: 22px;
-            border-radius: 50%;
-            background: #1f2937;
+            background: var(--ink-900);
             color: #ffffff;
             font-size: 0.78rem;
             font-weight: 800;
             display: flex;
             align-items: center;
             justify-content: center;
-            flex-shrink: 0;
-            margin-top: 2px;
         }
 
-        .pmm-rating-item {
-            padding-bottom: 1.35rem;
-            margin-bottom: 1.35rem;
-            border-bottom: 1px solid #e5e7eb;
+        .step-box.done .step-num {
+            background: var(--emerald-600);
         }
 
-        .pmm-rating-item:last-child {
-            border-bottom: none;
-            margin-bottom: 0;
-            padding-bottom: 0;
-        }
-
-        .pmm-rating-item-title {
-            font-size: 0.96rem;
-            font-weight: 700;
-            color: #111827;
-            margin-bottom: 0.85rem;
-        }
-
-        .pmm-rating-grid {
+        /* =========================================================
+           6. FORMS, PRESET CHIPS & RUBRIK OBSERVASI
+        ========================================================= */
+        .form-grid-2 {
             display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 20px;
-            align-items: start;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
         }
 
-        @media (max-width: 720px) {
-            .pmm-rating-grid {
-                grid-template-columns: 1fr;
-            }
+        .form-group { margin-bottom: 14px; }
+        .form-group label {
+            display: block;
+            font-size: 0.83rem;
+            font-weight: 700;
+            color: var(--ink-900);
+            margin-bottom: 5px;
         }
 
-        .pmm-radio-list {
+        input[type="text"], input[type="date"], select, textarea {
+            width: 100%;
+            padding: 10px 12px;
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+            font-size: 0.88rem;
+            color: var(--ink-900);
+            background: var(--surface);
+        }
+
+        input:focus, select:focus, textarea:focus {
+            outline: none;
+            border-color: var(--emerald-600);
+            box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.14);
+        }
+
+        .preset-chips {
             display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-top: 6px;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 8px;
         }
 
-        .pmm-radio-label {
+        .chip-btn {
+            background: var(--emerald-50);
+            border: 1px solid var(--emerald-100);
+            color: var(--emerald-900);
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+        .chip-btn:hover { background: var(--emerald-100); }
+
+        .target-row {
             display: flex;
             align-items: center;
-            gap: 10px;
-            font-size: 0.88rem;
-            font-weight: 500;
-            color: #374151;
+            gap: 8px;
+            margin-bottom: 8px;
+        }
+
+        .target-badge {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--emerald-100);
+            color: var(--emerald-900);
+            font-weight: 800;
+            font-size: 0.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .rating-card {
+            border: 1px solid var(--line-strong);
+            border-radius: var(--radius-md);
+            padding: 14px;
+            margin-bottom: 12px;
+            background: var(--surface-alt);
+        }
+
+        .rating-options {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin: 10px 0;
+        }
+
+        @media (max-width: 640px) { .rating-options { grid-template-columns: 1fr; } }
+
+        .rate-opt {
+            border: 1px solid var(--line-strong);
+            background: var(--surface);
+            border-radius: var(--radius-sm);
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            font-weight: 600;
             cursor: pointer;
-            margin: 0;
-            padding: 4px 6px;
-            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 7px;
         }
 
-        .pmm-radio-label:hover {
-            background: #f9fafb;
-        }
-
-        .pmm-radio-label input[type="radio"] {
-            width: 17px;
-            height: 17px;
-            margin: 0;
-            accent-color: #374151;
-            cursor: pointer;
-        }
-
-        .pmm-radio-label.is-selected {
+        .rate-opt.selected {
+            border-color: var(--emerald-600);
+            background: var(--emerald-50);
+            color: var(--emerald-900);
             font-weight: 700;
-            color: #111827;
         }
 
-        .pmm-catatan-box {
-            width: 100%;
-            min-height: 92px;
-            background: #eeeeee;
-            border: 1px solid #9ca3af;
-            border-radius: 6px;
+        /* =========================================================
+           7. MODAL & TOAST
+        ========================================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 500;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(4px);
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .modal-box {
+            background: var(--surface);
+            max-width: 760px;
+            margin: 2% auto;
+            border-radius: var(--radius-xl);
+            padding: 1.5rem;
+            box-shadow: var(--shadow-lg);
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .modal-head h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            font-weight: 800;
+            color: var(--ink-900);
+        }
+
+        .info-block {
+            background: var(--surface-alt);
+            border: 1px solid var(--line);
+            border-radius: var(--radius-sm);
             padding: 10px 12px;
-            font-family: inherit;
+            margin-bottom: 10px;
             font-size: 0.86rem;
-            color: #1f2937;
-            resize: vertical;
         }
 
-        .pmm-catatan-box:focus {
-            background: #ffffff;
-            border-color: var(--primary-mid);
-        }
-
-        .pmm-char-counter {
-            text-align: right;
-            font-size: 0.74rem;
-            color: #6b7280;
-            margin-top: 4px;
-        }
-
-        .modal-dialog.wide {
-            max-width: 860px;
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 900;
+            background: var(--ink-900);
+            color: #ffffff;
+            padding: 11px 18px;
+            border-radius: 12px;
+            font-size: 0.84rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-lg);
+            display: none;
         }
 
         @media print {
-            .sidebar, .mobile-header, .no-print, button { display: none !important; }
-            .main-area { margin-left: 0 !important; }
-            .content-wrap { max-width: 100%; margin: 0; padding: 0; }
+            .topbar, .subnav-bar, .no-print, button { display: none !important; }
             body { background: #ffffff; }
+            .container { max-width: 100%; margin: 0; padding: 0; }
+            .panel-card { border: none; box-shadow: none; padding: 0; }
         }
     </style>
 </head>
 <body>
 
-<div class="app-shell">
-    <!-- =========================================================
-         SIDEBAR NAVIGASI TERSTRUKTUR (PERAN GURU & KEPALA SEKOLAH)
-    ========================================================= -->
-    <aside class="sidebar" id="appSidebar">
-        <div class="sidebar-brand">
-            <img src="logo.png" alt="Logo Sekolah" onerror="this.style.display='none'">
+<!-- =========================================================
+     TOP COMMAND HEADER
+========================================================= -->
+<header class="topbar">
+    <div class="topbar-inner">
+        <div class="brand-cluster">
+            <div class="brand-logo">
+                <img src="logo.png" alt="Logo" onerror="this.remove(); this.parentElement.textContent='S21';">
+            </div>
             <div>
-                <h1>SI-APIK SANG21</h1>
-                <span>UPTD SDN 21 Sanggalea</span>
+                <h1 class="brand-title">SMART SI-APIK SANG21</h1>
+                <span class="brand-sub">UPTD SDN 21 Sanggalea &bull; NPSN 40300319</span>
             </div>
         </div>
 
-        <nav class="sidebar-menu">
-            <div class="menu-group-label">Portal Kepala Sekolah</div>
-            <button type="button" class="menu-item active" id="nav-beranda" onclick="navigate('beranda')">
-                <span>🏛️</span> Beranda Kepala Sekolah
+        <div class="role-switcher">
+            <button type="button" class="role-btn active" id="roleBtnKS" onclick="switchRole('ks')">
+                <span>👔</span> Portal Kepala Sekolah
             </button>
-            <button type="button" class="menu-item" id="nav-daftar" onclick="navigate('daftar')">
-                <span>👥</span> Daftar Guru & Observasi
+            <button type="button" class="role-btn" id="roleBtnGuru" onclick="switchRole('guru')">
+                <span>👩‍🏫</span> Portal Guru (Input Jadwal)
             </button>
-
-            <div class="menu-group-label">Portal Guru</div>
-            <button type="button" class="menu-item" id="nav-guruInput" onclick="navigate('guruInput')">
-                <span>📝</span> Perencanaan & Jadwal Guru
-            </button>
-
-            <div class="menu-group-label">Administrasi & Data</div>
-            <button type="button" class="menu-item" id="nav-rekap" onclick="navigate('rekap')">
-                <span>📊</span> Rekap & Laporan
-            </button>
-            <button type="button" class="menu-item" id="nav-database" onclick="navigate('database')">
-                <span>🗄️</span> Kelola Log Database
-            </button>
-        </nav>
-
-        <div class="sidebar-footer">
-            <b>NPSN:</b> 40300319<br>
-            <b>Kepala Sekolah:</b> ARIEFIN<br>
-            <b>Tahun:</b> 2026
         </div>
-    </aside>
+
+        <button type="button" class="sync-badge" onclick="syncFromCloud(true)" title="Klik untuk sinkronisasi ulang dengan Google Sheets">
+            <span class="sync-dot" id="syncDot"></span>
+            <span id="syncLabel">Siap & Tersimpan Lokal</span>
+        </button>
+    </div>
+
+    <!-- Sub-Navigasi Khusus Mode Kepala Sekolah -->
+    <nav class="subnav-bar" id="ksSubnav">
+        <div class="subnav-inner">
+            <button type="button" class="subnav-tab active" id="tab-dashboard" onclick="switchKsTab('dashboard')">📊 Papan Supervisi & Daftar Guru</button>
+            <button type="button" class="subnav-tab" id="tab-rekap" onclick="switchKsTab('rekap')">📑 Rekapitulasi & Cetak Laporan</button>
+            <button type="button" class="subnav-tab" id="tab-database" onclick="switchKsTab('database')">🗄️ Database & Backup</button>
+        </div>
+    </nav>
+</header>
+
+<main class="container">
 
     <!-- =========================================================
-         AREA KONTEN UTAMA
+         MODE 1: PORTAL KEPALA SEKOLAH
     ========================================================= -->
-    <main class="main-area">
-        <header class="mobile-header">
-            <strong style="color:var(--primary);">SMART SI-APIK SANG21</strong>
-            <button type="button" class="btn-outline" onclick="toggleSidebar()">☰ Menu</button>
-        </header>
+    <div id="mode-ks">
 
-        <div class="content-wrap">
-
-            <!-- 1. BERANDA KEPALA SEKOLAH -->
-            <section id="view-beranda" class="page-view active">
-                <div class="card">
-                    <div class="ks-top-head">
-                        <div class="ks-emblem">
-                            <img src="logo.png" alt="Logo Sekolah" onerror="this.parentElement.style.display='none'">
-                        </div>
-                        <div>
-                            <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
-                                <h2 style="margin:0; font-size:1.25rem; color:var(--text-main);">Supervisi Akademik</h2>
-                                <span class="ks-role-pill">KHUSUS KEPALA SEKOLAH</span>
-                            </div>
-                            <p style="margin:4px 0 0; font-size:0.88rem; color:var(--text-muted);">Lakukan pemantauan observasi dan pembinaan tindak lanjut untuk seluruh Guru di satuan pendidikan Anda.</p>
-                        </div>
+        <!-- TAB 1: DASHBOARD BENTO + KANBAN / TABEL GURU -->
+        <section id="pane-dashboard" class="view-pane active">
+            <div class="hero-bento">
+                <div class="hero-card">
+                    <div>
+                        <span class="hero-pill">Supervisi Akademik &bull; Periode 2026</span>
+                        <h2>Selamat Datang, Bapak ARIEFIN</h2>
+                        <p>Pantau progres observasi kelas, berikan rating target perilaku guru, dan tuntaskan pembinaan tindak lanjut secara terstruktur.</p>
                     </div>
-
-                    <div class="school-card">
-                        <div>
-                            <div style="font-weight:700; font-size:1rem; color:var(--text-main);">UPTD SDN 21 SANGGALEA</div>
-                            <div style="font-size:0.84rem; color:var(--text-muted);">40300319</div>
-                            <div style="font-size:0.84rem; color:var(--text-muted);">Kepala Sekolah Definitif</div>
-                        </div>
-                        <button type="button" class="btn-dark" onclick="navigate('daftar')">Lakukan</button>
-                    </div>
-
-                    <div class="info-strip">
-                        <span>ℹ️</span>
-                        <span>Alur Sistem: <b>1. Guru</b> menginput jadwal & area pengembangan di menu <i>Perencanaan & Jadwal Guru</i> → <b>2. Kepala Sekolah</b> melakukan observasi & tindak lanjut di menu <i>Daftar Guru</i>.</span>
+                    <div class="hero-meta-strip">
+                        <span>🏫 <b>UPTD SDN 21 Sanggalea</b></span>
+                        <span>🆔 NPSN: <b>40300319</b></span>
+                        <span>📅 Tahun Ajaran: <b>2026</b></span>
                     </div>
                 </div>
 
-                <div>
-                    <div class="blue-banner">
-                        <h2>Selamat datang, ARIEFIN!</h2>
-                        <p>Penilaian dan supervisi yang Anda lakukan merupakan aspek penting dalam peningkatan kinerja satuan pendidikan Anda.</p>
-                    </div>
-                    <div class="banner-body">
-                        <div class="progress-panel">
-                            <div style="display:flex; align-items:center; gap:16px;">
-                                <div class="ring-box">
-                                    <svg width="66" height="66" viewBox="0 0 66 66">
-                                        <circle cx="33" cy="33" r="27" fill="none" stroke="#e5e7eb" stroke-width="6"></circle>
-                                        <circle id="ringProgress" cx="33" cy="33" r="27" fill="none" stroke="#1d63b8" stroke-width="6"
-                                            stroke-dasharray="169.65" stroke-dashoffset="169.65" stroke-linecap="round"
-                                            transform="rotate(-90 33 33)"></circle>
-                                    </svg>
-                                    <div class="ring-label" id="ringRatio">0/0</div>
-                                </div>
-                                <div>
-                                    <h3 style="margin:0 0 3px; font-size:1.05rem; color:var(--text-main);">Supervisi Akademik</h3>
-                                    <p style="margin:0; font-size:0.86rem; color:var(--text-muted);">Cek Jadwal Supervisi, Area Pengembangan Guru, Pelaksanaan Supervisi, dan Tindak Lanjut.</p>
-                                </div>
-                            </div>
-                            <button type="button" class="btn-dark" onclick="navigate('daftar')">Lakukan</button>
+                <div class="gauge-card">
+                    <div class="gauge-wrap">
+                        <svg width="96" height="96" viewBox="0 0 96 96">
+                            <circle cx="48" cy="48" r="40" fill="none" stroke="#e2e8f0" stroke-width="9"></circle>
+                            <circle id="gaugeCircle" cx="48" cy="48" r="40" fill="none" stroke="#059669" stroke-width="9"
+                                stroke-dasharray="251.32" stroke-dashoffset="251.32" stroke-linecap="round"
+                                transform="rotate(-90 48 48)"></circle>
+                        </svg>
+                        <div class="gauge-text">
+                            <span class="gauge-pct" id="gaugePct">0%</span>
+                            <span class="gauge-sub" id="gaugeRatio">0/0 Guru</span>
                         </div>
+                    </div>
+                    <div>
+                        <div style="font-size:0.75rem; font-weight:700; color:var(--emerald-700); text-transform:uppercase;">Ketuntasan Siklus</div>
+                        <h3 style="margin:2px 0 6px; font-size:1.05rem; color:var(--ink-900);">Progres Supervisi Sekolah</h3>
+                        <p style="margin:0 0 10px; font-size:0.8rem; color:var(--ink-500);">Menghitung guru yang telah menyelesaikan seluruh 4 tahap dari Observasi hingga Evaluasi Akhir.</p>
+                        <button type="button" class="btn btn-primary btn-sm" onclick="switchRole('guru')">+ Input Perencanaan Guru</button>
                     </div>
                 </div>
-            </section>
+            </div>
 
-            <!-- 2. DAFTAR GURU & OBSERVASI -->
-            <section id="view-daftar" class="page-view">
-                <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:1rem;">
-                        <div>
-                            <h2 style="margin:0 0 2px; font-size:1.22rem; color:var(--text-main);">Daftar Guru & Jadwal Observasi</h2>
-                            <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Pilih guru dan klik <b>Lakukan</b> untuk mengisi hasil observasi maupun pembinaan tindak lanjut.</p>
+            <!-- 4 KPI BENTO CARDS -->
+            <div class="kpi-grid">
+                <div class="kpi-box" onclick="filterByStage('ALL')">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Total Terjadwal</span>
+                        <div class="kpi-icon" style="background:var(--sky-100); color:var(--sky-700);">👥</div>
+                    </div>
+                    <div class="kpi-val" id="kpiTotal">0</div>
+                    <div class="kpi-foot">Semua guru terdaftar</div>
+                </div>
+                <div class="kpi-box" onclick="filterByStage('OBS')">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Siap Observasi</span>
+                        <div class="kpi-icon" style="background:var(--amber-100); color:var(--amber-700);">🔍</div>
+                    </div>
+                    <div class="kpi-val" id="kpiObs">0</div>
+                    <div class="kpi-foot">Menunggu observasi kelas</div>
+                </div>
+                <div class="kpi-box" onclick="filterByStage('RTL')">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Tahap Tindak Lanjut</span>
+                        <div class="kpi-icon" style="background:var(--rose-100); color:var(--rose-700);">📝</div>
+                    </div>
+                    <div class="kpi-val" id="kpiRtl">0</div>
+                    <div class="kpi-foot">Sedang proses pembinaan RTL</div>
+                </div>
+                <div class="kpi-box" onclick="filterByStage('DONE')">
+                    <div class="kpi-top">
+                        <span class="kpi-label">Tuntas 100%</span>
+                        <div class="kpi-icon" style="background:var(--emerald-100); color:var(--emerald-700);">✅</div>
+                    </div>
+                    <div class="kpi-val" id="kpiDone">0</div>
+                    <div class="kpi-foot">Siklus supervisi selesai</div>
+                </div>
+            </div>
+
+            <!-- PANEL UTAMA DAFTAR GURU (KANBAN / TABEL) -->
+            <div class="panel-card">
+                <div class="toolbar">
+                    <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                        <div class="search-box">
+                            <span>🔍</span>
+                            <input type="text" id="searchTeacher" placeholder="Cari nama guru, mapel, atau indikator..." oninput="renderAllViews()">
                         </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                            <input type="text" id="searchInput" style="width:240px;" placeholder="🔍 Cari nama guru / mapel..." onkeyup="renderTeacherTable()">
-                            <button type="button" class="btn-outline" onclick="loadData()">🔄 Refresh</button>
-                        </div>
+                        <select id="stageFilterSelect" style="width:auto; border-radius:999px; padding:8px 14px; font-size:0.82rem; font-weight:600;" onchange="renderAllViews()">
+                            <option value="ALL">Semua Tahap</option>
+                            <option value="OBS">1. Menunggu Observasi</option>
+                            <option value="RTL">2. Proses Tindak Lanjut</option>
+                            <option value="DONE">3. Sudah Selesai</option>
+                        </select>
                     </div>
 
-                    <div class="filter-pills">
-                        <button type="button" class="f-pill active" onclick="setStageFilter('ALL', this)">Semua Guru</button>
-                        <button type="button" class="f-pill" onclick="setStageFilter('OBS', this)">Menunggu Observasi</button>
-                        <button type="button" class="f-pill" onclick="setStageFilter('RTL', this)">Proses Tindak Lanjut</button>
-                        <button type="button" class="f-pill" onclick="setStageFilter('DONE', this)">Sudah Selesai</button>
-                    </div>
-
-                    <div style="overflow-x:auto;">
-                        <table class="pmm-table">
-                            <thead>
-                                <tr>
-                                    <th>Nama</th>
-                                    <th>Status Kepegawaian</th>
-                                    <th>Jadwal Observasi Praktik Kinerja</th>
-                                    <th>Status Praktik Kinerja</th>
-                                    <th>Status Supervisi</th>
-                                    <th style="width:105px;"></th>
-                                </tr>
-                            </thead>
-                            <tbody id="teacherListBody">
-                                <tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Memuat data dari server...</td></tr>
-                            </tbody>
-                        </table>
+                    <div style="display:flex; align-items:center; gap:8px;">
+                        <div class="view-toggle">
+                            <button type="button" class="vt-btn active" id="vtKanban" onclick="setDisplayMode('kanban')">🗂️ Papan Kanban</button>
+                            <button type="button" class="vt-btn" id="vtTable" onclick="setDisplayMode('table')">📋 Tabel Daftar</button>
+                        </div>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="syncFromCloud(true)">🔄 Sinkronkan</button>
                     </div>
                 </div>
-            </section>
 
-            <!-- 3. LEMBAR KERJA SUPERVISI PER GURU (4 KARTU ALUR PMM) -->
-            <section id="view-workspace" class="page-view">
-                <div style="margin-bottom:12px; display:flex; justify-content:space-between; align-items:center;" class="no-print">
-                    <button type="button" class="btn-outline" onclick="navigate('daftar')">← Kembali ke Daftar Guru</button>
-                    <button type="button" class="btn-outline" onclick="window.print()">🖨️ Cetak Laporan Guru</button>
+                <!-- TAMPILAN KANBAN -->
+                <div id="kanbanContainer" class="kanban-board"></div>
+
+                <!-- TAMPILAN TABEL -->
+                <div id="tableContainer" style="display:none; overflow-x:auto;">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Guru & Mata Pelajaran</th>
+                                <th>Status Pegawai</th>
+                                <th>Jadwal Observasi</th>
+                                <th>Fokus Indikator</th>
+                                <th>Tahap Saat Ini</th>
+                                <th>Status</th>
+                                <th style="text-align:right;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="teacherTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 2: LEMBAR KERJA SUPERVISI PER GURU (WORKSPACE) -->
+        <section id="pane-workspace" class="view-pane">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:8px;" class="no-print">
+                <button type="button" class="btn btn-ghost" onclick="switchKsTab('dashboard')">← Kembali ke Daftar Guru</button>
+                <button type="button" class="btn btn-dark" onclick="window.print()">🖨️ Cetak Lembar Supervisi</button>
+            </div>
+
+            <div class="panel-card" id="workspaceContent"></div>
+        </section>
+
+        <!-- TAB 3: REKAPITULASI & LAPORAN -->
+        <section id="pane-rekap" class="view-pane">
+            <div class="panel-card">
+                <div class="toolbar">
+                    <div>
+                        <h2 style="margin:0; font-size:1.2rem; color:var(--ink-900);">Rekapitulasi Supervisi Akademik 2026</h2>
+                        <p style="margin:2px 0 0; font-size:0.84rem; color:var(--ink-500);">Laporan lengkap status supervisi seluruh guru UPTD SDN 21 Sanggalea.</p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
+                        <button type="button" class="btn btn-ghost" onclick="exportCSV()">📊 Export Excel (.CSV)</button>
+                        <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak PDF</button>
+                    </div>
                 </div>
 
-                <div class="blue-banner">
-                    <h2>Periode: Januari - Desember 2026</h2>
-                    <p id="wsHeaderInfo">Nama Guru • Status • Mata Pelajaran</p>
+                <div style="overflow-x:auto;">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>No</th>
+                                <th>Nama Guru</th>
+                                <th>Status</th>
+                                <th>Mata Pelajaran / Kelas</th>
+                                <th>Jadwal</th>
+                                <th>Indikator Pengembangan</th>
+                                <th>Hasil Observasi</th>
+                                <th>Status Akhir</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rekapBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- TAB 4: DATABASE & BACKUP -->
+        <section id="pane-database" class="view-pane">
+            <div class="panel-card">
+                <div class="toolbar">
+                    <div>
+                        <h2 style="margin:0; font-size:1.2rem; color:var(--ink-900);">Manajemen Log & Cadangan Data</h2>
+                        <p style="margin:2px 0 0; font-size:0.84rem; color:var(--ink-500);">Data tersimpan otomatis di perangkat ini (Local Storage) dan disinkronkan ke Google Sheets.</p>
+                    </div>
+                    <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="syncFromCloud(true)">☁️ Tarik dari Cloud</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="downloadBackupJSON()">💾 Backup JSON</button>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="document.getElementById('restoreInput').click()">📂 Restore JSON</button>
+                        <input type="file" id="restoreInput" accept=".json" style="display:none;" onchange="handleRestoreJSON(event)">
+                    </div>
                 </div>
 
-                <div class="banner-body">
-                    <!-- Kotak Indikator / Area Pengembangan Guru -->
-                    <div class="indikator-card">
-                        <div style="display:flex; gap:14px; align-items:flex-start;">
-                            <div style="width:44px; height:44px; border-radius:8px; background:#ecfdf5; border:1px solid #a7f3d0; display:flex; align-items:center; justify-content:center; font-size:1.35rem; flex-shrink:0;">🎯</div>
-                            <div>
-                                <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Indikator / Area Pengembangan pilihan:</div>
-                                <div id="wsAreaName" style="font-weight:700; font-size:1rem; color:var(--text-main); margin:2px 0 6px;">-</div>
-                                <button type="button" class="btn-link" style="padding:0;" onclick="openModalRubrik()">Cek Rubrik & Perencanaan Guru ›</button>
-                            </div>
-                        </div>
-                        <div>
-                            <div style="font-size:0.78rem; color:var(--text-muted); font-weight:600;">Praktiknya dilihat dari / Strategi yang dipersiapkan Guru:</div>
-                            <div id="wsPraktikDesc" style="font-size:0.85rem; color:var(--text-body); margin-top:4px;">-</div>
-                        </div>
+                <div style="overflow-x:auto;">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Tanggal</th>
+                                <th>Tahap</th>
+                                <th>Nama Guru</th>
+                                <th>Mapel / Status</th>
+                                <th>Ringkasan / Tindak Lanjut</th>
+                                <th style="width:130px;">Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rawLogTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- =========================================================
+         MODE 2: PORTAL GURU (INPUT PERENCANAAN & TARGET PERILAKU)
+    ========================================================= -->
+    <div id="mode-guru" style="display:none;">
+        <div class="panel-card" style="max-width:860px; margin:0 auto;">
+            <div style="border-bottom:1px solid var(--line); padding-bottom:14px; margin-bottom:1.25rem;">
+                <span class="pill pill-green" style="margin-bottom:6px;">Portal Perencanaan Guru</span>
+                <h2 style="margin:0; font-size:1.3rem; color:var(--ink-900);">Formulir Praktik Kinerja & Target Perilaku</h2>
+                <p style="margin:4px 0 0; font-size:0.86rem; color:var(--ink-500);">Isi jadwal observasi dan butir Target Perilaku. Data akan langsung muncul di Papan Supervisi Kepala Sekolah.</p>
+            </div>
+
+            <form onsubmit="handleGuruSubmit(event)">
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin:0;">
+                        <label>Nama Lengkap Guru *</label>
+                        <input type="text" id="g_nama" required placeholder="Contoh: FITRA DEWI, S.Pd">
                     </div>
-
-                    <!-- BAGIAN 1: PELAKSANAAN OBSERVASI -->
-                    <div class="section-heading">Bagian 1: Pelaksanaan Observasi</div>
-                    <div class="flow-row">
-                        <!-- KARTU 1 -->
-                        <div class="flow-card" id="card-step-1">
-                            <div>
-                                <div class="flow-card-head">
-                                    <div class="flow-icon">🔍</div>
-                                    <div class="status-check" id="chk-1">✓</div>
-                                </div>
-                                <div style="font-size:0.8rem; color:var(--text-muted);">Pemantauan Kinerja:</div>
-                                <div style="font-weight:700; font-size:0.96rem; color:var(--text-main); margin:2px 0 6px;">Isi Hasil Observasi Praktik Kinerja</div>
-                                <div style="font-size:0.84rem; color:var(--text-body); margin-bottom:16px;" id="desc-step-1">Laksanakan sesuai jadwal: -</div>
-                            </div>
-                            <div id="act-step-1" style="display:flex; gap:8px; align-items:center;"></div>
-                        </div>
-
-                        <div class="flow-arrow">→</div>
-
-                        <!-- KARTU 2 -->
-                        <div class="flow-card" id="card-step-2">
-                            <div>
-                                <div class="flow-card-head">
-                                    <div class="flow-icon">📝</div>
-                                    <div class="status-check" id="chk-2">✓</div>
-                                </div>
-                                <div style="font-size:0.8rem; color:var(--text-muted);">Pembinaan Kinerja:</div>
-                                <div style="font-weight:700; font-size:0.96rem; color:var(--text-main); margin:2px 0 6px;">Isi Penilaian Rencana Tindak Lanjut</div>
-                                <div style="font-size:0.84rem; color:var(--text-body); margin-bottom:16px;">Diskusikan bersama Guru setelah observasi kelas.</div>
-                            </div>
-                            <div id="act-step-2" style="display:flex; gap:8px; align-items:center;"></div>
-                        </div>
-                    </div>
-
-                    <!-- BAGIAN 2: PELAKSANAAN TINDAK LANJUT -->
-                    <div class="section-heading">Bagian 2: Pelaksanaan Tindak Lanjut</div>
-                    <div class="flow-row">
-                        <!-- KARTU 3 -->
-                        <div class="flow-card" id="card-step-3">
-                            <div>
-                                <div class="flow-card-head">
-                                    <div class="flow-icon">📋</div>
-                                    <div class="status-check" id="chk-3">✓</div>
-                                </div>
-                                <div style="font-size:0.8rem; color:var(--text-muted);">Pembinaan Kinerja:</div>
-                                <div style="font-weight:700; font-size:0.96rem; color:var(--text-main); margin:2px 0 6px;">Cek Pelaksanaan Tindak Lanjut</div>
-                                <div style="font-size:0.84rem; color:var(--text-body); margin-bottom:16px;">Cek pelaksanaan Pilihan Belajar dan tindak lanjut lainnya di luar sistem.</div>
-                            </div>
-                            <div id="act-step-3" style="display:flex; gap:8px; align-items:center;"></div>
-                        </div>
-
-                        <div class="flow-arrow">→</div>
-
-                        <!-- KARTU 4 -->
-                        <div class="flow-card" id="card-step-4">
-                            <div>
-                                <div class="flow-card-head">
-                                    <div class="flow-icon">📊</div>
-                                    <div class="status-check" id="chk-4">✓</div>
-                                </div>
-                                <div style="font-size:0.8rem; color:var(--text-muted);">Pembinaan Kinerja:</div>
-                                <div style="font-weight:700; font-size:0.96rem; color:var(--text-main); margin:2px 0 6px;">Isi Penilaian Refleksi dan Evaluasi Tindak Lanjut</div>
-                                <div style="font-size:0.84rem; color:var(--text-body); margin-bottom:16px;">Diskusikan bersama Guru untuk menuntaskan siklus supervisi.</div>
-                            </div>
-                            <div id="act-step-4" style="display:flex; gap:8px; align-items:center;"></div>
-                        </div>
+                    <div class="form-group" style="margin:0;">
+                        <label>Status Kepegawaian *</label>
+                        <select id="g_status" required>
+                            <option value="PNS">PNS</option>
+                            <option value="PPPK">PPPK</option>
+                            <option value="PPPK PARUH WAKTU">PPPK PARUH WAKTU</option>
+                            <option value="GURU HONORER">GURU HONORER</option>
+                        </select>
                     </div>
                 </div>
-            </section>
 
-            <!-- 4. PORTAL GURU: INPUT PERENCANAAN, PRAKTIK KINERJA & TARGET PERILAKU -->
-            <section id="view-guruInput" class="page-view">
-                <div class="card">
-                    <h2 style="margin:0 0 4px; font-size:1.22rem; color:var(--primary);">Perencanaan Praktik Kinerja & Target Perilaku Guru</h2>
-                    <p style="margin:0 0 1.25rem; font-size:0.88rem; color:var(--text-muted);">Lengkapi seluruh isian perencanaan berikut. Butir <b>Target Perilaku</b> yang Anda isikan akan otomatis menjadi acuan <b>Rating Observasi</b> Kepala Sekolah.</p>
-
-                    <form onsubmit="submitGuruPlan(event)">
-                        <div class="form-grid">
-                            <div class="form-group" style="margin:0;">
-                                <label>Nama Lengkap Guru</label>
-                                <input type="text" id="in_nama" required placeholder="Contoh: FITRA DEWI">
-                            </div>
-                            <div class="form-group" style="margin:0;">
-                                <label>Status Kepegawaian</label>
-                                <input type="text" id="in_status_peg" list="list_status_peg" required placeholder="Contoh: PNS / PPPK / Guru Honorer">
-                                <datalist id="list_status_peg">
-                                    <option value="PNS">
-                                    <option value="PPPK">
-                                    <option value="PPPK PARUH WAKTU">
-                                    <option value="GURU HONORER">
-                                </datalist>
-                            </div>
-                        </div>
-
-                        <div class="form-grid">
-                            <div class="form-group" style="margin:0;">
-                                <label>Mata Pelajaran / Kelas</label>
-                                <input type="text" id="in_mapel" required placeholder="Contoh: Matematika - Kelas 5">
-                            </div>
-                            <div class="form-group" style="margin:0;">
-                                <label>Rencana Tanggal Observasi</label>
-                                <input type="date" id="in_tanggal" required>
-                            </div>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Praktik Kinerja (Indikator Fokus Pengembangan)</label>
-                            <input type="text" id="in_area" required placeholder="Contoh: Keteraturan Suasana Kelas">
-                        </div>
-
-                        <div class="form-group">
-                            <label>Deskripsi Praktik Kinerja</label>
-                            <textarea id="in_deskripsi" rows="2" required placeholder="Contoh: Praktik pedagogis berupa pembuatan kesepakatan kelas yang direfleksikan agar lingkungan pembelajaran menjadi teratur dan minimal gangguan..."></textarea>
-                        </div>
-
-                        <div class="form-group">
-                            <label>Upaya Mempelajari / Strategi Pembelajaran</label>
-                            <textarea id="in_upaya" rows="3" required placeholder="Contoh:
-- Berusaha melakukan komunikasi dengan murid agar tercipta suasana kelas yang menyenangkan
-- Mengaktifkan keterlibatan murid dalam mengerjakan tugas
-- Membuat kesepakatan kelas"></textarea>
-                        </div>
-
-                        <!-- ISIAN RUBRIK TARGET PERILAKU (DINAMIS, DIISI LANGSUNG OLEH GURU) -->
-                        <div class="target-input-panel">
-                            <div class="target-panel-head">
-                                <h3>🎯 Isian Rubrik Target Perilaku</h3>
-                                <button type="button" class="btn-outline" style="padding:5px 12px; font-size:0.8rem;" onclick="addGuruTargetRow()">+ Tambah Target Perilaku</button>
-                            </div>
-                            <p style="margin:0 0 12px; font-size:0.82rem; color:var(--text-muted);">Tuliskan butir-butir Target Perilaku yang akan diobservasi. Kepala Sekolah akan memberikan rating sesuai butir yang Anda isi di bawah ini.</p>
-                            <div id="guruTargetInputsContainer"></div>
-                        </div>
-
-                        <div style="display:flex; gap:10px; flex-wrap:wrap;">
-                            <button type="submit" class="btn-dark">💾 Simpan & Kirim ke Kepala Sekolah</button>
-                            <button type="button" class="btn-outline" onclick="navigate('daftar')">Lihat Daftar Guru</button>
-                        </div>
-                    </form>
-                </div>
-            </section>
-
-            <!-- 5. REKAP & LAPORAN -->
-            <section id="view-rekap" class="page-view">
-                <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1.25rem;">
-                        <div>
-                            <h2 style="margin:0 0 2px; font-size:1.2rem; color:var(--text-main);">Rekapitulasi Supervisi Akademik</h2>
-                            <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Ringkasan progres seluruh guru UPTD SDN 21 Sanggalea.</p>
-                        </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;" class="no-print">
-                            <button type="button" class="btn-outline" onclick="exportExcelCSV()">📊 Export Excel (.CSV)</button>
-                            <button type="button" class="btn-dark sm" onclick="window.print()">🖨️ Cetak Rekap PDF</button>
-                        </div>
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin:0;">
+                        <label>Mata Pelajaran / Kelas *</label>
+                        <input type="text" id="g_mapel" required placeholder="Contoh: Matematika - Kelas 5">
                     </div>
-
-                    <div id="rekapSummaryCards" style="display:grid; grid-template-columns:repeat(auto-fit, minmax(170px, 1fr)); gap:12px; margin-bottom:1.25rem;"></div>
-
-                    <div style="overflow-x:auto;">
-                        <table class="pmm-table">
-                            <thead>
-                                <tr>
-                                    <th>No</th>
-                                    <th>Nama Guru</th>
-                                    <th>Status</th>
-                                    <th>Mapel / Kelas</th>
-                                    <th>Jadwal</th>
-                                    <th>Area Pengembangan</th>
-                                    <th>Status Akhir</th>
-                                </tr>
-                            </thead>
-                            <tbody id="rekapTableBody"></tbody>
-                        </table>
+                    <div class="form-group" style="margin:0;">
+                        <label>Rencana Tanggal Observasi *</label>
+                        <input type="date" id="g_tanggal" required>
                     </div>
                 </div>
-            </section>
 
-            <!-- 6. KELOLA LOG DATABASE -->
-            <section id="view-database" class="page-view">
-                <div class="card">
-                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:1.25rem;">
-                        <div>
-                            <h2 style="margin:0 0 2px; font-size:1.2rem; color:var(--text-main);">Log Database Google Sheets</h2>
-                            <p style="margin:0; font-size:0.85rem; color:var(--text-muted);">Edit, hapus rekaman mentah, atau lakukan backup/restore file JSON.</p>
-                        </div>
-                        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                            <button type="button" class="btn-outline" onclick="loadData()">🔄 Refresh</button>
-                            <button type="button" class="btn-outline" onclick="downloadBackupJSON()">💾 Backup JSON</button>
-                            <button type="button" class="btn-outline" onclick="document.getElementById('restoreFileInput').click()">📂 Restore JSON</button>
-                            <input type="file" id="restoreFileInput" style="display:none" accept=".json" onchange="uploadRestoreJSON(event)">
-                        </div>
-                    </div>
-
-                    <div style="overflow-x:auto;">
-                        <table class="pmm-table">
-                            <thead>
-                                <tr>
-                                    <th>Tanggal</th>
-                                    <th>Tahap</th>
-                                    <th>Nama Guru</th>
-                                    <th>Mapel</th>
-                                    <th>Status / RTL</th>
-                                    <th style="width:125px;">Aksi</th>
-                                </tr>
-                            </thead>
-                            <tbody id="rawLogBody"></tbody>
-                        </table>
+                <div class="form-group">
+                    <label>Indikator Praktik Kinerja (Pilih cepat atau ketik manual) *</label>
+                    <input type="text" id="g_area" required placeholder="Contoh: Keteraturan Suasana Kelas">
+                    <div class="preset-chips">
+                        <button type="button" class="chip-btn" onclick="applyPresetIndicator('Keteraturan Suasana Kelas')">+ Keteraturan Suasana Kelas</button>
+                        <button type="button" class="chip-btn" onclick="applyPresetIndicator('Penerapan Disiplin Positif')">+ Penerapan Disiplin Positif</button>
+                        <button type="button" class="chip-btn" onclick="applyPresetIndicator('Aktivasi Kognitif')">+ Aktivasi Kognitif</button>
+                        <button type="button" class="chip-btn" onclick="applyPresetIndicator('Perhatian dan Kepedulian')">+ Perhatian & Kepedulian</button>
+                        <button type="button" class="chip-btn" onclick="applyPresetIndicator('Instruksi Pembelajaran')">+ Instruksi Pembelajaran</button>
                     </div>
                 </div>
-            </section>
 
+                <div class="form-group">
+                    <label>Deskripsi Praktik Kinerja *</label>
+                    <textarea id="g_deskripsi" rows="2" required placeholder="Jelaskan fokus praktik pembelajaran yang akan diobservasi..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Upaya Mempelajari / Strategi Persiapan *</label>
+                    <textarea id="g_upaya" rows="3" required placeholder="- Membuat kesepakatan kelas bersama murid&#10;- Menyiapkan LKPD interaktif dan media visual"></textarea>
+                </div>
+
+                <div style="background:var(--surface-alt); border:1px solid var(--line-strong); border-radius:var(--radius-lg); padding:1.15rem; margin-bottom:1.25rem;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                        <strong style="font-size:0.92rem; color:var(--ink-900);">🎯 Butir Target Perilaku (Acuan Rating Observasi)</strong>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="addGuruTarget()">+ Tambah Butir</button>
+                    </div>
+                    <div id="guruTargetsWrap"></div>
+                </div>
+
+                <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                    <button type="submit" class="btn btn-primary">💾 Simpan & Kirim Perencanaan</button>
+                    <button type="button" class="btn btn-ghost" onclick="switchRole('ks')">Batal & Kembali ke Dashboard</button>
+                </div>
+            </form>
         </div>
-    </main>
-</div>
+    </div>
 
-<!-- MODAL UNIVERSAL -->
-<div id="universalModal" class="modal-backdrop">
-    <div class="modal-dialog" id="uModalDialog">
-        <div class="modal-header">
-            <h3 id="uModalTitle">Judul</h3>
-            <button type="button" class="btn-outline" style="padding:4px 10px;" onclick="closeUModal()">✕</button>
+</main>
+
+<!-- =========================================================
+     MODAL UNIVERSAL
+========================================================= -->
+<div id="appModal" class="modal-overlay">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3 id="modalTitle">Judul Modal</h3>
+            <button type="button" class="btn btn-ghost btn-sm" onclick="closeModal()">✕ Tutup</button>
         </div>
-        <div id="uModalBody"></div>
+        <div id="modalBody"></div>
     </div>
 </div>
 
-<!-- TOAST STATUS SINKRONISASI -->
-<div id="syncToast" class="sync-toast">Mensinkronkan data...</div>
+<div id="toast" class="toast"></div>
 
 <script>
     /* =========================================================
-       KONFIGURASI & STATE APLIKASI
+       KONFIGURASI, KONSTANTA & HYBRID STORAGE ENGINE
     ========================================================= */
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyfASIweSHlY4r0xx7Sxg9-X6OiFOfd6wcwNCFmGxc4yIgGDMhlI6wLlrY-BCKc4XGCoQ/exec";
+    const LOCAL_STORAGE_KEY = "siapik_sang21_rows_v2";
 
     const RATING_OPTIONS = [
         "Belum Dilakukan",
@@ -1324,261 +1242,237 @@
         "Dilakukan Dan Efektif"
     ];
 
-    let guruTargetList = ["", "", ""];
-    let praModalTargetList = ["", "", ""];
-    let obsRubrikState = [];
+    const PRESET_RUBRICS = {
+        "Keteraturan Suasana Kelas": {
+            deskripsi: "Upaya membangun suasana kelas yang kondusif untuk proses belajar dengan minimal gangguan yang mengalihkan perhatian peserta didik.",
+            targets: [
+                "Guru melakukan komunikasi positif untuk membangun suasana kelas yang kondusif",
+                "Guru melakukan strategi pengelompokan untuk mengaktifkan keterlibatan peserta didik",
+                "Guru membuat dan mengingatkan aturan/kesepakatan kelas"
+            ]
+        },
+        "Penerapan Disiplin Positif": {
+            deskripsi: "Upaya menerapkan prinsip disiplin positif untuk mengelola perilaku dan kebiasaan kelas yang disepakati bersama.",
+            targets: [
+                "Guru mengajak peserta didik melakukan refleksi dinamika kelas mengacu kesepakatan kelas",
+                "Guru menunjukkan kesediaan mendengarkan pandangan peserta didik tentang dinamika kelas",
+                "Guru bersikap adaptif sehingga bersedia mengubah kesepakatan kelas bila diperlukan"
+            ]
+        },
+        "Aktivasi Kognitif": {
+            deskripsi: "Upaya memantik proses berpikir kritis dan mendalam peserta didik melalui pertanyaan pemantik dan diskusi bermakna.",
+            targets: [
+                "Guru mengajukan pertanyaan terbuka untuk memancing proses berpikir kritis",
+                "Guru memfasilitasi diskusi kelompok yang mendorong elaborasi ide peserta didik",
+                "Guru memberikan umpan balik konstruktif terhadap pemikiran peserta didik"
+            ]
+        },
+        "Perhatian dan Kepedulian": {
+            deskripsi: "Upaya memberikan perhatian dan dukungan sesuai kebutuhan belajar setiap peserta didik secara empatik.",
+            targets: [
+                "Guru menunjukkan empati untuk mendapatkan pemahaman utuh tentang peserta didik",
+                "Guru menunjukkan pemahaman terhadap kebutuhan, kondisi dan karakteristik peserta didik",
+                "Guru mengakui dan menghargai usaha yang ditunjukkan peserta didik"
+            ]
+        },
+        "Instruksi Pembelajaran": {
+            deskripsi: "Upaya menyampaikan penjelasan yang terstruktur, mudah dipahami, dan relevan dengan kehidupan peserta didik.",
+            targets: [
+                "Guru memberikan penjelasan yang mudah sesuai pemahaman awal peserta didik",
+                "Guru memberikan contoh yang kontekstual dan relevan dengan keseharian peserta didik",
+                "Guru menyampaikan penjelasan secara terstruktur dan logis"
+            ]
+        }
+    };
 
     let rawRows = [];
     let cycles = [];
-    let selectedCycleId = null;
-    let currentStageFilter = "ALL";
+    let activeCycleId = null;
+    let displayMode = "kanban"; // 'kanban' | 'table'
+    let guruTargets = ["", "", ""];
+    let modalTargets = ["", "", ""];
+    let obsRubrikState = [];
 
     /* =========================================================
-       UTILITAS PEMFORMATAN
+       UTILITAS UMUM & ESCAPING AMAN
     ========================================================= */
-    function str(v) { return (v === null || v === undefined) ? "" : String(v).trim(); }
+    function str(v) {
+        return (v === null || v === undefined) ? "" : String(v).trim();
+    }
+
     function esc(v) {
         const s = str(v);
-        return s ? s.replace(/&/g,"&").replace(/</g,"<").replace(/>/g,">").replace(/"/g,""") : "-";
+        if (!s) return "-";
+        return s.replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
     }
+
     function escAttr(v) {
-        return str(v).replace(/&/g, "&").replace(/"/g, """).replace(/</g, "<").replace(/>/g, ">");
+        return str(v)
+            .replace(/&/g, "&amp;")
+            .replace(/"/g, "&quot;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
     }
-    function formatIndoFull(dateVal) {
-        if (!dateVal) return "-";
-        const d = new Date(dateVal);
-        if (isNaN(d.getTime())) return str(dateVal);
-        return d.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" });
+
+    function formatDateIndo(val) {
+        if (!val) return "-";
+        const d = new Date(val);
+        if (isNaN(d.getTime())) return str(val);
+        return d.toLocaleDateString("id-ID", { weekday: "short", day: "numeric", month: "short", year: "numeric" });
     }
-    function formatIndoShort(dateVal) {
-        if (!dateVal) return "-";
-        const d = new Date(dateVal);
-        if (isNaN(d.getTime())) return str(dateVal);
+
+    function formatDateShort(val) {
+        if (!val) return "-";
+        const d = new Date(val);
+        if (isNaN(d.getTime())) return str(val);
         return d.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" });
     }
-    function showToast(msg) {
-        const t = document.getElementById("syncToast");
-        t.innerText = msg;
-        t.style.display = "block";
+
+    function notify(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.style.display = "block";
+        clearTimeout(el._timer);
+        el._timer = setTimeout(() => { el.style.display = "none"; }, 3200);
     }
-    function hideToast() {
-        document.getElementById("syncToast").style.display = "none";
+
+    function setSyncStatus(state, text) {
+        const dot = document.getElementById("syncDot");
+        const lbl = document.getElementById("syncLabel");
+        dot.className = "sync-dot" + (state === "offline" ? " offline" : state === "syncing" ? " syncing" : "");
+        lbl.textContent = text;
     }
 
     /* =========================================================
-       PENGELOLAAN INPUT TARGET PERILAKU & RUBRIK OBSERVASI
+       PENYIMPANAN HYBRID (LOCAL STORAGE + GOOGLE APPS SCRIPT)
     ========================================================= */
-    function renderTargetInputs(containerId, listArr, mode) {
-        const container = document.getElementById(containerId);
-        if (!container) return;
-        container.innerHTML = "";
-
-        listArr.forEach((val, idx) => {
-            const row = document.createElement("div");
-            row.className = "target-input-row";
-            const placeholders = [
-                "Contoh: Guru melakukan komunikasi positif untuk membangun suasana kelas yang kondusif",
-                "Contoh: Guru melakukan strategi pengelompokan untuk mengaktifkan keterlibatan murid",
-                "Contoh: Guru membuat dan mengingatkan aturan/kesepakatan kelas"
-            ];
-            const ph = placeholders[idx] || `Tuliskan Target Perilaku #${idx + 1}...`;
-            const delBtn = listArr.length > 1
-                ? `<button type="button" class="btn-icon-del" title="Hapus baris ini" onclick="removeTargetRow('${mode}', ${idx})">✕</button>`
-                : "";
-
-            row.innerHTML = `
-                <div class="target-num-badge">${idx + 1}</div>
-                <input type="text" value="${escAttr(val)}" placeholder="${ph}" oninput="updateTargetRow('${mode}', ${idx}, this.value)" ${idx === 0 ? "required" : ""}>
-                ${delBtn}
-            `;
-            container.appendChild(row);
-        });
-    }
-
-    function updateTargetRow(mode, idx, val) {
-        const arr = mode === "guru" ? guruTargetList : praModalTargetList;
-        if (arr[idx] !== undefined) arr[idx] = val;
-    }
-
-    function addGuruTargetRow() {
-        guruTargetList.push("");
-        renderTargetInputs("guruTargetInputsContainer", guruTargetList, "guru");
-    }
-
-    function addPraModalTargetRow() {
-        praModalTargetList.push("");
-        renderTargetInputs("praModalTargetsContainer", praModalTargetList, "praModal");
-    }
-
-    function removeTargetRow(mode, idx) {
-        const arr = mode === "guru" ? guruTargetList : praModalTargetList;
-        if (arr.length <= 1) return;
-        arr.splice(idx, 1);
-        const cid = mode === "guru" ? "guruTargetInputsContainer" : "praModalTargetsContainer";
-        renderTargetInputs(cid, arr, mode);
-    }
-
-    function extractPraDetails(pra) {
-        if (!pra) {
-            return {
-                praktik: "",
-                deskripsi: "",
-                upaya: "",
-                targets: []
-            };
+    function saveLocalRows() {
+        try {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(rawRows));
+        } catch (e) {
+            console.warn("Gagal menyimpan ke localStorage:", e);
         }
-        const praktik = str(pra.tindakLanjut).replace(/^Area:\s*/i, "");
-        const parts = str(pra.catatan).split(" | ");
-        let deskripsi = "";
-        let upaya = "";
-        let tujuan = "";
-        let strategi = "";
-        const targets = [];
-
-        parts.forEach(p => {
-            if (p.startsWith("Deskripsi:")) {
-                deskripsi = p.replace(/^Deskripsi:\s*/i, "").trim();
-            } else if (p.startsWith("Upaya:")) {
-                upaya = p.replace(/^Upaya:\s*/i, "").trim();
-            } else if (p.startsWith("Tujuan:")) {
-                tujuan = p.replace(/^Tujuan:\s*/i, "").trim();
-            } else if (p.startsWith("Strategi:")) {
-                strategi = p.replace(/^Strategi:\s*/i, "").trim();
-            } else if (/^Target\s*\d+:/i.test(p)) {
-                const tVal = p.replace(/^Target\s*\d+:\s*/i, "").trim();
-                if (tVal) targets.push(tVal);
-            } else if (/^Rubrik\s*\d+:/i.test(p)) {
-                const m = p.match(/^Rubrik\s*\d+:\s*(.+?)(?:\s*\[Rating:|$)/i);
-                if (m && m[1].trim()) targets.push(m[1].trim());
-            }
-        });
-
-        if (!upaya) {
-            upaya = [tujuan, strategi].filter(Boolean).join(" - ");
-        }
-        if (!deskripsi) {
-            deskripsi = praktik ? `Fokus peningkatan praktik pembelajaran pada indikator ${praktik}.` : "-";
-        }
-
-        return { praktik, deskripsi, upaya, targets };
     }
 
-    function parseRubrikFromCatatan(catatanStr) {
-        const parts = str(catatanStr).split(" | ");
-        const items = [];
-        parts.forEach(p => {
-            const m = p.match(/^Rubrik\s*(\d+):\s*(.+?)\s*\[Rating:\s*(.*?)\]\s*\[Catatan:\s*(.*?)\]$/);
-            if (m) {
-                items.push({
-                    kriteria: m[2].trim(),
-                    rating: m[3].trim(),
-                    catatan: m[4].trim()
-                });
-            }
-        });
-        return items;
-    }
-
-    function formatMultilineList(textVal) {
-        const clean = str(textVal);
-        if (!clean || clean === "-") return `<div style="font-size:0.85rem; color:#4b5563;">-</div>`;
-        const lines = clean.split(/\r?\n|;\s*/).map(x => x.trim()).filter(Boolean);
-        return lines.map(line => `<div style="font-size:0.85rem; color:#374151; margin-bottom:4px; line-height:1.45;">${esc(line)}</div>`).join("");
-    }
-
-    function renderObsRatingListHTML(stateArr, isReadOnly = false) {
-        if (!stateArr || !stateArr.length) {
-            return `<div style="padding:14px; background:#fef2f2; border:1px solid #fecaca; border-radius:8px; color:#991b1b; font-size:0.86rem;">
-                Target Perilaku belum diinput oleh guru. Silakan lengkapi Target Perilaku pada perencanaan guru terlebih dahulu.
-            </div>`;
+    function loadLocalRows() {
+        try {
+            const raw = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (!raw) return null;
+            const parsed = JSON.parse(raw);
+            return Array.isArray(parsed) ? parsed : null;
+        } catch (e) {
+            return null;
         }
+    }
 
-        return stateArr.map((item, idx) => {
-            const noteLen = str(item.catatan).length;
-            const radiosHtml = RATING_OPTIONS.map((opt, oIdx) => {
-                const checked = (item.rating === opt) ||
-                    (opt === "Dilakukan Tapi Belum Efektif" && item.rating === "Sudah Dilakukan namun Belum Efektif") ||
-                    (opt === "Dilakukan Dan Efektif" && item.rating === "Sudah Dilakukan dan Efektif");
-                const selClass = checked ? "is-selected" : "";
-                if (isReadOnly) {
-                    return `
-                        <label class="pmm-radio-label ${selClass}" style="cursor:default;">
-                            <input type="radio" disabled ${checked ? "checked" : ""}>
-                            <span>${esc(opt)}</span>
-                        </label>
-                    `;
+    function rebuildAndRender() {
+        cycles = buildCyclesFromRows(rawRows);
+        renderAllViews();
+        if (activeCycleId && document.getElementById("pane-workspace").classList.contains("active")) {
+            const found = cycles.find(c => c.cycleId === activeCycleId);
+            if (found) renderWorkspace(found);
+        }
+    }
+
+    function syncFromCloud(showAlertOnFail = false) {
+        setSyncStatus("syncing", "Menyinkronkan Cloud...");
+        fetch(SCRIPT_URL + "?action=read")
+            .then(res => {
+                if (!res.ok) throw new Error("HTTP " + res.status);
+                return res.text();
+            })
+            .then(txt => {
+                const resData = JSON.parse(txt);
+                const arr = Array.isArray(resData) ? resData : (resData && Array.isArray(resData.data) ? resData.data : []);
+                rawRows = arr.map((item, idx) => ({
+                    id: str(item.id) || ("row_" + Date.now() + "_" + idx),
+                    tanggal: item.tanggal || "",
+                    tipe: str(item.tipe),
+                    nama: str(item.nama),
+                    mapel: str(item.mapel),
+                    tindakLanjut: str(item.tindakLanjut),
+                    catatan: str(item.catatan)
+                }));
+                saveLocalRows();
+                rebuildAndRender();
+                setSyncStatus("online", "Tersinkron Cloud (" + rawRows.length + ")");
+                if (showAlertOnFail) notify("Sinkronisasi Google Sheets berhasil!");
+            })
+            .catch(err => {
+                console.warn("Mode offline / fallback lokal aktif:", err);
+                const cached = loadLocalRows();
+                if (cached) {
+                    rawRows = cached;
+                    rebuildAndRender();
                 }
-                return `
-                    <label class="pmm-radio-label ${selClass}" id="obs_lbl_${idx}_${oIdx}">
-                        <input type="radio" name="obs_rate_${idx}" value="${escAttr(opt)}" ${checked ? "checked" : ""}
-                            onchange="onObsRatingChange(${idx}, '${opt.replace(/'/g, "\\'")}')">
-                        <span>${esc(opt)}</span>
-                    </label>
-                `;
-            }).join("");
-
-            const noteHtml = isReadOnly
-                ? `<div class="pmm-catatan-box" style="min-height:86px; white-space:pre-wrap;">${esc(item.catatan || "-")}</div>
-                   <div class="pmm-char-counter">${noteLen}/250</div>`
-                : `<textarea class="pmm-catatan-box" maxlength="250" placeholder="Tuliskan catatan observasi untuk target perilaku ini..."
-                        oninput="onObsNoteChange(${idx}, this)">${str(item.catatan)}</textarea>
-                   <div class="pmm-char-counter" id="obs_cnt_${idx}">${noteLen}/250</div>`;
-
-            return `
-                <div class="pmm-rating-item">
-                    <div class="pmm-rating-item-title">${idx + 1}. ${esc(item.kriteria)}</div>
-                    <div class="pmm-rating-grid">
-                        <div>
-                            <div style="font-size:0.83rem; font-weight:600; color:#374151;">Berikan Rating:</div>
-                            <div class="pmm-radio-list">
-                                ${radiosHtml}
-                            </div>
-                        </div>
-                        <div>
-                            <div style="font-size:0.83rem; font-weight:600; color:#374151; margin-bottom:6px;">Catatan</div>
-                            ${noteHtml}
-                        </div>
-                    </div>
-                </div>
-            `;
-        }).join("");
+                setSyncStatus("offline", "Mode Lokal Aktif (" + rawRows.length + ")");
+                if (showAlertOnFail) {
+                    notify("Koneksi Cloud terbatas — data tetap aman tersimpan di perangkat ini.");
+                }
+            });
     }
 
-    function onObsRatingChange(idx, val) {
-        if (!obsRubrikState[idx]) return;
-        obsRubrikState[idx].rating = val;
-        RATING_OPTIONS.forEach((opt, oIdx) => {
-            const lbl = document.getElementById(`obs_lbl_${idx}_${oIdx}`);
-            if (lbl) lbl.classList.toggle("is-selected", opt === val);
+    function persistMutation(payload, successMsg, onComplete) {
+        // 1. Terapkan langsung ke state & localStorage agar 100% responsif & tidak pernah gagal
+        if (payload.action === "insert") {
+            rawRows.push({
+                id: "local_" + Date.now() + "_" + Math.floor(Math.random() * 1000),
+                tanggal: payload.tanggal,
+                tipe: payload.tipe,
+                nama: payload.nama,
+                mapel: payload.mapel,
+                tindakLanjut: payload.tindakLanjut,
+                catatan: payload.catatan
+            });
+        } else if (payload.action === "edit") {
+            const idx = rawRows.findIndex(r => r.id === payload.id);
+            if (idx !== -1) {
+                rawRows[idx] = {
+                    ...rawRows[idx],
+                    nama: payload.nama,
+                    tanggal: payload.tanggal,
+                    mapel: payload.mapel,
+                    tindakLanjut: payload.tindakLanjut,
+                    catatan: payload.catatan
+                };
+            }
+        } else if (payload.action === "delete") {
+            rawRows = rawRows.filter(r => r.id !== payload.id);
+        } else if (payload.action === "bulk_restore" && Array.isArray(payload.rows)) {
+            rawRows = payload.rows.map((item, idx) => ({
+                id: str(item.id) || ("rest_" + Date.now() + "_" + idx),
+                tanggal: item.tanggal || "",
+                tipe: str(item.tipe),
+                nama: str(item.nama),
+                mapel: str(item.mapel),
+                tindakLanjut: str(item.tindakLanjut),
+                catatan: str(item.catatan)
+            }));
+        }
+
+        saveLocalRows();
+        rebuildAndRender();
+        notify(successMsg);
+        if (onComplete) onComplete();
+
+        // 2. Kirim ke Google Apps Script di latar belakang
+        setSyncStatus("syncing", "Mengirim ke Cloud...");
+        fetch(SCRIPT_URL, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+        })
+        .then(() => {
+            setSyncStatus("online", "Tersimpan Lokal & Cloud");
+        })
+        .catch(() => {
+            setSyncStatus("offline", "Tersimpan Lokal (Offline)");
         });
-    }
-
-    function onObsNoteChange(idx, el) {
-        if (!obsRubrikState[idx]) return;
-        obsRubrikState[idx].catatan = el.value;
-        const cnt = document.getElementById(`obs_cnt_${idx}`);
-        if (cnt) cnt.innerText = `${el.value.length}/250`;
-    }
-
-    /* =========================================================
-       NAVIGASI HALAMAN
-    ========================================================= */
-    function toggleSidebar() {
-        document.getElementById("appSidebar").classList.toggle("open");
-    }
-
-    function navigate(viewId) {
-        document.querySelectorAll(".page-view").forEach(el => el.classList.remove("active"));
-        document.querySelectorAll(".menu-item").forEach(el => el.classList.remove("active"));
-
-        const targetView = document.getElementById("view-" + viewId);
-        if (targetView) targetView.classList.add("active");
-
-        const navKey = (viewId === "workspace") ? "nav-daftar" : "nav-" + viewId;
-        const navBtn = document.getElementById(navKey);
-        if (navBtn) navBtn.classList.add("active");
-
-        document.getElementById("appSidebar").classList.remove("open");
     }
 
     /* =========================================================
@@ -1587,8 +1481,9 @@
     function buildCyclesFromRows(rows) {
         const list = [];
         rows.forEach(r => {
+            if (!r.nama) return;
             const mapelParts = r.mapel.split(" | ");
-            const cleanMapel = mapelParts[0];
+            const cleanMapel = mapelParts[0] || "-";
             const pegFromMapel = mapelParts[1] || "";
 
             const key = r.nama.toLowerCase() + "|" + cleanMapel.toLowerCase();
@@ -1624,554 +1519,465 @@
         return list;
     }
 
-    /* =========================================================
-       SINKRONISASI DATA GOOGLE SHEETS
-    ========================================================= */
-    function loadData() {
-        showToast("Mensinkronkan data dengan Google Sheets...");
-        fetch(SCRIPT_URL + "?action=read")
-            .then(res => res.json())
-            .then(resData => {
-                const arr = Array.isArray(resData) ? resData : (resData && Array.isArray(resData.data) ? resData.data : []);
-                rawRows = arr.map(item => ({
-                    id: str(item.id),
-                    tanggal: item.tanggal || "",
-                    tipe: str(item.tipe),
-                    nama: str(item.nama),
-                    mapel: str(item.mapel),
-                    tindakLanjut: str(item.tindakLanjut),
-                    catatan: str(item.catatan)
-                }));
+    function extractPraDetails(pra) {
+        if (!pra) return { praktik: "", deskripsi: "", upaya: "", targets: [] };
+        const praktik = str(pra.tindakLanjut).replace(/^Area:\s*/i, "");
+        const parts = str(pra.catatan).split(" | ");
+        let deskripsi = "";
+        let upaya = "";
+        const targets = [];
 
-                cycles = buildCyclesFromRows(rawRows);
-                hideToast();
-
-                renderBerandaStats();
-                renderTeacherTable();
-                renderRekapPage();
-                renderRawLogTable();
-
-                if (selectedCycleId && document.getElementById("view-workspace").classList.contains("active")) {
-                    const activeCyc = cycles.find(x => x.cycleId === selectedCycleId);
-                    if (activeCyc) renderWorkspace(activeCyc);
-                }
-            })
-            .catch(err => {
-                hideToast();
-                document.getElementById("teacherListBody").innerHTML =
-                    `<tr><td colspan="6" style="text-align:center; color:var(--danger-text); padding:20px;">Gagal memuat data (${esc(err.message)}). Klik <b>Refresh</b>.</td></tr>`;
-            });
-    }
-
-    function sendToGAS(payload, loadingText, callback) {
-        showToast(loadingText);
-        fetch(SCRIPT_URL, {
-            method: "POST",
-            mode: "no-cors",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload)
-        })
-        .then(() => {
-            setTimeout(() => {
-                loadData();
-                if (callback) callback();
-            }, 1700);
-        })
-        .catch(() => {
-            hideToast();
-            alert("Gangguan koneksi jaringan saat menyimpan data.");
+        parts.forEach(p => {
+            if (p.startsWith("Deskripsi:")) {
+                deskripsi = p.replace(/^Deskripsi:\s*/i, "").trim();
+            } else if (p.startsWith("Upaya:")) {
+                upaya = p.replace(/^Upaya:\s*/i, "").trim();
+            } else if (/^Target\s*\d+:/i.test(p)) {
+                const val = p.replace(/^Target\s*\d+:\s*/i, "").trim();
+                if (val) targets.push(val);
+            } else if (/^Rubrik\s*\d+:/i.test(p)) {
+                const m = p.match(/^Rubrik\s*\d+:\s*(.+?)(?:\s*\[Rating:|$)/i);
+                if (m && m[1].trim()) targets.push(m[1].trim());
+            }
         });
+
+        if (!deskripsi) {
+            deskripsi = praktik ? "Fokus pengembangan pada indikator " + praktik : "-";
+        }
+        return { praktik, deskripsi, upaya, targets };
+    }
+
+    function parseRubrikFromCatatan(catatanStr) {
+        const parts = str(catatanStr).split(" | ");
+        const items = [];
+        parts.forEach(p => {
+            const m = p.match(/^Rubrik\s*(\d+):\s*(.+?)\s*\[Rating:\s*(.*?)\]\s*\[Catatan:\s*(.*?)\]$/);
+            if (m) {
+                items.push({
+                    kriteria: m[2].trim(),
+                    rating: m[3].trim(),
+                    catatan: m[4].trim()
+                });
+            }
+        });
+        return items;
     }
 
     /* =========================================================
-       RENDERER 1: BERANDA KEPALA SEKOLAH
+       NAVIGASI ROLE & TAB
     ========================================================= */
-    function renderBerandaStats() {
+    function switchRole(role) {
+        const isKS = (role === "ks");
+        document.getElementById("mode-ks").style.display = isKS ? "block" : "none";
+        document.getElementById("ksSubnav").style.display = isKS ? "block" : "none";
+        document.getElementById("mode-guru").style.display = isKS ? "none" : "block";
+
+        document.getElementById("roleBtnKS").classList.toggle("active", isKS);
+        document.getElementById("roleBtnGuru").classList.toggle("active", !isKS);
+
+        if (!isKS) {
+            renderTargetRows("guruTargetsWrap", guruTargets, "guru");
+        }
+    }
+
+    function switchKsTab(tabName) {
+        document.querySelectorAll(".view-pane").forEach(el => el.classList.remove("active"));
+        document.querySelectorAll(".subnav-tab").forEach(el => el.classList.remove("active"));
+
+        const pane = document.getElementById("pane-" + tabName);
+        if (pane) pane.classList.add("active");
+
+        const tabBtn = document.getElementById("tab-" + (tabName === "workspace" ? "dashboard" : tabName));
+        if (tabBtn) tabBtn.classList.add("active");
+    }
+
+    function setDisplayMode(mode) {
+        displayMode = mode;
+        document.getElementById("vtKanban").classList.toggle("active", mode === "kanban");
+        document.getElementById("vtTable").classList.toggle("active", mode === "table");
+        document.getElementById("kanbanContainer").style.display = mode === "kanban" ? "grid" : "none";
+        document.getElementById("tableContainer").style.display = mode === "table" ? "block" : "none";
+    }
+
+    function filterByStage(stageCode) {
+        document.getElementById("stageFilterSelect").value = stageCode;
+        renderAllViews();
+    }
+
+    /* =========================================================
+       RENDERER DASHBOARD, KANBAN, TABEL, REKAP & DATABASE
+    ========================================================= */
+    function renderAllViews() {
         const total = cycles.length;
         const done = cycles.filter(c => Boolean(c.stages["Pasca-Supervisi"])).length;
-        document.getElementById("ringRatio").innerText = `${done}/${total}`;
+        const obsPending = cycles.filter(c => !c.stages["Pelaksanaan"]).length;
+        const rtlProcess = cycles.filter(c => Boolean(c.stages["Pelaksanaan"]) && !c.stages["Pasca-Supervisi"]).length;
 
-        const circ = 169.65;
-        const offset = total > 0 ? circ - (done / total) * circ : circ;
-        document.getElementById("ringProgress").style.strokeDashoffset = offset;
-    }
+        const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+        const circ = 251.32;
+        document.getElementById("gaugeCircle").style.strokeDashoffset = circ - (pct / 100) * circ;
+        document.getElementById("gaugePct").textContent = pct + "%";
+        document.getElementById("gaugeRatio").textContent = done + "/" + total + " Guru";
 
-    /* =========================================================
-       RENDERER 2: DAFTAR GURU
-    ========================================================= */
-    function setStageFilter(filterCode, btnEl) {
-        currentStageFilter = filterCode;
-        document.querySelectorAll(".f-pill").forEach(b => b.classList.remove("active"));
-        if (btnEl) btnEl.classList.add("active");
-        renderTeacherTable();
-    }
+        document.getElementById("kpiTotal").textContent = total;
+        document.getElementById("kpiObs").textContent = obsPending;
+        document.getElementById("kpiRtl").textContent = rtlProcess;
+        document.getElementById("kpiDone").textContent = done;
 
-    function renderTeacherTable() {
-        const q = str(document.getElementById("searchInput").value).toLowerCase();
-        const tbody = document.getElementById("teacherListBody");
-        tbody.innerHTML = "";
+        const q = str(document.getElementById("searchTeacher").value).toLowerCase();
+        const stageFilter = document.getElementById("stageFilterSelect").value;
 
         const filtered = cycles.filter(c => {
-            const matchText = (c.nama + " " + c.mapel + " " + c.statusPegawai).toLowerCase().includes(q);
-            if (!matchText) return false;
+            const praInfo = extractPraDetails(c.stages["Pra-Supervisi"]);
+            const hay = (c.nama + " " + c.mapel + " " + c.statusPegawai + " " + praInfo.praktik).toLowerCase();
+            if (!hay.includes(q)) return false;
 
             const hasObs = Boolean(c.stages["Pelaksanaan"]);
             const hasDone = Boolean(c.stages["Pasca-Supervisi"]);
-            if (currentStageFilter === "OBS") return !hasObs;
-            if (currentStageFilter === "RTL") return hasObs && !hasDone;
-            if (currentStageFilter === "DONE") return hasDone;
+            if (stageFilter === "OBS") return !hasObs;
+            if (stageFilter === "RTL") return hasObs && !hasDone;
+            if (stageFilter === "DONE") return hasDone;
             return true;
         });
 
-        if (!filtered.length) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--text-muted);">Tidak ada data guru pada filter ini.</td></tr>`;
+        renderKanban(filtered);
+        renderTeacherTable(filtered);
+        renderRekapTable();
+        renderRawLogTable();
+    }
+
+    function renderKanban(list) {
+        const cols = [
+            { id: "col1", title: "1. Siap Observasi", items: [] },
+            { id: "col2", title: "2. Rencana Tindak Lanjut", items: [] },
+            { id: "col3", title: "3. Cek Pelaksanaan RTL", items: [] },
+            { id: "col4", title: "4. Tuntas Siklus", items: [] }
+        ];
+
+        list.forEach(c => {
+            if (c.stages["Pasca-Supervisi"]) cols[3].items.push(c);
+            else if (c.stages["Tindak-Lanjut"]) cols[2].items.push(c);
+            else if (c.stages["Pelaksanaan"]) cols[1].items.push(c);
+            else cols[0].items.push(c);
+        });
+
+        const board = document.getElementById("kanbanContainer");
+        board.innerHTML = cols.map(col => {
+            const cardsHtml = col.items.length
+                ? col.items.map(c => {
+                    const pra = extractPraDetails(c.stages["Pra-Supervisi"]);
+                    return `
+                        <div class="teacher-card" onclick="openWorkspace('${c.cycleId}')">
+                            <div class="tc-name">${esc(c.nama.toUpperCase())}</div>
+                            <div class="tc-meta">${esc(c.mapel)} &bull; ${esc(c.statusPegawai)}</div>
+                            <div class="tc-area">🎯 ${esc(pra.praktik || "Belum isi indikator")}</div>
+                            <div class="tc-foot">
+                                <span>📅 ${formatDateShort(c.scheduleDate)}</span>
+                                <span style="color:var(--emerald-700); font-weight:700;">Buka &rsaquo;</span>
+                            </div>
+                        </div>
+                    `;
+                }).join("")
+                : `<div style="text-align:center; padding:24px 8px; font-size:0.78rem; color:var(--ink-400);">Tidak ada guru</div>`;
+
+            return `
+                <div class="kanban-col">
+                    <div class="kanban-col-head">
+                        <span>${col.title}</span>
+                        <span class="col-count">${col.items.length}</span>
+                    </div>
+                    ${cardsHtml}
+                </div>
+            `;
+        }).join("");
+    }
+
+    function renderTeacherTable(list) {
+        const tbody = document.getElementById("teacherTableBody");
+        if (!list.length) {
+            tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; padding:24px; color:var(--ink-500);">Belum ada data guru yang sesuai filter.</td></tr>`;
             return;
         }
 
-        filtered.forEach(c => {
-            let statusPraktik = "Observasi";
-            if (c.stages["Pasca-Supervisi"]) statusPraktik = "Refleksi dan Evaluasi Tindak Lanjut";
-            else if (c.stages["Cek-RTL"]) statusPraktik = "Penilaian Refleksi & Evaluasi";
-            else if (c.stages["Tindak-Lanjut"]) statusPraktik = "Cek Pelaksanaan Tindak Lanjut";
-            else if (c.stages["Pelaksanaan"]) statusPraktik = "Rencana Tindak Lanjut";
+        tbody.innerHTML = list.map(c => {
+            const pra = extractPraDetails(c.stages["Pra-Supervisi"]);
+            let tahap = "Menunggu Observasi";
+            let statusPill = `<span class="pill pill-amber">Proses</span>`;
 
-            const isSelesai = Boolean(c.stages["Pasca-Supervisi"]);
-            const badgeHtml = isSelesai
-                ? `<span class="badge-done">Sudah Selesai</span>`
-                : `<span class="badge-pending">Belum Selesai</span>`;
+            if (c.stages["Pasca-Supervisi"]) {
+                tahap = "Evaluasi Akhir";
+                statusPill = `<span class="pill pill-green">Selesai</span>`;
+            } else if (c.stages["Cek-RTL"]) {
+                tahap = "Refleksi Akhir";
+            } else if (c.stages["Tindak-Lanjut"]) {
+                tahap = "Cek Pelaksanaan RTL";
+            } else if (c.stages["Pelaksanaan"]) {
+                tahap = "Penyusunan RTL";
+            }
 
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-                <td>
-                    <div style="font-weight:700; color:var(--text-main);">${esc(c.nama.toUpperCase())}</div>
-                    <div style="font-size:0.78rem; color:var(--text-muted);">${esc(c.mapel)}</div>
-                </td>
-                <td style="font-size:0.83rem; color:var(--text-body);">${esc(c.statusPegawai)}</td>
-                <td>${formatIndoFull(c.scheduleDate)}</td>
-                <td><span class="stage-capsule">${statusPraktik}</span></td>
-                <td>${badgeHtml}</td>
-                <td style="text-align:right;">
-                    <button type="button" class="btn-dark sm" onclick="openTeacherWorkspace('${c.cycleId}')">Lakukan</button>
-                </td>
+            return `
+                <tr>
+                    <td>
+                        <strong style="color:var(--ink-900);">${esc(c.nama.toUpperCase())}</strong><br>
+                        <span style="font-size:0.78rem; color:var(--ink-500);">${esc(c.mapel)}</span>
+                    </td>
+                    <td>${esc(c.statusPegawai)}</td>
+                    <td>${formatDateIndo(c.scheduleDate)}</td>
+                    <td>${esc(pra.praktik || "-")}</td>
+                    <td><span class="pill pill-sky">${tahap}</span></td>
+                    <td>${statusPill}</td>
+                    <td style="text-align:right;">
+                        <button type="button" class="btn btn-dark btn-sm" onclick="openWorkspace('${c.cycleId}')">Kelola</button>
+                    </td>
+                </tr>
             `;
-            tbody.appendChild(tr);
-        });
+        }).join("");
+    }
+
+    function renderRekapTable() {
+        const tbody = document.getElementById("rekapBody");
+        if (!cycles.length) {
+            tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; padding:24px; color:var(--ink-500);">Belum ada data supervisi.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = cycles.map((c, idx) => {
+            const pra = extractPraDetails(c.stages["Pra-Supervisi"]);
+            const obs = c.stages["Pelaksanaan"] ? c.stages["Pelaksanaan"].tindakLanjut : "Belum Observasi";
+            const done = Boolean(c.stages["Pasca-Supervisi"]);
+            return `
+                <tr>
+                    <td>${idx + 1}</td>
+                    <td><strong>${esc(c.nama.toUpperCase())}</strong></td>
+                    <td>${esc(c.statusPegawai)}</td>
+                    <td>${esc(c.mapel)}</td>
+                    <td>${formatDateShort(c.scheduleDate)}</td>
+                    <td>${esc(pra.praktik || "-")}</td>
+                    <td>${esc(obs)}</td>
+                    <td>${done ? '<span class="pill pill-green">Tuntas</span>' : '<span class="pill pill-amber">Berjalan</span>'}</td>
+                </tr>
+            `;
+        }).join("");
+    }
+
+    function renderRawLogTable() {
+        const tbody = document.getElementById("rawLogTableBody");
+        if (!rawRows.length) {
+            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:24px; color:var(--ink-500);">Belum ada rekaman log.</td></tr>`;
+            return;
+        }
+
+        tbody.innerHTML = rawRows.map(r => `
+            <tr>
+                <td>${formatDateShort(r.tanggal)}</td>
+                <td><span class="pill pill-sky">${esc(r.tipe)}</span></td>
+                <td><strong>${esc(r.nama)}</strong></td>
+                <td>${esc(r.mapel)}</td>
+                <td>${esc(r.tindakLanjut)}</td>
+                <td>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="openEditRowModal('${escAttr(r.id)}')">Edit</button>
+                    <button type="button" class="btn btn-ghost btn-sm" style="color:var(--rose-700);" onclick="deleteRowItem('${escAttr(r.id)}')">Hapus</button>
+                </td>
+            </tr>
+        `).join("");
     }
 
     /* =========================================================
-       RENDERER 3: WORKSPACE SUPERVISI PER GURU (4 KARTU)
+       WORKSPACE SUPERVISI PER GURU (4 TAHAP TERPADU)
     ========================================================= */
-    function openTeacherWorkspace(cycleId) {
-        selectedCycleId = cycleId;
+    function openWorkspace(cycleId) {
+        activeCycleId = cycleId;
         const c = cycles.find(x => x.cycleId === cycleId);
         if (!c) return;
         renderWorkspace(c);
-        navigate("workspace");
+        switchKsTab("workspace");
     }
 
     function renderWorkspace(c) {
-        document.getElementById("wsHeaderInfo").innerHTML =
-            `<b>${esc(c.nama.toUpperCase())}</b> • ${esc(c.statusPegawai)} • ${esc(c.mapel)}`;
-
-        // Indikator / Area Pengembangan Guru
         const pra = c.stages["Pra-Supervisi"];
-        if (pra) {
-            const info = extractPraDetails(pra);
-            document.getElementById("wsAreaName").innerText = info.praktik || "-";
-            const targetSummary = info.targets.length
-                ? `<div style="margin-bottom:4px;"><b>Target Perilaku (${info.targets.length} butir):</b> ${esc(info.targets.join("; "))}</div>`
-                : "";
-            document.getElementById("wsPraktikDesc").innerHTML =
-                targetSummary +
-                `<div><b>Upaya Mempelajari:</b> ${esc(info.upaya || "-")}</div>`;
-        } else {
-            document.getElementById("wsAreaName").innerHTML = `<span style="color:var(--danger-text);">Perencanaan & Target Perilaku belum diisi</span>`;
-            document.getElementById("wsPraktikDesc").innerHTML =
-                `<button type="button" class="btn-dark sm" onclick="modalInputPra('${c.cycleId}')">+ Lengkapi Perencanaan & Target Perilaku</button>`;
-        }
+        const info = extractPraDetails(pra);
 
         const st1 = c.stages["Pelaksanaan"];
         const st2 = c.stages["Tindak-Lanjut"];
         const st3 = c.stages["Cek-RTL"];
         const st4 = c.stages["Pasca-Supervisi"];
 
-        // Kartu 1: Observasi Praktik Kinerja
-        document.getElementById("chk-1").classList.toggle("checked", Boolean(st1));
-        document.getElementById("desc-step-1").innerHTML = `Laksanakan sesuai jadwal: <b>${formatIndoFull(c.scheduleDate)}</b>`;
-        document.getElementById("act-step-1").innerHTML = st1
-            ? `<button type="button" class="btn-outline" onclick="modalDetailStage('Pelaksanaan', 'Hasil Observasi Praktik Kinerja')">Cek rincian</button>
-               <button type="button" class="btn-link" onclick="modalEditRow('${st1.id}')">✏️ Ubah</button>`
-            : `<button type="button" class="btn-dark sm" onclick="modalStep1Observasi('${c.cycleId}')">Lakukan</button>`;
-
-        // Kartu 2: Penilaian Rencana Tindak Lanjut
-        document.getElementById("card-step-2").classList.toggle("locked", !st1);
-        document.getElementById("chk-2").classList.toggle("checked", Boolean(st2));
-        document.getElementById("act-step-2").innerHTML = st2
-            ? `<button type="button" class="btn-outline" onclick="modalDetailStage('Tindak-Lanjut', 'Penilaian Rencana Tindak Lanjut')">Cek rincian</button>
-               <button type="button" class="btn-link" onclick="modalEditRow('${st2.id}')">✏️ Ubah</button>`
-            : `<button type="button" class="btn-dark sm" ${!st1 ? "disabled" : ""} onclick="modalStep2RTL('${c.cycleId}')">Lakukan</button>`;
-
-        // Kartu 3: Cek Pelaksanaan Tindak Lanjut
-        document.getElementById("card-step-3").classList.toggle("locked", !st2);
-        document.getElementById("chk-3").classList.toggle("checked", Boolean(st3));
-        document.getElementById("act-step-3").innerHTML = st3
-            ? `<button type="button" class="btn-outline" onclick="modalDetailStage('Cek-RTL', 'Cek Pelaksanaan Tindak Lanjut')">Cek rincian</button>
-               <button type="button" class="btn-link" onclick="modalEditRow('${st3.id}')">✏️ Ubah</button>`
-            : `<button type="button" class="btn-dark sm" ${!st2 ? "disabled" : ""} onclick="modalStep3CekRTL('${c.cycleId}')">Lakukan</button>`;
-
-        // Kartu 4: Refleksi & Evaluasi Tindak Lanjut
-        document.getElementById("card-step-4").classList.toggle("locked", !st3);
-        document.getElementById("chk-4").classList.toggle("checked", Boolean(st4));
-        document.getElementById("act-step-4").innerHTML = st4
-            ? `<button type="button" class="btn-outline" onclick="modalDetailStage('Pasca-Supervisi', 'Refleksi & Evaluasi Tindak Lanjut')">Cek rincian</button>
-               <button type="button" class="btn-link" onclick="modalEditRow('${st4.id}')">✏️ Ubah</button>`
-            : `<button type="button" class="btn-dark sm" ${!st3 ? "disabled" : ""} onclick="modalStep4Evaluasi('${c.cycleId}')">Lakukan</button>`;
-    }
-
-    /* =========================================================
-       MODAL INTERAKTIF (RUBRIK, DETAIL, & 4 FORM KEPALA SEKOLAH)
-    ========================================================= */
-    function openUModal(title, htmlContent, isWide = false) {
-        document.getElementById("uModalTitle").innerText = title;
-        document.getElementById("uModalBody").innerHTML = htmlContent;
-        const dlg = document.getElementById("uModalDialog");
-        if (dlg) dlg.classList.toggle("wide", Boolean(isWide));
-        document.getElementById("universalModal").style.display = "block";
-    }
-    function closeUModal() {
-        document.getElementById("universalModal").style.display = "none";
-    }
-
-    function openModalRubrik() {
-        const c = cycles.find(x => x.cycleId === selectedCycleId);
-        if (!c || !c.stages["Pra-Supervisi"]) return alert("Perencanaan guru belum tersedia.");
-        const pra = c.stages["Pra-Supervisi"];
-        const info = extractPraDetails(pra);
-
         const targetListHtml = info.targets.length
-            ? `<ol style="margin:6px 0 0; padding-left:20px; font-size:0.88rem; color:#1f2937;">
-                ${info.targets.map(t => `<li style="margin-bottom:6px;">${esc(t)}</li>`).join("")}
+            ? `<ol style="margin:6px 0 0; padding-left:18px; font-size:0.84rem; color:var(--ink-700);">
+                ${info.targets.map(t => `<li style="margin-bottom:4px;">${esc(t)}</li>`).join("")}
                </ol>`
-            : `<div style="color:var(--text-muted); font-size:0.86rem;">Belum ada butir target perilaku yang diinput.</div>`;
+            : `<div style="font-size:0.84rem; color:var(--rose-700); margin-top:4px;">Target perilaku belum diisi.</div>`;
 
-        openUModal("Rubrik Observasi & Perencanaan Guru", `
-            <div class="detail-row"><b>Praktik Kinerja:</b> ${esc(info.praktik)}</div>
-            <div class="detail-row"><b>Deskripsi Praktik Kinerja:</b><br>${esc(info.deskripsi)}</div>
-            <div class="detail-row"><b>Target Perilaku (Isian Guru):</b>${targetListHtml}</div>
-            <div class="detail-row"><b>Upaya Mempelajari:</b><br>${formatMultilineList(info.upaya)}</div>
-            <div style="text-align:right; margin-top:12px;"><button type="button" class="btn-dark sm" onclick="closeUModal()">Tutup</button></div>
-        `, true);
-    }
-
-    function modalDetailStage(stageKey, modalTitle) {
-        const c = cycles.find(x => x.cycleId === selectedCycleId);
-        if (!c || !c.stages[stageKey]) return;
-        const s = c.stages[stageKey];
-
-        if (stageKey === "Pelaksanaan") {
-            const praInfo = extractPraDetails(c.stages["Pra-Supervisi"]);
-            const parsedRubrik = parseRubrikFromCatatan(s.catatan);
-            const targetBullets = (parsedRubrik.length ? parsedRubrik.map(r => r.kriteria) : praInfo.targets)
-                .map(t => `<li>${esc(t)}</li>`).join("");
-
-            openUModal(modalTitle, `
-                <div class="pmm-obs-sheet">
-                    <div class="pmm-obs-top-banner">
-                        <h3>Hasil Observasi Praktik Kinerja</h3>
-                        <p>Hasil Observasi hanya ditujukan untuk memandu diskusi Rencana Tindak Lanjut • Tanggal: <b>${formatIndoFull(s.tanggal)}</b></p>
-                    </div>
-                    <div class="pmm-obs-body">
-                        <div style="font-weight:700; font-size:0.98rem; color:#111827; margin-bottom:10px;">Praktik Kinerja</div>
-                        <div class="pmm-praktik-box">
-                            <div class="pmm-praktik-illus">🧑‍🏫</div>
-                            <div>
-                                <div style="font-weight:700; font-size:0.98rem; color:#111827; margin-bottom:4px;">${esc(praInfo.praktik || s.tindakLanjut)}</div>
-                                <div style="font-size:0.85rem; color:#4b5563; line-height:1.45;">${esc(praInfo.deskripsi)}</div>
-                            </div>
-                        </div>
-
-                        <div class="pmm-two-col-meta">
-                            <div>
-                                <div class="pmm-meta-title">TARGET PERILAKU</div>
-                                <button type="button" class="btn-link" style="padding:0; font-size:0.83rem;" onclick="openModalRubrik()">Cek Rubrik Observasi ›</button>
-                                <ul class="pmm-target-ul">${targetBullets || "<li>-</li>"}</ul>
-                            </div>
-                            <div>
-                                <div class="pmm-meta-title">UPAYA MEMPELAJARI</div>
-                                ${formatMultilineList(praInfo.upaya)}
-                            </div>
-                        </div>
-
-                        <div style="font-weight:700; font-size:0.98rem; color:#111827; margin:1.25rem 0 1rem;">Rating Observasi:</div>
-                        ${renderObsRatingListHTML(parsedRubrik, true)}
+        document.getElementById("workspaceContent").innerHTML = `
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--line); padding-bottom:14px;">
+                <div>
+                    <span class="pill pill-green" style="margin-bottom:6px;">Lembar Kerja Supervisi Akademik</span>
+                    <h2 style="margin:0; font-size:1.35rem; color:var(--ink-900);">${esc(c.nama.toUpperCase())}</h2>
+                    <div style="font-size:0.85rem; color:var(--ink-500); margin-top:2px;">
+                        ${esc(c.statusPegawai)} &bull; ${esc(c.mapel)} &bull; Jadwal: <b>${formatDateIndo(c.scheduleDate)}</b>
                     </div>
                 </div>
-                <div style="text-align:right; margin-top:14px;"><button type="button" class="btn-dark sm" onclick="closeUModal()">Tutup</button></div>
-            `, true);
-            return;
-        }
+                <div>
+                    ${!pra
+                        ? `<button type="button" class="btn btn-primary btn-sm" onclick="openPraModal('${c.cycleId}')">+ Lengkapi Perencanaan Guru</button>`
+                        : `<button type="button" class="btn btn-ghost btn-sm" onclick="openEditRowModal('${escAttr(pra.id)}')">✏️ Edit Perencanaan</button>`}
+                </div>
+            </div>
 
-        const parts = str(s.catatan).split(" | ").filter(p => !p.startsWith("Rubrik "));
-        openUModal(modalTitle, `
-            <div class="detail-row"><b>Nama Guru:</b> ${esc(c.nama)} (${esc(c.mapel)})</div>
-            <div class="detail-row"><b>Tanggal Pelaksanaan:</b> ${formatIndoFull(s.tanggal)}</div>
-            <div class="detail-row"><b>Ringkasan / Status:</b> ${esc(s.tindakLanjut)}</div>
-            ${parts.map(p => `<div class="detail-row">${esc(p)}</div>`).join("")}
-            <div style="text-align:right; margin-top:12px;"><button type="button" class="btn-dark sm" onclick="closeUModal()">Tutup</button></div>
-        `);
-    }
+            <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:14px;">
+                <div class="info-block" style="margin:0;">
+                    <div style="font-size:0.74rem; font-weight:800; color:var(--emerald-700); text-transform:uppercase;">Indikator Praktik Kinerja</div>
+                    <div style="font-weight:800; font-size:0.98rem; color:var(--ink-900); margin:3px 0;">${esc(info.praktik || "Belum diisi")}</div>
+                    <div style="font-size:0.83rem; color:var(--ink-700);">${esc(info.deskripsi)}</div>
+                </div>
+                <div class="info-block" style="margin:0;">
+                    <div style="font-size:0.74rem; font-weight:800; color:var(--emerald-700); text-transform:uppercase;">Target Perilaku yang Diobservasi</div>
+                    ${targetListHtml}
+                </div>
+            </div>
 
-    // Form Tambah Pra-Supervisi jika guru baru input jadwal saja
-    function modalInputPra(cycleId) {
-        const c = cycles.find(x => x.cycleId === cycleId);
-        const today = new Date().toISOString().split("T")[0];
-        praModalTargetList = ["", "", ""];
-        openUModal(`Lengkapi Praktik Kinerja & Target Perilaku - ${c.nama}`, `
-            <form onsubmit="saveStepForm(event, '${cycleId}', 'Pra-Supervisi')">
-                <div class="form-group"><label>Tanggal Perencanaan</label><input type="date" id="f_tgl" value="${today}" required></div>
-                <div class="form-group"><label>Praktik Kinerja (Indikator Fokus)</label><input type="text" id="f_area" required placeholder="Contoh: Keteraturan Suasana Kelas"></div>
-                <div class="form-group"><label>Deskripsi Praktik Kinerja</label><textarea id="f_deskripsi" rows="2" required placeholder="Uraikan deskripsi praktik kinerja..."></textarea></div>
-                <div class="form-group"><label>Upaya Mempelajari</label><textarea id="f_upaya" rows="2" required placeholder="Uraikan upaya mempelajari yang dilakukan guru..."></textarea></div>
-                <div class="target-input-panel" style="margin-bottom:1rem;">
-                    <div class="target-panel-head">
-                        <h3>🎯 Isian Rubrik Target Perilaku</h3>
-                        <button type="button" class="btn-outline" style="padding:4px 10px; font-size:0.78rem;" onclick="addPraModalTargetRow()">+ Tambah Target</button>
+            <h3 style="margin:1.35rem 0 0.5rem; font-size:1rem; color:var(--ink-900);">Alur Pelaksanaan & Pembinaan (4 Tahap)</h3>
+            <div class="stepper-grid">
+                <!-- TAHAP 1 -->
+                <div class="step-box ${st1 ? 'done' : ''}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span class="step-num">${st1 ? '✓' : '1'}</span>
+                            <span class="pill ${st1 ? 'pill-green' : 'pill-amber'}">${st1 ? 'Selesai' : 'Siap'}</span>
+                        </div>
+                        <div style="font-weight:800; font-size:0.92rem; color:var(--ink-900); margin-bottom:4px;">Observasi Praktik Kinerja</div>
+                        <p style="font-size:0.8rem; color:var(--ink-500); margin:0 0 14px;">Beri rating & catatan observasi untuk setiap target perilaku guru.</p>
                     </div>
-                    <div id="praModalTargetsContainer"></div>
-                </div>
-                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                    <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
-                    <button type="submit" class="btn-dark sm">Simpan Perencanaan</button>
-                </div>
-            </form>
-        `, true);
-        renderTargetInputs("praModalTargetsContainer", praModalTargetList, "praModal");
-    }
-
-    // Kartu 1: Observasi Praktik Kinerja
-    function modalStep1Observasi(cycleId) {
-        const c = cycles.find(x => x.cycleId === cycleId);
-        const today = new Date().toISOString().split("T")[0];
-        const pra = c.stages["Pra-Supervisi"];
-        const info = extractPraDetails(pra);
-
-        obsRubrikState = info.targets.map(tText => ({
-            kriteria: tText,
-            rating: "",
-            catatan: ""
-        }));
-
-        const targetBulletsHtml = info.targets.length
-            ? info.targets.map(t => `<li>${esc(t)}</li>`).join("")
-            : `<li style="color:var(--danger-text);">Belum ada target perilaku yang diisi guru.</li>`;
-
-        openUModal(`Observasi Praktik Kinerja - ${c.nama}`, `
-            <form onsubmit="saveStepForm(event, '${cycleId}', 'Pelaksanaan')">
-                <div class="form-group" style="max-width:260px;">
-                    <label>Tanggal Pelaksanaan Observasi</label>
-                    <input type="date" id="f_tgl" value="${today}" required>
-                </div>
-
-                <div class="pmm-obs-sheet">
-                    <div class="pmm-obs-top-banner">
-                        <h3>Hasil Observasi Praktik Kinerja</h3>
-                        <p>Hasil Observasi hanya ditujukan untuk memandu diskusi Rencana Tindak Lanjut.</p>
-                    </div>
-
-                    <div class="pmm-obs-body">
-                        <div style="font-weight:700; font-size:0.98rem; color:#111827; margin-bottom:10px;">Praktik Kinerja</div>
-                        <div class="pmm-praktik-box">
-                            <div class="pmm-praktik-illus">🧑‍🏫</div>
-                            <div>
-                                <div style="font-weight:700; font-size:0.98rem; color:#111827; margin-bottom:4px;">${esc(info.praktik || "Belum diisi guru")}</div>
-                                <div style="font-size:0.85rem; color:#4b5563; line-height:1.45;">${esc(info.deskripsi)}</div>
-                            </div>
-                        </div>
-
-                        <div class="pmm-two-col-meta">
-                            <div>
-                                <div class="pmm-meta-title">TARGET PERILAKU</div>
-                                <button type="button" class="btn-link" style="padding:0; font-size:0.83rem;" onclick="openModalRubrik()">Cek Rubrik Observasi ›</button>
-                                <ul class="pmm-target-ul">${targetBulletsHtml}</ul>
-                            </div>
-                            <div>
-                                <div class="pmm-meta-title">UPAYA MEMPELAJARI</div>
-                                ${formatMultilineList(info.upaya)}
-                            </div>
-                        </div>
-
-                        <div class="pmm-info-notice">
-                            <div class="pmm-info-icon">i</div>
-                            <div>
-                                <div style="font-weight:700; font-size:0.9rem; color:#111827;">Mungkin ada perubahan jumlah Target Perilaku</div>
-                                <div style="font-size:0.82rem; color:#4b5563; margin-top:2px;">Sekarang Anda hanya perlu memberi rating ke Target Perilaku yang dipilih guru saja.</div>
-                            </div>
-                        </div>
-
-                        <div style="font-weight:700; font-size:0.98rem; color:#111827; margin-bottom:1rem;">Rating Observasi:</div>
-                        <div id="obsRubrikItemsContainer">
-                            ${renderObsRatingListHTML(obsRubrikState, false)}
-                        </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${st1
+                            ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openDetailModal('Pelaksanaan', 'Hasil Observasi Praktik Kinerja')">Rincian</button>
+                               <button type="button" class="btn btn-ghost btn-sm" onclick="openEditRowModal('${escAttr(st1.id)}')">Ubah</button>`
+                            : `<button type="button" class="btn btn-primary btn-sm" onclick="openStep1Modal('${c.cycleId}')">Isi Observasi</button>`}
                     </div>
                 </div>
 
-                <div style="display:flex; gap:8px; justify-content:flex-end; margin-top:16px;">
-                    <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
-                    <button type="submit" class="btn-dark sm" ${obsRubrikState.length === 0 ? "disabled" : ""}>Simpan Hasil Observasi</button>
+                <!-- TAHAP 2 -->
+                <div class="step-box ${st2 ? 'done' : (!st1 ? 'locked' : '')}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span class="step-num">${st2 ? '✓' : '2'}</span>
+                            <span class="pill ${st2 ? 'pill-green' : 'pill-sky'}">${st2 ? 'Selesai' : 'Pembinaan'}</span>
+                        </div>
+                        <div style="font-weight:800; font-size:0.92rem; color:var(--ink-900); margin-bottom:4px;">Rencana Tindak Lanjut</div>
+                        <p style="font-size:0.8rem; color:var(--ink-500); margin:0 0 14px;">Catat refleksi guru dan komitmen tindak lanjut pasca observasi.</p>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${st2
+                            ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openDetailModal('Tindak-Lanjut', 'Penilaian Rencana Tindak Lanjut')">Rincian</button>
+                               <button type="button" class="btn btn-ghost btn-sm" onclick="openEditRowModal('${escAttr(st2.id)}')">Ubah</button>`
+                            : `<button type="button" class="btn btn-dark btn-sm" ${!st1 ? 'disabled' : ''} onclick="openStep2Modal('${c.cycleId}')">Isi RTL</button>`}
+                    </div>
                 </div>
-            </form>
-        `, true);
-    }
 
-    // Kartu 2: Penilaian Rencana Tindak Lanjut
-    function modalStep2RTL(cycleId) {
-        const c = cycles.find(x => x.cycleId === cycleId);
-        const today = new Date().toISOString().split("T")[0];
-        openUModal(`Isi Penilaian Rencana Tindak Lanjut - ${c.nama}`, `
-            <form onsubmit="saveStepForm(event, '${cycleId}', 'Tindak-Lanjut')">
-                <div class="form-group"><label>Tanggal Diskusi Tindak Lanjut</label><input type="date" id="f_tgl" value="${today}" required></div>
-                <div class="form-group"><label>Refleksi Guru Setelah Observasi</label><textarea id="f_refleksi" rows="2" required placeholder="Tantangan & pemahaman baru yang dirasakan guru..."></textarea></div>
-                <div class="form-group"><label>Tujuan & Upaya Tindak Lanjut yang Disepakati</label><textarea id="f_rtl" rows="3" required placeholder="Contoh: Mempelajari modul pelatihan mandiri / coaching rekan sejawat..."></textarea></div>
-                <div class="form-group"><label>Kebutuhan Dukungan Kepala Sekolah</label><input type="text" id="f_dukungan" required placeholder="Contoh: Penyediaan sumber belajar / pendampingan berkala"></div>
-                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                    <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
-                    <button type="submit" class="btn-dark sm">Simpan Rencana Tindak Lanjut</button>
+                <!-- TAHAP 3 -->
+                <div class="step-box ${st3 ? 'done' : (!st2 ? 'locked' : '')}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span class="step-num">${st3 ? '✓' : '3'}</span>
+                            <span class="pill ${st3 ? 'pill-green' : 'pill-sky'}">${st3 ? 'Selesai' : 'Pemantauan'}</span>
+                        </div>
+                        <div style="font-weight:800; font-size:0.92rem; color:var(--ink-900); margin-bottom:4px;">Cek Pelaksanaan RTL</div>
+                        <p style="font-size:0.8rem; color:var(--ink-500); margin:0 0 14px;">Verifikasi keterlaksanaan upaya belajar & aksi nyata guru.</p>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${st3
+                            ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openDetailModal('Cek-RTL', 'Cek Pelaksanaan Tindak Lanjut')">Rincian</button>
+                               <button type="button" class="btn btn-ghost btn-sm" onclick="openEditRowModal('${escAttr(st3.id)}')">Ubah</button>`
+                            : `<button type="button" class="btn btn-dark btn-sm" ${!st2 ? 'disabled' : ''} onclick="openStep3Modal('${c.cycleId}')">Cek RTL</button>`}
+                    </div>
                 </div>
-            </form>
-        `);
-    }
 
-    // Kartu 3: Cek Pelaksanaan Tindak Lanjut
-    function modalStep3CekRTL(cycleId) {
-        const c = cycles.find(x => x.cycleId === cycleId);
-        const today = new Date().toISOString().split("T")[0];
-        const rtlPrev = c.stages["Tindak-Lanjut"] ? c.stages["Tindak-Lanjut"].tindakLanjut : "-";
-        openUModal(`Cek Pelaksanaan Tindak Lanjut - ${c.nama}`, `
-            <form onsubmit="saveStepForm(event, '${cycleId}', 'Cek-RTL')">
-                <div class="detail-row"><b>Komitmen RTL Sebelumnya:</b> ${esc(rtlPrev)}</div>
-                <div class="form-group"><label>Tanggal Pengecekan</label><input type="date" id="f_tgl" value="${today}" required></div>
-                <div class="form-group"><label>Status Pelaksanaan Tindak Lanjut Guru</label>
-                    <select id="f_status_rtl" required>
-                        <option value="Terlaksana Sepenuhnya">Terlaksana Sepenuhnya</option>
-                        <option value="Terlaksana Sebagian">Terlaksana Sebagian</option>
-                    </select>
+                <!-- TAHAP 4 -->
+                <div class="step-box ${st4 ? 'done' : (!st3 ? 'locked' : '')}">
+                    <div>
+                        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+                            <span class="step-num">${st4 ? '✓' : '4'}</span>
+                            <span class="pill ${st4 ? 'pill-green' : 'pill-sky'}">${st4 ? 'Tuntas' : 'Evaluasi'}</span>
+                        </div>
+                        <div style="font-weight:800; font-size:0.92rem; color:var(--ink-900); margin-bottom:4px;">Refleksi & Evaluasi Akhir</div>
+                        <p style="font-size:0.8rem; color:var(--ink-500); margin:0 0 14px;">Penilaian dampak perubahan praktik pembelajaran di kelas.</p>
+                    </div>
+                    <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                        ${st4
+                            ? `<button type="button" class="btn btn-ghost btn-sm" onclick="openDetailModal('Pasca-Supervisi', 'Refleksi & Evaluasi Akhir')">Rincian</button>
+                               <button type="button" class="btn btn-ghost btn-sm" onclick="openEditRowModal('${escAttr(st4.id)}')">Ubah</button>`
+                            : `<button type="button" class="btn btn-primary btn-sm" ${!st3 ? 'disabled' : ''} onclick="openStep4Modal('${c.cycleId}')">Tuntaskan</button>`}
+                    </div>
                 </div>
-                <div class="form-group"><label>Catatan Pemantauan Pelaksanaan</label><textarea id="f_cat_rtl" rows="3" required placeholder="Catat bukti aksi nyata atau penerapan tindak lanjut guru di kelas..."></textarea></div>
-                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                    <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
-                    <button type="submit" class="btn-dark sm">Simpan Hasil Pengecekan</button>
-                </div>
-            </form>
-        `);
-    }
-
-    // Kartu 4: Penilaian Refleksi dan Evaluasi Tindak Lanjut (Final)
-    function modalStep4Evaluasi(cycleId) {
-        const c = cycles.find(x => x.cycleId === cycleId);
-        const today = new Date().toISOString().split("T")[0];
-        openUModal(`Refleksi & Evaluasi Tindak Lanjut - ${c.nama}`, `
-            <form onsubmit="saveStepForm(event, '${cycleId}', 'Pasca-Supervisi')">
-                <div class="form-group"><label>Tanggal Evaluasi Akhir</label><input type="date" id="f_tgl" value="${today}" required></div>
-                <div class="form-group"><label>Capaian Perubahan Praktik Pembelajaran</label>
-                    <select id="f_capaian" required>
-                        <option value="Sadar Dampak & Konsisten Menerapkan">Sadar Dampak & Konsisten Menerapkan</option>
-                        <option value="Sadar Dampak & Mulai Menerapkan">Sadar Dampak & Mulai Menerapkan</option>
-                        <option value="Perlu Pendampingan Lanjutan">Perlu Pendampingan Lanjutan</option>
-                    </select>
-                </div>
-                <div class="form-group"><label>Catatan Refleksi Akhir Guru</label><textarea id="f_ref_akhir" rows="2" required placeholder="Dampak perubahan yang dirasakan murid di kelas..."></textarea></div>
-                <div class="form-group"><label>Kesimpulan & Umpan Balik Kepala Sekolah</label><textarea id="f_eval_ks" rows="2" required placeholder="Apresiasi dan rekomendasi berkelanjutan..."></textarea></div>
-                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                    <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
-                    <button type="submit" class="btn-dark sm">Simpan & Tuntaskan Supervisi</button>
-                </div>
-            </form>
-        `);
-    }
-
-    function saveStepForm(e, cycleId, tipeStage) {
-        e.preventDefault();
-        const c = cycles.find(x => x.cycleId === cycleId);
-        const payload = {
-            action: "insert",
-            tipe: tipeStage,
-            nama: c.nama,
-            tanggal: document.getElementById("f_tgl").value,
-            mapel: `${c.mapel} | ${c.statusPegawai}`,
-            tindakLanjut: "",
-            catatan: ""
-        };
-
-        if (tipeStage === "Pra-Supervisi") {
-            const validTargets = praModalTargetList.map(t => str(t)).filter(Boolean);
-            if (!validTargets.length) {
-                alert("Minimal isi 1 butir Target Perilaku.");
-                return;
-            }
-            const targetSerialized = validTargets.map((t, i) => `Target ${i + 1}: ${t.replace(/\|/g, "/")}`).join(" | ");
-            payload.tindakLanjut = "Area: " + str(document.getElementById("f_area").value);
-            payload.catatan = `Deskripsi: ${str(document.getElementById("f_deskripsi").value).replace(/\|/g, "/")} | Upaya: ${str(document.getElementById("f_upaya").value).replace(/\|/g, "/")} | ${targetSerialized}`;
-        } else if (tipeStage === "Pelaksanaan") {
-            if (!obsRubrikState.length) {
-                alert("Target Perilaku belum tersedia. Lengkapi perencanaan guru terlebih dahulu.");
-                return;
-            }
-            const unrated = obsRubrikState.find(r => !r.rating);
-            if (unrated) {
-                alert("Silakan berikan rating untuk setiap Target Perilaku terlebih dahulu.");
-                return;
-            }
-            const counts = {};
-            obsRubrikState.forEach(r => { counts[r.rating] = (counts[r.rating] || 0) + 1; });
-            const dominantRating = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "Dilakukan Dan Efektif";
-
-            const praInfo = extractPraDetails(c.stages["Pra-Supervisi"]);
-            const rubrikSerialized = obsRubrikState.map((r, idx) =>
-                `Rubrik ${idx + 1}: ${str(r.kriteria).replace(/\|/g, "/")} [Rating: ${r.rating}] [Catatan: ${str(r.catatan || "-").replace(/\|/g, "/")}]`
-            ).join(" | ");
-
-            payload.tindakLanjut = dominantRating;
-            payload.catatan = `Fokus: ${str(praInfo.praktik).replace(/\|/g, "/")} | ${rubrikSerialized}`;
-        } else if (tipeStage === "Tindak-Lanjut") {
-            payload.tindakLanjut = document.getElementById("f_rtl").value;
-            payload.catatan = "Refleksi: " + document.getElementById("f_refleksi").value + " | Dukungan KS: " + document.getElementById("f_dukungan").value;
-        } else if (tipeStage === "Cek-RTL") {
-            payload.tindakLanjut = document.getElementById("f_status_rtl").value;
-            payload.catatan = "Pemantauan: " + document.getElementById("f_cat_rtl").value;
-        } else if (tipeStage === "Pasca-Supervisi") {
-            payload.tindakLanjut = document.getElementById("f_capaian").value;
-            payload.catatan = "Refleksi Akhir: " + document.getElementById("f_ref_akhir").value + " | Evaluasi KS: " + document.getElementById("f_eval_ks").value;
-        }
-
-        closeUModal();
-        sendToGAS(payload, "Menyimpan data tahap " + tipeStage + "...", () => {
-            alert("Data berhasil disimpan!");
-        });
+            </div>
+        `;
     }
 
     /* =========================================================
-       PORTAL GURU: SIMPAN JADWAL & AREA PENGEMBANGAN
+       PORTAL GURU: TARGET PERILAKU & PRESET INDIKATOR
     ========================================================= */
-    function submitGuruPlan(e) {
-        e.preventDefault();
-        const nama = str(document.getElementById("in_nama").value);
-        const statusPeg = str(document.getElementById("in_status_peg").value);
-        const mapel = str(document.getElementById("in_mapel").value);
-        const tanggal = document.getElementById("in_tanggal").value;
-        const area = str(document.getElementById("in_area").value);
-        const deskripsi = str(document.getElementById("in_deskripsi").value);
-        const upaya = str(document.getElementById("in_upaya").value);
+    function renderTargetRows(containerId, arr, mode) {
+        const wrap = document.getElementById(containerId);
+        if (!wrap) return;
+        wrap.innerHTML = arr.map((val, idx) => `
+            <div class="target-row">
+                <span class="target-badge">${idx + 1}</span>
+                <input type="text" value="${escAttr(val)}" placeholder="Tuliskan butir target perilaku #${idx + 1}..."
+                    oninput="updateTargetValue('${mode}', ${idx}, this.value)" ${idx === 0 ? 'required' : ''}>
+                ${arr.length > 1 ? `<button type="button" class="btn btn-ghost btn-sm" style="color:var(--rose-700);" onclick="removeTargetValue('${mode}', ${idx})">✕</button>` : ''}
+            </div>
+        `).join("");
+    }
 
-        const validTargets = guruTargetList.map(t => str(t)).filter(Boolean);
+    function updateTargetValue(mode, idx, val) {
+        const arr = mode === "guru" ? guruTargets : modalTargets;
+        if (arr[idx] !== undefined) arr[idx] = val;
+    }
+
+    function addGuruTarget() {
+        guruTargets.push("");
+        renderTargetRows("guruTargetsWrap", guruTargets, "guru");
+    }
+
+    function addModalTarget() {
+        modalTargets.push("");
+        renderTargetRows("modalTargetsWrap", modalTargets, "modal");
+    }
+
+    function removeTargetValue(mode, idx) {
+        const arr = mode === "guru" ? guruTargets : modalTargets;
+        if (arr.length <= 1) return;
+        arr.splice(idx, 1);
+        renderTargetRows(mode === "guru" ? "guruTargetsWrap" : "modalTargetsWrap", arr, mode);
+    }
+
+    function applyPresetIndicator(name) {
+        const preset = PRESET_RUBRICS[name];
+        if (!preset) return;
+        document.getElementById("g_area").value = name;
+        document.getElementById("g_deskripsi").value = preset.deskripsi;
+        guruTargets = preset.targets.slice();
+        renderTargetRows("guruTargetsWrap", guruTargets, "guru");
+        notify("Template rubrik \"" + name + "\" diterapkan!");
+    }
+
+    function handleGuruSubmit(e) {
+        e.preventDefault();
+        const nama = str(document.getElementById("g_nama").value);
+        const statusPeg = str(document.getElementById("g_status").value);
+        const mapel = str(document.getElementById("g_mapel").value);
+        const tanggal = document.getElementById("g_tanggal").value;
+        const area = str(document.getElementById("g_area").value);
+        const deskripsi = str(document.getElementById("g_deskripsi").value);
+        const upaya = str(document.getElementById("g_upaya").value);
+
+        const validTargets = guruTargets.map(t => str(t)).filter(Boolean);
         if (!validTargets.length) {
-            alert("Silakan isi minimal 1 butir pada Isian Rubrik Target Perilaku.");
+            alert("Isi minimal 1 butir Target Perilaku.");
             return;
         }
 
-        const targetSerialized = validTargets.map((t, idx) =>
-            `Target ${idx + 1}: ${t.replace(/\|/g, "/")}`
-        ).join(" | ");
-
+        const targetStr = validTargets.map((t, i) => `Target ${i + 1}: ${t.replace(/\|/g, "/")}`).join(" | ");
         const payload = {
             action: "insert",
             tipe: "Pra-Supervisi",
@@ -2179,94 +1985,287 @@
             tanggal: tanggal,
             mapel: `${mapel} | ${statusPeg}`,
             tindakLanjut: "Area: " + area,
-            catatan: `Deskripsi: ${deskripsi.replace(/\|/g, "/")} | Upaya: ${upaya.replace(/\|/g, "/")} | StatusPegawai: ${statusPeg} | ${targetSerialized}`
+            catatan: `Deskripsi: ${deskripsi.replace(/\|/g, "/")} | Upaya: ${upaya.replace(/\|/g, "/")} | StatusPegawai: ${statusPeg} | ${targetStr}`
         };
 
-        sendToGAS(payload, "Mengirim Perencanaan & Target Perilaku Guru...", () => {
+        persistMutation(payload, "Perencanaan guru berhasil disimpan!", () => {
             e.target.reset();
-            guruTargetList = ["", "", ""];
-            renderTargetInputs("guruTargetInputsContainer", guruTargetList, "guru");
-            navigate("daftar");
-            alert("Perencanaan Praktik Kinerja & Target Perilaku berhasil dikirim ke Kepala Sekolah!");
+            guruTargets = ["", "", ""];
+            renderTargetRows("guruTargetsWrap", guruTargets, "guru");
+            switchRole("ks");
+            switchKsTab("dashboard");
         });
     }
 
     /* =========================================================
-       REKAP & KELOLA DATABASE MENTAH
+       MODAL INTERAKTIF (OBSERVASI, RTL, CEK-RTL, EVALUASI, EDIT)
     ========================================================= */
-    function renderRekapPage() {
-        const total = cycles.length;
-        const done = cycles.filter(c => Boolean(c.stages["Pasca-Supervisi"])).length;
-        const obsDone = cycles.filter(c => Boolean(c.stages["Pelaksanaan"])).length;
-        const pending = total - done;
-
-        document.getElementById("rekapSummaryCards").innerHTML = `
-            <div class="detail-row"><b>Total Guru Terjadwal</b><div style="font-size:1.5rem; font-weight:800; color:var(--primary);">${total}</div></div>
-            <div class="detail-row"><b>Sudah Diobservasi</b><div style="font-size:1.5rem; font-weight:800; color:#0284c7;">${obsDone}</div></div>
-            <div class="detail-row"><b>Tuntas Siklus (Selesai)</b><div style="font-size:1.5rem; font-weight:800; color:var(--success-text);">${done}</div></div>
-            <div class="detail-row"><b>Belum Selesai</b><div style="font-size:1.5rem; font-weight:800; color:var(--danger-text);">${pending}</div></div>
-        `;
-
-        const tbody = document.getElementById("rekapTableBody");
-        tbody.innerHTML = "";
-        cycles.forEach((c, idx) => {
-            const area = c.stages["Pra-Supervisi"] ? str(c.stages["Pra-Supervisi"].tindakLanjut).replace("Area: ", "") : "-";
-            const isDone = Boolean(c.stages["Pasca-Supervisi"]);
-            tbody.innerHTML += `
-                <tr>
-                    <td>${idx + 1}</td>
-                    <td><b>${esc(c.nama)}</b></td>
-                    <td>${esc(c.statusPegawai)}</td>
-                    <td>${esc(c.mapel)}</td>
-                    <td>${formatIndoShort(c.scheduleDate)}</td>
-                    <td>${esc(area)}</td>
-                    <td>${isDone ? '<span class="badge-done">Sudah Selesai</span>' : '<span class="badge-pending">Belum Selesai</span>'}</td>
-                </tr>
-            `;
-        });
+    function openModal(title, html) {
+        document.getElementById("modalTitle").textContent = title;
+        document.getElementById("modalBody").innerHTML = html;
+        document.getElementById("appModal").style.display = "block";
     }
 
-    function renderRawLogTable() {
-        const tbody = document.getElementById("rawLogBody");
-        tbody.innerHTML = "";
-        if (!rawRows.length) {
-            tbody.innerHTML = `<tr><td colspan="6" style="text-align:center; padding:20px;">Belum ada log data.</td></tr>`;
-            return;
+    function closeModal() {
+        document.getElementById("appModal").style.display = "none";
+    }
+
+    function openPraModal(cycleId) {
+        const c = cycles.find(x => x.cycleId === cycleId);
+        const today = new Date().toISOString().split("T")[0];
+        modalTargets = ["", "", ""];
+        openModal("Lengkapi Perencanaan Guru — " + c.nama, `
+            <form onsubmit="submitStageForm(event, '${cycleId}', 'Pra-Supervisi')">
+                <div class="form-group"><label>Tanggal Perencanaan</label><input type="date" id="m_tgl" value="${today}" required></div>
+                <div class="form-group"><label>Indikator Praktik Kinerja</label><input type="text" id="m_area" required placeholder="Contoh: Keteraturan Suasana Kelas"></div>
+                <div class="form-group"><label>Deskripsi Praktik Kinerja</label><textarea id="m_deskripsi" rows="2" required></textarea></div>
+                <div class="form-group"><label>Upaya Mempelajari</label><textarea id="m_upaya" rows="2" required></textarea></div>
+                <div class="form-group">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <label style="margin:0;">Target Perilaku</label>
+                        <button type="button" class="btn btn-ghost btn-sm" onclick="addModalTarget()">+ Tambah</button>
+                    </div>
+                    <div id="modalTargetsWrap"></div>
+                </div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perencanaan</button>
+                </div>
+            </form>
+        `);
+        renderTargetRows("modalTargetsWrap", modalTargets, "modal");
+    }
+
+    function openStep1Modal(cycleId) {
+        const c = cycles.find(x => x.cycleId === cycleId);
+        const today = new Date().toISOString().split("T")[0];
+        const info = extractPraDetails(c.stages["Pra-Supervisi"]);
+        const fallbackTargets = info.targets.length
+            ? info.targets
+            : ["Pelaksanaan pembelajaran sesuai rencana dan kebutuhan murid"];
+
+        obsRubrikState = fallbackTargets.map(t => ({
+            kriteria: t,
+            rating: "",
+            catatan: ""
+        }));
+
+        openModal("Observasi Praktik Kinerja — " + c.nama, `
+            <form onsubmit="submitStageForm(event, '${cycleId}', 'Pelaksanaan')">
+                <div class="form-grid-2">
+                    <div class="form-group" style="margin:0;">
+                        <label>Tanggal Observasi</label>
+                        <input type="date" id="m_tgl" value="${today}" required>
+                    </div>
+                    <div class="form-group" style="margin:0;">
+                        <label>Indikator Fokus</label>
+                        <input type="text" value="${escAttr(info.praktik || 'Observasi Umum')}" readonly style="background:var(--surface-alt);">
+                    </div>
+                </div>
+
+                <div style="margin:14px 0 8px; font-weight:800; font-size:0.9rem; color:var(--ink-900);">Rating & Catatan Target Perilaku:</div>
+                <div id="obsRatingList"></div>
+
+                <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:14px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Hasil Observasi</button>
+                </div>
+            </form>
+        `);
+        renderObsCards();
+    }
+
+    function renderObsCards() {
+        const wrap = document.getElementById("obsRatingList");
+        if (!wrap) return;
+        wrap.innerHTML = obsRubrikState.map((item, idx) => {
+            const optsHtml = RATING_OPTIONS.map((opt, oIdx) => {
+                const isSel = item.rating === opt;
+                return `
+                    <div class="rate-opt ${isSel ? 'selected' : ''}" onclick="selectObsRating(${idx}, ${oIdx})">
+                        <input type="radio" name="obs_r_${idx}" ${isSel ? 'checked' : ''} style="pointer-events:none;">
+                        <span>${esc(opt)}</span>
+                    </div>
+                `;
+            }).join("");
+
+            return `
+                <div class="rating-card">
+                    <div style="font-weight:800; font-size:0.88rem; color:var(--ink-900);">${idx + 1}. ${esc(item.kriteria)}</div>
+                    <div class="rating-options">${optsHtml}</div>
+                    <textarea rows="2" maxlength="250" placeholder="Catatan bukti perilaku yang teramati..."
+                        oninput="updateObsNote(${idx}, this.value)">${esc(item.catatan === '-' ? '' : item.catatan)}</textarea>
+                </div>
+            `;
+        }).join("");
+    }
+
+    function selectObsRating(idx, optIdx) {
+        if (!obsRubrikState[idx]) return;
+        obsRubrikState[idx].rating = RATING_OPTIONS[optIdx];
+        renderObsCards();
+    }
+
+    function updateObsNote(idx, val) {
+        if (obsRubrikState[idx]) obsRubrikState[idx].catatan = val;
+    }
+
+    function openStep2Modal(cycleId) {
+        const c = cycles.find(x => x.cycleId === cycleId);
+        const today = new Date().toISOString().split("T")[0];
+        openModal("Rencana Tindak Lanjut — " + c.nama, `
+            <form onsubmit="submitStageForm(event, '${cycleId}', 'Tindak-Lanjut')">
+                <div class="form-group"><label>Tanggal Diskusi RTL</label><input type="date" id="m_tgl" value="${today}" required></div>
+                <div class="form-group"><label>Refleksi Guru Setelah Observasi</label><textarea id="m_refleksi" rows="2" required placeholder="Tantangan dan temuan guru selama pembelajaran..."></textarea></div>
+                <div class="form-group"><label>Tujuan & Upaya Tindak Lanjut</label><textarea id="m_rtl" rows="3" required placeholder="Langkah konkret perbaikan yang disepakati..."></textarea></div>
+                <div class="form-group"><label>Kebutuhan Dukungan Kepala Sekolah</label><input type="text" id="m_dukungan" required placeholder="Contoh: Pendampingan / penyediaan referensi belajar"></div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan RTL</button>
+                </div>
+            </form>
+        `);
+    }
+
+    function openStep3Modal(cycleId) {
+        const c = cycles.find(x => x.cycleId === cycleId);
+        const today = new Date().toISOString().split("T")[0];
+        const prevRtl = c.stages["Tindak-Lanjut"] ? c.stages["Tindak-Lanjut"].tindakLanjut : "-";
+        openModal("Cek Pelaksanaan RTL — " + c.nama, `
+            <form onsubmit="submitStageForm(event, '${cycleId}', 'Cek-RTL')">
+                <div class="info-block"><b>Komitmen RTL:</b> ${esc(prevRtl)}</div>
+                <div class="form-group"><label>Tanggal Pengecekan</label><input type="date" id="m_tgl" value="${today}" required></div>
+                <div class="form-group"><label>Status Keterlaksanaan</label>
+                    <select id="m_status_rtl" required>
+                        <option value="Terlaksana Sepenuhnya">Terlaksana Sepenuhnya</option>
+                        <option value="Terlaksana Sebagian">Terlaksana Sebagian</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Catatan Pemantauan</label><textarea id="m_cat_rtl" rows="3" required placeholder="Bukti aksi nyata atau penerapan tindak lanjut di kelas..."></textarea></div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Hasil Cek</button>
+                </div>
+            </form>
+        `);
+    }
+
+    function openStep4Modal(cycleId) {
+        const c = cycles.find(x => x.cycleId === cycleId);
+        const today = new Date().toISOString().split("T")[0];
+        openModal("Refleksi & Evaluasi Akhir — " + c.nama, `
+            <form onsubmit="submitStageForm(event, '${cycleId}', 'Pasca-Supervisi')">
+                <div class="form-group"><label>Tanggal Evaluasi Akhir</label><input type="date" id="m_tgl" value="${today}" required></div>
+                <div class="form-group"><label>Capaian Perubahan Praktik</label>
+                    <select id="m_capaian" required>
+                        <option value="Sadar Dampak & Konsisten Menerapkan">Sadar Dampak & Konsisten Menerapkan</option>
+                        <option value="Sadar Dampak & Mulai Menerapkan">Sadar Dampak & Mulai Menerapkan</option>
+                        <option value="Perlu Pendampingan Lanjutan">Perlu Pendampingan Lanjutan</option>
+                    </select>
+                </div>
+                <div class="form-group"><label>Refleksi Akhir Guru</label><textarea id="m_ref_akhir" rows="2" required placeholder="Dampak perubahan yang dirasakan murid..."></textarea></div>
+                <div class="form-group"><label>Umpan Balik & Kesimpulan Kepala Sekolah</label><textarea id="m_eval_ks" rows="2" required placeholder="Apresiasi dan rekomendasi tindak lanjut berkelanjutan..."></textarea></div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Tuntaskan Supervisi</button>
+                </div>
+            </form>
+        `);
+    }
+
+    function submitStageForm(e, cycleId, stageType) {
+        e.preventDefault();
+        const c = cycles.find(x => x.cycleId === cycleId);
+        const payload = {
+            action: "insert",
+            tipe: stageType,
+            nama: c.nama,
+            tanggal: document.getElementById("m_tgl").value,
+            mapel: `${c.mapel} | ${c.statusPegawai}`,
+            tindakLanjut: "",
+            catatan: ""
+        };
+
+        if (stageType === "Pra-Supervisi") {
+            const validTargets = modalTargets.map(t => str(t)).filter(Boolean);
+            if (!validTargets.length) return alert("Isi minimal 1 butir Target Perilaku.");
+            const targetStr = validTargets.map((t, i) => `Target ${i + 1}: ${t.replace(/\|/g, "/")}`).join(" | ");
+            payload.tindakLanjut = "Area: " + str(document.getElementById("m_area").value);
+            payload.catatan = `Deskripsi: ${str(document.getElementById("m_deskripsi").value).replace(/\|/g, "/")} | Upaya: ${str(document.getElementById("m_upaya").value).replace(/\|/g, "/")} | ${targetStr}`;
+        } else if (stageType === "Pelaksanaan") {
+            const unrated = obsRubrikState.find(r => !r.rating);
+            if (unrated) return alert("Pilih rating untuk semua butir Target Perilaku terlebih dahulu.");
+            const counts = {};
+            obsRubrikState.forEach(r => { counts[r.rating] = (counts[r.rating] || 0) + 1; });
+            const dominant = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0] || "Dilakukan Dan Efektif";
+            const praInfo = extractPraDetails(c.stages["Pra-Supervisi"]);
+            const rubrikStr = obsRubrikState.map((r, i) =>
+                `Rubrik ${i + 1}: ${str(r.kriteria).replace(/\|/g, "/")} [Rating: ${r.rating}] [Catatan: ${str(r.catatan || "-").replace(/\|/g, "/")}]`
+            ).join(" | ");
+            payload.tindakLanjut = dominant;
+            payload.catatan = `Fokus: ${str(praInfo.praktik).replace(/\|/g, "/")} | ${rubrikStr}`;
+        } else if (stageType === "Tindak-Lanjut") {
+            payload.tindakLanjut = str(document.getElementById("m_rtl").value);
+            payload.catatan = `Refleksi: ${str(document.getElementById("m_refleksi").value)} | Dukungan KS: ${str(document.getElementById("m_dukungan").value)}`;
+        } else if (stageType === "Cek-RTL") {
+            payload.tindakLanjut = str(document.getElementById("m_status_rtl").value);
+            payload.catatan = `Pemantauan: ${str(document.getElementById("m_cat_rtl").value)}`;
+        } else if (stageType === "Pasca-Supervisi") {
+            payload.tindakLanjut = str(document.getElementById("m_capaian").value);
+            payload.catatan = `Refleksi Akhir: ${str(document.getElementById("m_ref_akhir").value)} | Evaluasi KS: ${str(document.getElementById("m_eval_ks").value)}`;
         }
-        rawRows.forEach(r => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${formatIndoShort(r.tanggal)}</td>
-                    <td><b>${esc(r.tipe)}</b></td>
-                    <td>${esc(r.nama)}</td>
-                    <td>${esc(r.mapel)}</td>
-                    <td>${esc(r.tindakLanjut)}</td>
-                    <td>
-                        <button type="button" class="btn-outline" style="padding:4px 8px; font-size:0.76rem;" onclick="modalEditRow('${r.id}')">Edit</button>
-                        <button type="button" class="btn-outline" style="padding:4px 8px; font-size:0.76rem; color:var(--danger-text);" onclick="deleteRow('${r.id}')">Hapus</button>
-                    </td>
-                </tr>
-            `;
-        });
+
+        closeModal();
+        persistMutation(payload, "Tahap " + stageType + " berhasil disimpan!");
     }
 
-    function modalEditRow(id) {
+    function openDetailModal(stageKey, title) {
+        const c = cycles.find(x => x.cycleId === activeCycleId);
+        if (!c || !c.stages[stageKey]) return;
+        const s = c.stages[stageKey];
+        const rubriks = parseRubrikFromCatatan(s.catatan);
+        const parts = str(s.catatan).split(" | ").filter(p => !p.startsWith("Rubrik "));
+
+        const rubrikHtml = rubriks.length
+            ? `<div style="margin-top:10px;"><strong>Rincian Rating Observasi:</strong>` +
+              rubriks.map((r, i) => `
+                <div class="info-block" style="margin-top:6px;">
+                    <div><b>${i + 1}. ${esc(r.kriteria)}</b></div>
+                    <div style="margin:4px 0;"><span class="pill pill-green">${esc(r.rating)}</span></div>
+                    <div style="font-size:0.82rem; color:var(--ink-500);">Catatan: ${esc(r.catatan)}</div>
+                </div>
+              `).join("") + `</div>`
+            : "";
+
+        openModal(title, `
+            <div class="info-block"><b>Guru:</b> ${esc(c.nama)} (${esc(c.mapel)})</div>
+            <div class="info-block"><b>Tanggal:</b> ${formatDateIndo(s.tanggal)}</div>
+            <div class="info-block"><b>Status / Ringkasan:</b> ${esc(s.tindakLanjut)}</div>
+            ${parts.map(p => `<div class="info-block">${esc(p)}</div>`).join("")}
+            ${rubrikHtml}
+            <div style="text-align:right; margin-top:12px;">
+                <button type="button" class="btn btn-dark btn-sm" onclick="closeModal()">Tutup</button>
+            </div>
+        `);
+    }
+
+    function openEditRowModal(id) {
         const r = rawRows.find(x => x.id === id);
         if (!r) return;
         const dt = new Date(r.tanggal);
         const iso = !isNaN(dt.getTime()) ? dt.toISOString().split("T")[0] : "";
-        openUModal(`Edit Data (${r.tipe})`, `
-            <form onsubmit="submitEditRow(event, '${r.id}')">
+        openModal("Edit Data (" + r.tipe + ")", `
+            <form onsubmit="submitEditRow(event, '${escAttr(r.id)}')">
                 <div class="form-group"><label>Nama Guru</label><input type="text" id="ed_nama" value="${escAttr(r.nama)}" required></div>
-                <div class="form-grid">
+                <div class="form-grid-2">
                     <div class="form-group" style="margin:0;"><label>Tanggal</label><input type="date" id="ed_tgl" value="${iso}" required></div>
                     <div class="form-group" style="margin:0;"><label>Mapel / Status</label><input type="text" id="ed_mapel" value="${escAttr(r.mapel)}" required></div>
                 </div>
-                <div class="form-group"><label>Status / Tindak Lanjut</label><textarea id="ed_rtl" rows="2">${escAttr(r.tindakLanjut)}</textarea></div>
-                <div class="form-group"><label>Catatan</label><textarea id="ed_cat" rows="3">${escAttr(r.catatan)}</textarea></div>
-                <div style="display:flex; gap:8px; justify-content:flex-end;">
-                    <button type="button" class="btn-outline" onclick="closeUModal()">Batal</button>
-                    <button type="submit" class="btn-dark sm">Simpan Perubahan</button>
+                <div class="form-group"><label>Ringkasan / Tindak Lanjut</label><textarea id="ed_rtl" rows="2">${escAttr(r.tindakLanjut)}</textarea></div>
+                <div class="form-group"><label>Catatan Lengkap</label><textarea id="ed_cat" rows="3">${escAttr(r.catatan)}</textarea></div>
+                <div style="display:flex; justify-content:flex-end; gap:8px;">
+                    <button type="button" class="btn btn-ghost" onclick="closeModal()">Batal</button>
+                    <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
                 </div>
             </form>
         `);
@@ -2274,68 +2273,82 @@
 
     function submitEditRow(e, id) {
         e.preventDefault();
-        closeUModal();
-        sendToGAS({
+        closeModal();
+        persistMutation({
             action: "edit",
             id: id,
-            nama: document.getElementById("ed_nama").value,
+            nama: str(document.getElementById("ed_nama").value),
             tanggal: document.getElementById("ed_tgl").value,
-            mapel: document.getElementById("ed_mapel").value,
-            tindakLanjut: document.getElementById("ed_rtl").value,
-            catatan: document.getElementById("ed_cat").value
-        }, "Memperbarui rekaman...", () => alert("Perubahan berhasil disimpan!"));
+            mapel: str(document.getElementById("ed_mapel").value),
+            tindakLanjut: str(document.getElementById("ed_rtl").value),
+            catatan: str(document.getElementById("ed_cat").value)
+        }, "Perubahan data berhasil disimpan!");
     }
 
-    function deleteRow(id) {
+    function deleteRowItem(id) {
         if (confirm("Hapus rekaman data ini secara permanen?")) {
-            sendToGAS({ action: "delete", id: id }, "Menghapus data...");
+            persistMutation({ action: "delete", id: id }, "Rekaman berhasil dihapus.");
         }
     }
 
-    function exportExcelCSV() {
-        if (!cycles.length) return alert("Data masih kosong!");
-        let csv = "\uFEFFNo,Nama Guru,Status Kepegawaian,Mapel/Kelas,Jadwal Observasi,Area Pengembangan,Status Akhir\n";
+    /* =========================================================
+       EXPORT CSV & BACKUP / RESTORE JSON
+    ========================================================= */
+    function exportCSV() {
+        if (!cycles.length) return alert("Belum ada data untuk diexport.");
+        let csv = "\uFEFFNo,Nama Guru,Status Pegawai,Mapel/Kelas,Jadwal Observasi,Indikator Pengembangan,Hasil Observasi,Status Akhir\n";
         cycles.forEach((c, i) => {
-            const area = c.stages["Pra-Supervisi"] ? str(c.stages["Pra-Supervisi"].tindakLanjut).replace("Area: ", "").replace(/"/g, '""') : "-";
-            const status = c.stages["Pasca-Supervisi"] ? "Sudah Selesai" : "Belum Selesai";
-            csv += `${i + 1},"${c.nama.replace(/"/g, '""')}","${c.statusPegawai}","${c.mapel.replace(/"/g, '""')}","${formatIndoFull(c.scheduleDate)}","${area}","${status}"\n`;
+            const pra = extractPraDetails(c.stages["Pra-Supervisi"]);
+            const obs = c.stages["Pelaksanaan"] ? c.stages["Pelaksanaan"].tindakLanjut : "Belum Observasi";
+            const status = c.stages["Pasca-Supervisi"] ? "Tuntas" : "Berjalan";
+            csv += `${i + 1},"${c.nama.replace(/"/g, '""')}","${c.statusPegawai}","${c.mapel.replace(/"/g, '""')}","${formatDateIndo(c.scheduleDate)}","${(pra.praktik || '-').replace(/"/g, '""')}","${obs.replace(/"/g, '""')}","${status}"\n`;
         });
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8;" }));
-        a.download = "Rekap_Supervisi_SDN21_Sanggalea.csv";
+        a.download = "Rekap_Supervisi_SDN21_Sanggalea_2026.csv";
         a.click();
     }
 
     function downloadBackupJSON() {
-        if (!rawRows.length) return alert("Data kosong!");
+        if (!rawRows.length) return alert("Data masih kosong.");
         const a = document.createElement("a");
         a.href = URL.createObjectURL(new Blob([JSON.stringify(rawRows, null, 2)], { type: "application/json" }));
-        a.download = "Backup_SI-APIK_SANG21.json";
+        a.download = "Backup_SI-APIK_SANG21_2026.json";
         a.click();
     }
 
-    function uploadRestoreJSON(e) {
-        const f = e.target.files[0];
-        if (!f) return;
+    function handleRestoreJSON(e) {
+        const file = e.target.files[0];
+        if (!file) return;
         const reader = new FileReader();
         reader.onload = ev => {
             try {
                 const parsed = JSON.parse(ev.target.result);
-                if (confirm(`Restore ${parsed.length} baris data ke server?`)) {
-                    sendToGAS({ action: "bulk_restore", rows: parsed }, "Merestore data...");
+                if (!Array.isArray(parsed)) throw new Error("Format tidak valid");
+                if (confirm(`Restore ${parsed.length} baris data ke aplikasi?`)) {
+                    persistMutation({ action: "bulk_restore", rows: parsed }, "Restore data JSON berhasil!");
                 }
-            } catch {
-                alert("Format file JSON tidak valid!");
+            } catch (err) {
+                alert("File JSON tidak valid: " + err.message);
             }
         };
-        reader.readAsText(f);
+        reader.readAsText(file);
         e.target.value = "";
     }
 
+    /* =========================================================
+       INISIALISASI SAAT HALAMAN DIMUAT
+    ========================================================= */
     window.addEventListener("DOMContentLoaded", () => {
-        renderTargetInputs("guruTargetInputsContainer", guruTargetList, "guru");
-        loadData();
+        renderTargetRows("guruTargetsWrap", guruTargets, "guru");
+        const cached = loadLocalRows();
+        if (cached && cached.length) {
+            rawRows = cached;
+            rebuildAndRender();
+        }
+        syncFromCloud(false);
     });
 </script>
 </body>
 </html>
+Building reliable offline storage and role-based teacher supervision workflows
